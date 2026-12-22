@@ -1,0 +1,19 @@
+{
+  "id": "pubmed",
+  "package": "@med-e1/pubmed",
+  "kind": "source",
+  "type": "literature",
+  "type_title": "Biomedical literature (live)",
+  "title": "PubMed, U.S. National Library of Medicine, with PubMed Central full text and the NCBI Bookshelf",
+  "version": "live (NCBI E-utilities)",
+  "license": "each record's and article's own terms",
+  "url": "https://pubmed.ncbi.nlm.nih.gov",
+  "holds": "queried at call time; NCBI_API_KEY is optional",
+  "reached_through": [
+    "pubmed_search",
+    "get_reference"
+  ],
+  "pack": null,
+  "code": "server/pubmed.py",
+  "data_distribution": "none (live service or local file)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "medref",
+  "package": "@med-e1/medref",
+  "kind": "service",
+  "title": "medref",
+  "summary": "The reference service of med-e1.",
+  "service": "medref"
+}

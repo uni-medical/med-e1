@@ -1,0 +1,36 @@
+{
+  "id": "drug-recall",
+  "package": "@med-e1/drug-recall",
+  "kind": "tool",
+  "title": "drug_recall",
+  "summary": "The FDA's enforcement records (recalls, withdrawals, safety alerts) for a product.",
+  "tools": [
+    "drug_recall"
+  ],
+  "needs": [
+    "medref",
+    "openfda"
+  ],
+  "definitions": [
+    {
+      "name": "drug_recall",
+      "description": "Check the FDA's enforcement records (recalls, market withdrawals, safety alerts) for a drug, supplement, herbal product or other named product: the product description, the reason for the recall, its Class I/II/III classification, status, report date, recalling firm, distribution and recall number, newest first. Use it when a person names a product you cannot identify, asks whether a medicine or supplement has been recalled or is safe to take, or describes a supplement that may contain an undeclared drug; also use it after drug_profile says no monograph or label matches, since a tainted product is identified by its enforcement record, not by a monograph. The source is openFDA (U.S. Government work, public domain), live at call time; a miss is stated plainly, and no record is not evidence that a product is safe.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "a product, brand, generic or firm name to search the FDA enforcement records for"
+          },
+          "limit": {
+            "type": "number",
+            "description": "number of records to return, 1-20 (default 6)"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  ]
+}

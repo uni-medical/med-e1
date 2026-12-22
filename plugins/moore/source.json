@@ -1,0 +1,31 @@
+{
+  "id": "moore",
+  "package": "@med-e1/moore",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Moore's Clinically Oriented Anatomy, 10th edition (Wolters Kluwer)",
+  "version": "10th edition, 2027",
+  "license": "Copyright Wolters Kluwer (2027)",
+  "url": "https://lwwhealthlibrary.com/book.aspx?bookid=3480",
+  "holds": "11 documents in 1,001 sections (3.7 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 11,
+    "sections": 1001,
+    "characters": 3731603,
+    "kinds": {
+      "textbook": 11
+    }
+  },
+  "pack": {
+    "file": "moore.sqlite",
+    "sha256": "c61460ee315bae9d5f7241b196abe9ec9011a2c762e6f865efbdde642adf0c37",
+    "size": 4395008
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

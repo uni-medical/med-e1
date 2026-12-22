@@ -1,0 +1,14 @@
+# the data packs (fetched into a checkout from the med-e1 dataset; not in git)
+/blobs
+node_modules/
+__pycache__/
+*.pyc
+
+/.cache/huggingface/
+/.venv/
+/[Mm]ed-[Ee]1.html
+
+# Local evolution runs and host model credentials
+/processes/
+/models.yml
+/models.yml.*

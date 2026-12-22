@@ -1,0 +1,20 @@
+{
+  "name": "static_ae-session",
+  "version": "1.0.0",
+  "description": "The auto-evolving engine's part of every session: the role's fixed system prompt (its view, its rights, the rules that do not evolve) followed by the role's evolvable strategy from the process's bundles, the step limit, the installed plugins' skills, and the proposer's structured tools.",
+  "type": "module",
+  "main": "./index.js",
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/dsh-skill-filesystem": "*",
+    "@deepseek-ai/dsh-mcp-client": "*",
+    "@deepseek-ai/dsh-commands": "*"
+  }
+}

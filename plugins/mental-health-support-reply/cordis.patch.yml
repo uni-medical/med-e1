@@ -1,0 +1,4 @@
+# mental-health-support-reply: one skill, no tools and no service.
+- insert:
+    - id: mental-health-support-reply
+      name: '@med-e1/mental-health-support-reply'

@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/nccn",
+  "version": "1.0.0",
+  "description": "NCCN Clinical Practice Guidelines in Oncology (National Comprehensive Cancer Network): a med-e1 source (guideline libraries of professional societies and public agencies).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/nccn"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/nccn",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

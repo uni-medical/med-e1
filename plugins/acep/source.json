@@ -1,0 +1,31 @@
+{
+  "id": "acep",
+  "package": "@med-e1/acep",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "ACEP (American College of Emergency Physicians) clinical policies",
+  "version": "25 current evidence-based clinical policies, 2014-2026, as of 2026-12-06",
+  "license": "Copyright American College of Emergency Physicians, or the publishing journal (Annals of Emergency Medicine) for the two current versions",
+  "url": "https://www.acep.org/patient-care/clinical-policies/",
+  "holds": "25 documents in 1,867 sections (1.8 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 25,
+    "sections": 1867,
+    "characters": 1817701,
+    "kinds": {
+      "policy": 25
+    }
+  },
+  "pack": {
+    "file": "acep.sqlite",
+    "sha256": "2687ca95b2b8a549214d3c691d60a7a22899e9effb0f7fd58120463f8e564a00",
+    "size": 2809856
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "acr",
+  "package": "@med-e1/acr",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "American College of Rheumatology (ACR) clinical practice guidelines",
+  "version": "guidelines as of 2026-11-27",
+  "license": "Copyright American College of Rheumatology; guideline articles and appendices as published (Arthritis & Rheumatology, Arthritis Care & Research)",
+  "url": "https://rheumatology.org/clinical-practice-guidelines",
+  "holds": "300 documents in 27,130 sections (23.3 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 300,
+    "sections": 27130,
+    "characters": 23270198,
+    "kinds": {
+      "guideline": 300
+    }
+  },
+  "pack": {
+    "file": "acr.sqlite",
+    "sha256": "78972b92e6b0a58992c6cf604932da61aa7db04326d59cf65c15b6d4535052ea",
+    "size": 32686080
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

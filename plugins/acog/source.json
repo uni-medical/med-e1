@@ -1,0 +1,31 @@
+{
+  "id": "acog",
+  "package": "@med-e1/acog",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "American College of Obstetricians and Gynecologists (ACOG) clinical guidance",
+  "version": "338 current documents, 2006-2026, as of 2026-11-29",
+  "license": "Copyright American College of Obstetricians and Gynecologists and the publishing journals",
+  "url": "https://www.acog.org/clinical/guidance",
+  "holds": "338 documents in 5,146 sections (8.7 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 338,
+    "sections": 5146,
+    "characters": 8728557,
+    "kinds": {
+      "guideline": 338
+    }
+  },
+  "pack": {
+    "file": "acog.sqlite",
+    "sha256": "24b6bbb821eb807faccbd1a35c1bd7a8d2ed82004ac7984a2b4a8bb1e6d766b1",
+    "size": 12034048
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

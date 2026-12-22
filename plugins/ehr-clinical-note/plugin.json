@@ -1,0 +1,19 @@
+{
+  "id": "ehr-clinical-note",
+  "package": "@med-e1/ehr-clinical-note",
+  "kind": "skill",
+  "title": "ehr-clinical-note",
+  "summary": "For a clinical note, assessment or plan written into a patient's record after a chart review, when the task gives you the record (FHIR/EHR data: problems, medicines, labs, notes, vitals, procedures) and asks for notes, orders or a plan.",
+  "skills": [
+    "ehr-clinical-note"
+  ],
+  "steps": 6,
+  "uses": [
+    "drug_profile",
+    "get_reference",
+    "loinc_lookup",
+    "mcp__utd__utd_calculator",
+    "medical_calculator",
+    "search_medical_references"
+  ]
+}

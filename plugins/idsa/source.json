@@ -1,0 +1,31 @@
+{
+  "id": "idsa",
+  "package": "@med-e1/idsa",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "IDSA clinical practice guidelines (Infectious Diseases Society of America)",
+  "version": "library as of 2026-11-26",
+  "license": "Copyright IDSA; guidelines published in Clinical Infectious Diseases or on idsociety.org, each under its own terms",
+  "url": "https://www.idsociety.org/practice-guideline/practice-guidelines/",
+  "holds": "127 documents in 16,412 sections (17.6 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 127,
+    "sections": 16412,
+    "characters": 17601824,
+    "kinds": {
+      "guideline": 127
+    }
+  },
+  "pack": {
+    "file": "idsa.sqlite",
+    "sha256": "0baeb4121607296eaf46daf9481c54a3e976151089e7869012aec22279b5f5f9",
+    "size": 26411008
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

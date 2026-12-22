@@ -1,0 +1,31 @@
+{
+  "id": "joint-commission",
+  "package": "@med-e1/joint-commission",
+  "kind": "source",
+  "type": "standard",
+  "type_title": "Clinical criteria, professional standards, policy and ethics",
+  "title": "The Joint Commission National Patient Safety Goals and Sentinel Event Alerts",
+  "version": "NPSG/NPG and SEA files as of 2026-11-27",
+  "license": "Copyright The Joint Commission; published PDFs for accredited organizations",
+  "url": "https://www.jointcommission.org/standards/national-patient-safety-goals/",
+  "holds": "47 documents in 931 sections (0.8 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 47,
+    "sections": 931,
+    "characters": 822935,
+    "kinds": {
+      "guideline": 47
+    }
+  },
+  "pack": {
+    "file": "joint-commission.sqlite",
+    "sha256": "c564b44e71802bdddf9ccf0b1caed118a03a26f5f0d19cc4a4bf66e6b7fca86a",
+    "size": 1269760
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

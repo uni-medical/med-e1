@@ -1,0 +1,30 @@
+{
+  "name": "@med-e1/medical-calculator",
+  "version": "1.0.0",
+  "description": "Compute one of 42 published clinical formulas and scores, with the formula text and its source.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/medical-calculator"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/medical-calculator",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md",
+    "formulas"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

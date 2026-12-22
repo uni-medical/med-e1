@@ -1,0 +1,31 @@
+{
+  "id": "medlineplus",
+  "package": "@med-e1/medlineplus",
+  "kind": "source",
+  "type": "consumer",
+  "type_title": "Consumer health information",
+  "title": "MedlinePlus health topics (U.S. National Library of Medicine)",
+  "version": "2026-11-21",
+  "license": "Public domain (U.S. Government work, NLM; attribution requested)",
+  "url": "https://medlineplus.gov/xml.html",
+  "holds": "2,033 documents in 7,515 sections (4.8 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 2033,
+    "sections": 7515,
+    "characters": 4773282,
+    "kinds": {
+      "topic": 2033
+    }
+  },
+  "pack": {
+    "file": "medlineplus.sqlite",
+    "sha256": "dada8b5e881c60f61dd52bef4083f1e766788a59acab58baeb1e9b7c34a6cb21",
+    "size": 6664192
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

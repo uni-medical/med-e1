@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/mdcalc",
+  "version": "1.0.0",
+  "description": "MDCalc clinical calculators and diagnostic criteria (MDCalc): a med-e1 source (calculators and scores).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/mdcalc"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/mdcalc",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

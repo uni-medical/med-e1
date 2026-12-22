@@ -1,0 +1,31 @@
+{
+  "id": "aao-hns",
+  "package": "@med-e1/aao-hns",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "AAO-HNS (American Academy of Otolaryngology-Head and Neck Surgery) clinical practice guidelines",
+  "version": "22 current guidelines, 2013-2026, as of 2026-12-06",
+  "license": "Copyright American Academy of Otolaryngology-Head and Neck Surgery and the publishing journals (Otolaryngology-Head and Neck Surgery, Wiley)",
+  "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/",
+  "holds": "22 documents in 3,844 sections (3.8 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 22,
+    "sections": 3844,
+    "characters": 3784271,
+    "kinds": {
+      "guideline": 22
+    }
+  },
+  "pack": {
+    "file": "aao-hns.sqlite",
+    "sha256": "92399b3d5c0c2025b73f6f180c6e59581f1e117e981b0f6fe6f3305026488144",
+    "size": 5337088
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

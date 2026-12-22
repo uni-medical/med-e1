@@ -1,0 +1,31 @@
+{
+  "id": "aan",
+  "package": "@med-e1/aan",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "American Academy of Neurology (AAN) clinical practice guidelines",
+  "version": "67 guideline entries, as of 2026-11-27",
+  "license": "Copyright AAN / Wolters Kluwer",
+  "url": "https://www.aan.com/practice/guidelines",
+  "holds": "145 documents in 5,622 sections (4.6 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 145,
+    "sections": 5622,
+    "characters": 4598571,
+    "kinds": {
+      "guideline": 145
+    }
+  },
+  "pack": {
+    "file": "aan.sqlite",
+    "sha256": "5632345e2bf78c120948979be7951a1014732138c222dc77b687bbe2bd3f24a6",
+    "size": 7684096
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

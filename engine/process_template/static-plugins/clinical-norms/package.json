@@ -1,0 +1,7 @@
+{
+  "name": "static_clinical-norms",
+  "version": "1.0.0",
+  "description": "The norms and standards of medical work (what each kind of medical work is and what doing it well means), for the proposer: a library to write skills from.",
+  "type": "module",
+  "dsh": { "manifestVersion": 1, "bundle": { "patch": "./cordis.patch.yml" } }
+}

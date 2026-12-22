@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-label="DrugBank demo">
+  <title>DrugBank demo</title>
+  <style>
+    svg { color: #106666 }
+    rect { fill: #E8F5F4; stroke: #B3D8D2 }
+    text { font: 600 16px system-ui, 'Noto Sans CJK SC', sans-serif; fill: currentColor }
+    .short { display: none }
+    @media (max-width: 190px) {
+      .wide { display: none }
+      .short { display: inline }
+      text { font-size: 15px }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #B3E5DC }
+      rect { fill: #132E32; stroke: #33615F }
+    }
+  </style>
+  <rect x="0.5%" y="1" width="99%" height="44" rx="9"/>
+  <g class="wide">
+    <g transform="translate(-86 12)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <svg x="50%" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m10 8.3 5.8 3.7-5.8 3.7Z" stroke-width="1" fill="currentColor"/></svg>
+    </g>
+    <text x="50%" y="29" text-anchor="middle" dx="15">DrugBank demo</text>
+  </g>
+  <text class="short" x="50%" y="28" text-anchor="middle">Demo</text>
+</svg>

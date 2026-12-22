@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""init_process: see engine/README.md. A thin wrapper over ae/cli.py."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ae.cli import main
+sys.exit(main('init_process', sys.argv[1:]))

@@ -1,0 +1,19 @@
+# UpToDate is one Streamable-HTTP MCP server.  Its six read-only tools appear to a session as
+# mcp__utd__utd_search, mcp__utd__utd_read, mcp__utd__utd_drug, mcp__utd__utd_renal_dose,
+# mcp__utd__utd_check_interactions and mcp__utd__utd_calculator.  The server is not part of this plugin:
+# set UPTODATE_MCP_URL to where it answers.
+- insert:
+    - id: uptodate
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: utd
+        transport: streamable-http
+        url: !!js process.env.UPTODATE_MCP_URL || 'http://127.0.0.1:8000/mcp'
+        headers: {}
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10

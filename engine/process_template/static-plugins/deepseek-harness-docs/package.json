@@ -1,0 +1,7 @@
+{
+  "name": "static_deepseek-harness-docs",
+  "version": "0.2.1-rc.5",
+  "description": "The DeepSeek Harness (dsh) documentation as a skill, for the proposer: how plugins, tools, skills, hooks and profiles work in the harness it builds for.",
+  "type": "module",
+  "dsh": { "manifestVersion": 1, "bundle": { "patch": "./cordis.patch.yml" } }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/patient-clinical-question-reply",
+  "version": "1.0.0",
+  "description": "For a reply to a person who asks a clinical question (symptoms, diagnosis, investigations, treatment, a medicine, a report, a score), including a clinician asking about a patient.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/patient-clinical-question-reply"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/patient-clinical-question-reply",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "skills",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": "*"
+  }
+}

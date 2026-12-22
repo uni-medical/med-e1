@@ -1,0 +1,4 @@
+# neligan: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: neligan
+      name: '@med-e1/neligan'

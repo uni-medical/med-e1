@@ -1,0 +1,31 @@
+{
+  "id": "foundations-omt",
+  "package": "@med-e1/foundations-omt",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Foundations of Osteopathic Medicine, 4th edition (Seffinger, AOA/Wolters Kluwer)",
+  "version": "4th edition, 2018",
+  "license": "Copyright Wolters Kluwer (2018)",
+  "url": "https://www.wolterskluwer.com/en/solutions/ovid/foundations-of-osteopathic-medicine-9781496368324",
+  "holds": "271 documents in 7,738 sections (7.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 271,
+    "sections": 7738,
+    "characters": 7032207,
+    "kinds": {
+      "textbook": 271
+    }
+  },
+  "pack": {
+    "file": "foundations-omt.sqlite",
+    "sha256": "5c8f5b40918af2343079351a3d015378146a959bedb6d2ec5d101440ff9cfe31",
+    "size": 9613312
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

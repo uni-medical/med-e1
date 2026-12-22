@@ -1,0 +1,19 @@
+{
+  "id": "openfda",
+  "package": "@med-e1/openfda",
+  "kind": "source",
+  "type": "drug",
+  "type_title": "Drug information",
+  "title": "openFDA, U.S. Food and Drug Administration",
+  "version": "live (openFDA drug label and enforcement endpoints)",
+  "license": "U.S. Government work",
+  "url": "https://open.fda.gov",
+  "holds": "queried at call time: drug labels and enforcement reports; OPENFDA_API_KEY is optional",
+  "reached_through": [
+    "drug_profile",
+    "drug_recall"
+  ],
+  "pack": null,
+  "code": "server/openfda.py",
+  "data_distribution": "none (live service or local file)"
+}

@@ -1,0 +1,4 @@
+# osteopathic-terminology: one tool, `osteopathic_terminology`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: osteopathic-terminology
+      name: '@med-e1/osteopathic-terminology'

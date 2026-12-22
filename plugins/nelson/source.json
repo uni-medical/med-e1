@@ -1,0 +1,31 @@
+{
+  "id": "nelson",
+  "package": "@med-e1/nelson",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Nelson Textbook of Pediatrics, 22nd edition (Elsevier)",
+  "version": "22nd edition, 2025",
+  "license": "Copyright Elsevier (2025)",
+  "url": "https://www.clinicalkey.com/dura/browse/bookChapter/3-s2.0-C2020103101X",
+  "holds": "764 documents in 8,826 sections (16.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 764,
+    "sections": 8826,
+    "characters": 15965777,
+    "kinds": {
+      "textbook": 764
+    }
+  },
+  "pack": {
+    "file": "nelson.sqlite",
+    "sha256": "b754adc7d27e935e174b9d26de75b9c4382ee9ea9b857d4c6a02d8e9b89498f7",
+    "size": 21159936
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

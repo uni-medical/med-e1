@@ -1,0 +1,17 @@
+{
+  "id": "mental-health-support-reply",
+  "package": "@med-e1/mental-health-support-reply",
+  "kind": "skill",
+  "title": "mental-health-support-reply",
+  "summary": "For the assistant's next reply in a conversation where the subject is the person's own emotional state, a relationship or family problem, their own mental-health symptom, or a risk to themselves or someone else — including their own calm question about mental health, psychotherapy, a psychological symptom or a way of coping, even when it is framed as a request for information.",
+  "skills": [
+    "mental-health-support-reply"
+  ],
+  "steps": 8,
+  "uses": [
+    "drug_profile",
+    "get_reference",
+    "mcp__utd__utd_drug",
+    "search_medical_references"
+  ]
+}

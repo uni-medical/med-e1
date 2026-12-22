@@ -1,0 +1,31 @@
+{
+  "id": "acr-ac",
+  "package": "@med-e1/acr-ac",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "ACR Appropriateness Criteria (American College of Radiology)",
+  "version": "snapshot 2026-11-27",
+  "license": "Copyright American College of Radiology; the ACR website terms allow internal non-commercial use by ACR members; cite the ACR topic and variant",
+  "url": "https://acsearch.acr.org/list",
+  "holds": "280 documents in 2,610 sections (2.7 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 280,
+    "sections": 2610,
+    "characters": 2733265,
+    "kinds": {
+      "guideline": 280
+    }
+  },
+  "pack": {
+    "file": "acr-ac.sqlite",
+    "sha256": "b77c3c149ecb0c95c369e9984184bb327995d75bfc65e83d28b39eb1c2c4dd08",
+    "size": 4501504
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

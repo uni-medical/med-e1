@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/drugbank",
+  "version": "1.0.0",
+  "description": "DrugBank full database (DrugBank): a med-e1 source (drug information).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/drugbank"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/drugbank",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

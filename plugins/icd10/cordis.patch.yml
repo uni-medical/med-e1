@@ -1,0 +1,4 @@
+# icd10: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: icd10
+      name: '@med-e1/icd10'

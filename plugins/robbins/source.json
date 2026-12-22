@@ -1,0 +1,31 @@
+{
+  "id": "robbins",
+  "package": "@med-e1/robbins",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Robbins & Cotran Pathologic Basis of Disease, 11th edition (Elsevier)",
+  "version": "11th edition, 2026",
+  "license": "Copyright Elsevier Inc. (2026)",
+  "url": "https://www.clinicalkey.com/dura/browse/bookChapter/3-s2.0-C20230013929",
+  "holds": "29 documents in 3,523 sections (6.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 29,
+    "sections": 3523,
+    "characters": 6005768,
+    "kinds": {
+      "textbook": 29
+    }
+  },
+  "pack": {
+    "file": "robbins.sqlite",
+    "sha256": "fc87f37cf4df7ce21c4faab370cf5ee3517dafccb63043d67e2ca163e46a1d20",
+    "size": 7884800
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

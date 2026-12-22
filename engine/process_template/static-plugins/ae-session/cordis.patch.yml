@@ -1,0 +1,22 @@
+# static_ae-session: its row (of the same name), with every setting and its default. The same defaults are the plugin's Config (index.js).
+# In a step the engine writes this row whole for each session: the plugin's defaults, a task's overrides
+# (its task.patch.yml, row `static_ae-session`: `task.headless` and `task.mcp`), and what is the engine's alone (role, facts, task.profile).
+- insert:
+    - id: static_ae-session
+      name: static_ae-session
+      config:
+        role: task                    # task | proposer | outer                           (the engine's)
+        facts: {}                     # what the engine knows of the step, for the prompts (the engine's)
+        bundles: /opt/ae-strategy     # where a step proposer's strategy is: evolve-proposer/prompts/*.md (the engine's)
+        task:
+          profile: headless           # headless | web, from the task's task.engine.yml   (the engine's)
+          headless:
+            maxSteps: 300             # model steps of a headless task session; a web session has no limit
+          mcp:                        # the task's own MCP server (one of its services); url empty: none
+            url: ''                   # e.g. http://patient:8000/mcp (a task's service is reached by its name)
+            serverName: task          # its tools are mcp__<serverName>__<tool>
+            toolCallTimeoutMs: 600000
+        proposer:                     # a step proposer is always headless
+          maxSteps: 300
+        outer:                        # the outer proposer too
+          maxSteps: 300

@@ -1,0 +1,31 @@
+{
+  "id": "icd10",
+  "package": "@med-e1/icd10",
+  "kind": "source",
+  "type": "terminology",
+  "type_title": "Terminologies, ontologies and code sets",
+  "title": "ICD-10-CM code descriptions (Centers for Medicare & Medicaid Services)",
+  "version": "FY2027",
+  "license": "Public domain (U.S. Government work, CMS)",
+  "url": "https://www.cms.gov/medicare/coding-billing/icd-10-codes",
+  "holds": "1,921 documents in 98,403 sections (9.2 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 1921,
+    "sections": 98403,
+    "characters": 9160824,
+    "kinds": {
+      "code": 1921
+    }
+  },
+  "pack": {
+    "file": "icd10.sqlite",
+    "sha256": "5d8d015fb4e58ad1cd28ec604018dd4eb1d0ebcb845ab36569a23ef0e036142a",
+    "size": 24113152
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

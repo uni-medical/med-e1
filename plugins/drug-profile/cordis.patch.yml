@@ -1,0 +1,4 @@
+# drug-profile: one tool, `drug_profile`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: drug-profile
+      name: '@med-e1/drug-profile'

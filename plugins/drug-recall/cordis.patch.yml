@@ -1,0 +1,4 @@
+# drug-recall: one tool, `drug_recall`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: drug-recall
+      name: '@med-e1/drug-recall'

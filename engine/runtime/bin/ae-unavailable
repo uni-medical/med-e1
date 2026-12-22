@@ -1,0 +1,4 @@
+#!/bin/sh
+# What a gated program is in the view of a session whose task does not allow it (runtime/gates).
+echo "$(basename "$0"): not available in this environment" >&2
+exit 126

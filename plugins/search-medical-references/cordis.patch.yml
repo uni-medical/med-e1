@@ -1,0 +1,4 @@
+# search-medical-references: one tool, `search_medical_references`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: search-medical-references
+      name: '@med-e1/search-medical-references'

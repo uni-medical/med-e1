@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "clinical-decision",
+    "description": "For choosing the next step for one patient — which diagnostic test, which treatment, whether to treat, observe, admit or refer now — when the task describes a patient (from a record or a case) and asks for the most appropriate decision."
+  }
+}

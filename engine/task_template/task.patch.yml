@@ -1,0 +1,10 @@
+# The plugins' settings for this task's session, by the id of the row a plugin inserts (its cordis.patch.yml).
+# static_ae-session:          # the engine's own plugin
+#   task:
+#     headless:
+#       maxSteps: 300
+#     mcp:                 # the MCP server of one of this task's own services (back/<service>/)
+#       url: http://<service>:8000/mcp
+# <row id>:                # any other plugin's row: merged over the plugin's defaults
+#   <setting>: <value>
+{}

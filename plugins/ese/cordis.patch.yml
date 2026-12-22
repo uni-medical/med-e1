@@ -1,0 +1,4 @@
+# ese: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: ese
+      name: '@med-e1/ese'

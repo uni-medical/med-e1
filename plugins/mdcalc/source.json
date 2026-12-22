@@ -1,0 +1,33 @@
+{
+  "id": "mdcalc",
+  "package": "@med-e1/mdcalc",
+  "kind": "source",
+  "type": "calculator",
+  "type_title": "Calculators and scores",
+  "title": "MDCalc clinical calculators and diagnostic criteria (MDCalc)",
+  "version": "MDCalc snapshot 2026-11-26",
+  "license": "MDCalc terms of use",
+  "url": "https://www.mdcalc.com/",
+  "holds": "882 documents in 4,753 sections (3.4 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference",
+    "medical_calculator"
+  ],
+  "counts": {
+    "documents": 882,
+    "sections": 4753,
+    "characters": 3443517,
+    "kinds": {
+      "calculator": 791,
+      "criteria": 91
+    }
+  },
+  "pack": {
+    "file": "mdcalc.sqlite",
+    "sha256": "7a11cb7a646cae4dfa41af35dc7d849b38b221340e2ec84cead5116fbed7c55d",
+    "size": 5885952
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

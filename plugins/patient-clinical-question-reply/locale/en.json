@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "patient-clinical-question-reply",
+    "description": "For a reply to a person who asks a clinical question (symptoms, diagnosis, investigations, treatment, a medicine, a report, a score), including a clinician asking about a patient."
+  }
+}

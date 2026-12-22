@@ -1,0 +1,732 @@
+{
+  "name": "med-e1",
+  "version": "1.0.0",
+  "repository": "https://github.com/uni-medical/med-e1",
+  "type_titles": {
+    "textbook": "Textbooks and reference works",
+    "guideline": "Guideline libraries of professional societies and public agencies",
+    "standard": "Clinical criteria, professional standards, policy and ethics",
+    "review": "Systematic reviews",
+    "drug": "Drug information",
+    "terminology": "Terminologies, ontologies and code sets",
+    "calculator": "Calculators and scores",
+    "consumer": "Consumer health information",
+    "variant": "Genomic variant archive",
+    "literature": "Biomedical literature (live)",
+    "point_of_care": "Point-of-care clinical reference"
+  },
+  "plugins": [
+    {
+      "id": "medref",
+      "kind": "service",
+      "category": "service",
+      "title": "medref",
+      "summary": "The reference service: full-text index, tool routes, shared client.",
+      "path": "plugins/medref"
+    },
+    {
+      "id": "search-medical-references",
+      "kind": "tool",
+      "category": "tool",
+      "title": "search_medical_references",
+      "summary": "Search the offline full-text index of the installed medical reference sources.",
+      "path": "plugins/search-medical-references"
+    },
+    {
+      "id": "get-reference",
+      "kind": "tool",
+      "category": "tool",
+      "title": "get_reference",
+      "summary": "Read a document found by the search, or a PubMed record, section by section.",
+      "path": "plugins/get-reference"
+    },
+    {
+      "id": "drug-profile",
+      "kind": "tool",
+      "category": "tool",
+      "title": "drug_profile",
+      "summary": "What the drug sources say about a drug, safety first: identity, label, monograph sections.",
+      "path": "plugins/drug-profile"
+    },
+    {
+      "id": "drug-recall",
+      "kind": "tool",
+      "category": "tool",
+      "title": "drug_recall",
+      "summary": "The FDA's enforcement records (recalls, withdrawals, safety alerts) for a product.",
+      "path": "plugins/drug-recall"
+    },
+    {
+      "id": "medical-calculator",
+      "kind": "tool",
+      "category": "tool",
+      "title": "medical_calculator",
+      "summary": "Compute one of 42 published clinical formulas and scores, with the formula text and its source.",
+      "path": "plugins/medical-calculator"
+    },
+    {
+      "id": "loinc-lookup",
+      "kind": "tool",
+      "category": "tool",
+      "title": "loinc_lookup",
+      "summary": "Resolve a laboratory test to its LOINC code, or a code to its term.",
+      "path": "plugins/loinc-lookup"
+    },
+    {
+      "id": "pubmed-search",
+      "kind": "tool",
+      "category": "tool",
+      "title": "pubmed_search",
+      "summary": "Search the biomedical literature live: PubMed first, then Europe PMC; open full text when asked.",
+      "path": "plugins/pubmed-search"
+    },
+    {
+      "id": "clinvar-lookup",
+      "kind": "tool",
+      "category": "tool",
+      "title": "clinvar_lookup",
+      "summary": "Look up the ClinVar classification of a germline variant or a gene.",
+      "path": "plugins/clinvar-lookup"
+    },
+    {
+      "id": "osteopathic-terminology",
+      "kind": "tool",
+      "category": "tool",
+      "title": "osteopathic_terminology",
+      "summary": "Read the AACOM Glossary of Osteopathic Terminology.",
+      "path": "plugins/osteopathic-terminology"
+    },
+    {
+      "id": "clinical-decision",
+      "kind": "skill",
+      "category": "skill",
+      "title": "clinical-decision",
+      "summary": "For choosing the next step for one patient — which diagnostic test, which treatment, whether to treat, observe, admit or refer now — when the task describes a patient (from a record or a case) and asks for the most appropriate decision.",
+      "path": "plugins/clinical-decision"
+    },
+    {
+      "id": "ehr-clinical-note",
+      "kind": "skill",
+      "category": "skill",
+      "title": "ehr-clinical-note",
+      "summary": "For a clinical note, assessment or plan written into a patient's record after a chart review, when the task gives you the record (FHIR/EHR data: problems, medicines, labs, notes, vitals, procedures) and asks for notes, orders or a plan.",
+      "path": "plugins/ehr-clinical-note"
+    },
+    {
+      "id": "mental-health-support-reply",
+      "kind": "skill",
+      "category": "skill",
+      "title": "mental-health-support-reply",
+      "summary": "For the assistant's next reply in a conversation where the subject is the person's own emotional state, a relationship or family problem, their own mental-health symptom, or a risk to themselves or someone else — including their own calm question about mental health, psychotherapy, a psychological symptom or a way of coping, even when it is framed as a request for information.",
+      "path": "plugins/mental-health-support-reply"
+    },
+    {
+      "id": "patient-clinical-question-reply",
+      "kind": "skill",
+      "category": "skill",
+      "title": "patient-clinical-question-reply",
+      "summary": "For a reply to a person who asks a clinical question (symptoms, diagnosis, investigations, treatment, a medicine, a report, a score), including a clinician asking about a patient.",
+      "path": "plugins/patient-clinical-question-reply"
+    },
+    {
+      "id": "aacom-glossary",
+      "kind": "source",
+      "category": "terminology",
+      "title": "AACOM Glossary of Osteopathic Terminology (Third Edition, 2017)",
+      "summary": "AACOM Glossary of Osteopathic Terminology (Third Edition, 2017): a med-e1 source (terminologies, ontologies and code sets).",
+      "path": "plugins/aacom-glossary"
+    },
+    {
+      "id": "aad",
+      "kind": "source",
+      "category": "guideline",
+      "title": "AAD (American Academy of Dermatology) clinical practice guidelines",
+      "summary": "AAD (American Academy of Dermatology) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aad"
+    },
+    {
+      "id": "aan",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American Academy of Neurology (AAN) clinical practice guidelines",
+      "summary": "American Academy of Neurology (AAN) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aan"
+    },
+    {
+      "id": "aao-hns",
+      "kind": "source",
+      "category": "guideline",
+      "title": "AAO-HNS (American Academy of Otolaryngology-Head and Neck Surgery) clinical practice guidelines",
+      "summary": "AAO-HNS (American Academy of Otolaryngology-Head and Neck Surgery) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aao-hns"
+    },
+    {
+      "id": "aao-ppp",
+      "kind": "source",
+      "category": "guideline",
+      "title": "AAO (American Academy of Ophthalmology) Preferred Practice Patterns",
+      "summary": "AAO (American Academy of Ophthalmology) Preferred Practice Patterns: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aao-ppp"
+    },
+    {
+      "id": "aaos",
+      "kind": "source",
+      "category": "guideline",
+      "title": "AAOS (American Academy of Orthopaedic Surgeons) clinical practice guidelines and appropriate use criteria",
+      "summary": "AAOS (American Academy of Orthopaedic Surgeons) clinical practice guidelines and appropriate use criteria: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aaos"
+    },
+    {
+      "id": "aap",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American Academy of Pediatrics (AAP) clinical practice guidelines",
+      "summary": "American Academy of Pediatrics (AAP) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aap"
+    },
+    {
+      "id": "acc",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ACC/AHA clinical practice guidelines 2022-2026 (American College of Cardiology)",
+      "summary": "ACC/AHA clinical practice guidelines 2022-2026 (American College of Cardiology): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/acc"
+    },
+    {
+      "id": "acep",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ACEP (American College of Emergency Physicians) clinical policies",
+      "summary": "ACEP (American College of Emergency Physicians) clinical policies: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/acep"
+    },
+    {
+      "id": "acg",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ACG (American College of Gastroenterology) and AASLD (American Association for the Study of Liver Diseases) clinical guidelines",
+      "summary": "ACG (American College of Gastroenterology) and AASLD (American Association for the Study of Liver Diseases) clinical guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/acg"
+    },
+    {
+      "id": "acgme",
+      "kind": "source",
+      "category": "standard",
+      "title": "ACGME Common Program Requirements (Accreditation Council for Graduate Medical Education)",
+      "summary": "ACGME Common Program Requirements (Accreditation Council for Graduate Medical Education): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+      "path": "plugins/acgme"
+    },
+    {
+      "id": "acog",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American College of Obstetricians and Gynecologists (ACOG) clinical guidance",
+      "summary": "American College of Obstetricians and Gynecologists (ACOG) clinical guidance: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/acog"
+    },
+    {
+      "id": "acr",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American College of Rheumatology (ACR) clinical practice guidelines",
+      "summary": "American College of Rheumatology (ACR) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/acr"
+    },
+    {
+      "id": "acr-ac",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ACR Appropriateness Criteria (American College of Radiology)",
+      "summary": "ACR Appropriateness Criteria (American College of Radiology): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/acr-ac"
+    },
+    {
+      "id": "ada",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American Diabetes Association (ADA) Standards of Care in Diabetes, American Thyroid Association (ATA) and American Association of Clinical Endocrinology (AACE) guidelines",
+      "summary": "American Diabetes Association (ADA) Standards of Care in Diabetes, American Thyroid Association (ATA) and American Association of Clinical Endocrinology (AACE) guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/ada"
+    },
+    {
+      "id": "adams",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Adams and Victor's Principles of Neurology, 12th edition (McGraw Hill)",
+      "summary": "Adams and Victor's Principles of Neurology, 12th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/adams"
+    },
+    {
+      "id": "aha",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American Heart Association (AHA) guidelines and scientific statements",
+      "summary": "American Heart Association (AHA) guidelines and scientific statements: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aha"
+    },
+    {
+      "id": "ama-ethics",
+      "kind": "source",
+      "category": "standard",
+      "title": "AMA Code of Medical Ethics (American Medical Association)",
+      "summary": "AMA Code of Medical Ethics (American Medical Association): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+      "path": "plugins/ama-ethics"
+    },
+    {
+      "id": "apa",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American Psychiatric Association (APA) practice guidelines",
+      "summary": "American Psychiatric Association (APA) practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/apa"
+    },
+    {
+      "id": "ash",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ASH (American Society of Hematology) clinical practice guidelines",
+      "summary": "ASH (American Society of Hematology) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/ash"
+    },
+    {
+      "id": "aspen",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ASPEN clinical guidelines and journal articles (American Society for Parenteral and Enteral Nutrition)",
+      "summary": "ASPEN clinical guidelines and journal articles (American Society for Parenteral and Enteral Nutrition): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aspen"
+    },
+    {
+      "id": "astro",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ASTRO clinical practice guidelines and consensus statements (American Society for Radiation Oncology)",
+      "summary": "ASTRO clinical practice guidelines and consensus statements (American Society for Radiation Oncology): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/astro"
+    },
+    {
+      "id": "ats-chest",
+      "kind": "source",
+      "category": "guideline",
+      "title": "ATS (American Thoracic Society) and CHEST (American College of Chest Physicians) pulmonary clinical practice guidelines",
+      "summary": "ATS (American Thoracic Society) and CHEST (American College of Chest Physicians) pulmonary clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/ats-chest"
+    },
+    {
+      "id": "aua",
+      "kind": "source",
+      "category": "guideline",
+      "title": "American Urological Association (AUA) clinical practice guidelines",
+      "summary": "American Urological Association (AUA) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/aua"
+    },
+    {
+      "id": "braunwald",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine, 13th edition (Elsevier)",
+      "summary": "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine, 13th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/braunwald"
+    },
+    {
+      "id": "campbell-ortho",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Campbell's Operative Orthopaedics, 14th edition (Elsevier)",
+      "summary": "Campbell's Operative Orthopaedics, 14th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/campbell-ortho"
+    },
+    {
+      "id": "campbell-walsh",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Campbell Walsh Wein Urology, 13th edition (Elsevier)",
+      "summary": "Campbell Walsh Wein Urology, 13th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/campbell-walsh"
+    },
+    {
+      "id": "cdc-mec",
+      "kind": "source",
+      "category": "guideline",
+      "title": "CDC U.S. Medical Eligibility Criteria / Selected Practice Recommendations 2024",
+      "summary": "CDC U.S. Medical Eligibility Criteria / Selected Practice Recommendations 2024: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/cdc-mec"
+    },
+    {
+      "id": "cdc-sti",
+      "kind": "source",
+      "category": "guideline",
+      "title": "CDC Sexually Transmitted Infections Treatment Guidelines",
+      "summary": "CDC Sexually Transmitted Infections Treatment Guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/cdc-sti"
+    },
+    {
+      "id": "cdc-tb",
+      "kind": "source",
+      "category": "guideline",
+      "title": "CDC tuberculosis guidelines (MMWR and CDC web pages)",
+      "summary": "CDC tuberculosis guidelines (MMWR and CDC web pages): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/cdc-tb"
+    },
+    {
+      "id": "clinvar",
+      "kind": "source",
+      "category": "variant",
+      "title": "ClinVar, NCBI",
+      "summary": "ClinVar, NCBI: a med-e1 source (genomic variant archive).",
+      "path": "plugins/clinvar"
+    },
+    {
+      "id": "cochrane",
+      "kind": "source",
+      "category": "review",
+      "title": "Cochrane Database of Systematic Reviews (Cochrane Library, Wiley)",
+      "summary": "Cochrane Database of Systematic Reviews (Cochrane Library, Wiley): a med-e1 source (systematic reviews).",
+      "path": "plugins/cochrane"
+    },
+    {
+      "id": "criteria",
+      "kind": "source",
+      "category": "standard",
+      "title": "Published clinical criteria and definitions (AGS Beers 2023, STOPP/START v3, NEWS2, Sepsis-3, Surviving Sepsis Campaign 2026, Duke-ISCVID 2023, Jones 2015, Berlin 2012, Fourth Universal Definition of MI, WHO Essential Medicines List)",
+      "summary": "Published clinical criteria and definitions (AGS Beers 2023, STOPP/START v3, NEWS2, Sepsis-3, Surviving Sepsis Campaign 2026, Duke-ISCVID 2023, Jones 2015, Berlin 2012, Fourth Universal Definition of MI, WHO Essential Medicines List): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+      "path": "plugins/criteria"
+    },
+    {
+      "id": "dailymed",
+      "kind": "source",
+      "category": "drug",
+      "title": "DailyMed FDA drug labels (U.S. National Library of Medicine)",
+      "summary": "DailyMed FDA drug labels (U.S. National Library of Medicine): a med-e1 source (drug information).",
+      "path": "plugins/dailymed"
+    },
+    {
+      "id": "drugbank",
+      "kind": "source",
+      "category": "drug",
+      "title": "DrugBank full database (DrugBank)",
+      "summary": "DrugBank full database (DrugBank): a med-e1 source (drug information).",
+      "path": "plugins/drugbank"
+    },
+    {
+      "id": "dsm5",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR)",
+      "summary": "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/dsm5"
+    },
+    {
+      "id": "endocrine",
+      "kind": "source",
+      "category": "guideline",
+      "title": "Endocrine Society clinical practice guidelines (JCEM)",
+      "summary": "Endocrine Society clinical practice guidelines (JCEM): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/endocrine"
+    },
+    {
+      "id": "esc",
+      "kind": "source",
+      "category": "guideline",
+      "title": "European Society of Cardiology (ESC) clinical practice guidelines",
+      "summary": "European Society of Cardiology (ESC) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/esc"
+    },
+    {
+      "id": "ese",
+      "kind": "source",
+      "category": "guideline",
+      "title": "European Society of Endocrinology (ESE) clinical practice guideline on hyponatraemia",
+      "summary": "European Society of Endocrinology (ESE) clinical practice guideline on hyponatraemia: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/ese"
+    },
+    {
+      "id": "europepmc",
+      "kind": "source",
+      "category": "literature",
+      "title": "Europe PMC",
+      "summary": "Europe PMC: a med-e1 source (biomedical literature (live)).",
+      "path": "plugins/europepmc"
+    },
+    {
+      "id": "foundations-omt",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Foundations of Osteopathic Medicine, 4th edition (Seffinger, AOA/Wolters Kluwer)",
+      "summary": "Foundations of Osteopathic Medicine, 4th edition (Seffinger, AOA/Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/foundations-omt"
+    },
+    {
+      "id": "fsmb",
+      "kind": "source",
+      "category": "standard",
+      "title": "FSMB Public Policy Compendium and adopted policy documents (Federation of State Medical Boards)",
+      "summary": "FSMB Public Policy Compendium and adopted policy documents (Federation of State Medical Boards): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+      "path": "plugins/fsmb"
+    },
+    {
+      "id": "goodman",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition (McGraw Hill)",
+      "summary": "Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/goodman"
+    },
+    {
+      "id": "gordis",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Gordis Epidemiology, 7th edition (Celentano & Szklo, Elsevier)",
+      "summary": "Gordis Epidemiology, 7th edition (Celentano & Szklo, Elsevier): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/gordis"
+    },
+    {
+      "id": "guyton",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Guyton and Hall Textbook of Medical Physiology, 15th edition (Hall & Hall, Elsevier)",
+      "summary": "Guyton and Hall Textbook of Medical Physiology, 15th edition (Hall & Hall, Elsevier): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/guyton"
+    },
+    {
+      "id": "harrison",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Harrison's Principles of Internal Medicine, 22nd edition (McGraw Hill)",
+      "summary": "Harrison's Principles of Internal Medicine, 22nd edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/harrison"
+    },
+    {
+      "id": "hpo",
+      "kind": "source",
+      "category": "terminology",
+      "title": "Human Phenotype Ontology (The Jackson Laboratory / Monarch Initiative)",
+      "summary": "Human Phenotype Ontology (The Jackson Laboratory / Monarch Initiative): a med-e1 source (terminologies, ontologies and code sets).",
+      "path": "plugins/hpo"
+    },
+    {
+      "id": "icd10",
+      "kind": "source",
+      "category": "terminology",
+      "title": "ICD-10-CM code descriptions (Centers for Medicare & Medicaid Services)",
+      "summary": "ICD-10-CM code descriptions (Centers for Medicare & Medicaid Services): a med-e1 source (terminologies, ontologies and code sets).",
+      "path": "plugins/icd10"
+    },
+    {
+      "id": "idsa",
+      "kind": "source",
+      "category": "guideline",
+      "title": "IDSA clinical practice guidelines (Infectious Diseases Society of America)",
+      "summary": "IDSA clinical practice guidelines (Infectious Diseases Society of America): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/idsa"
+    },
+    {
+      "id": "jawetz",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Jawetz, Melnick & Adelberg's Medical Microbiology, 29th edition (McGraw Hill)",
+      "summary": "Jawetz, Melnick & Adelberg's Medical Microbiology, 29th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/jawetz"
+    },
+    {
+      "id": "joint-commission",
+      "kind": "source",
+      "category": "standard",
+      "title": "The Joint Commission National Patient Safety Goals and Sentinel Event Alerts",
+      "summary": "The Joint Commission National Patient Safety Goals and Sentinel Event Alerts: a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+      "path": "plugins/joint-commission"
+    },
+    {
+      "id": "katzung",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Katzung's Basic & Clinical Pharmacology, 16th edition (McGraw Hill)",
+      "summary": "Katzung's Basic & Clinical Pharmacology, 16th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/katzung"
+    },
+    {
+      "id": "kdigo",
+      "kind": "source",
+      "category": "guideline",
+      "title": "KDIGO clinical practice guidelines (Kidney Disease: Improving Global Outcomes)",
+      "summary": "KDIGO clinical practice guidelines (Kidney Disease: Improving Global Outcomes): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/kdigo"
+    },
+    {
+      "id": "langman",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Langman's Medical Embryology, 15th edition (Wolters Kluwer)",
+      "summary": "Langman's Medical Embryology, 15th edition (Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/langman"
+    },
+    {
+      "id": "loinc",
+      "kind": "source",
+      "category": "terminology",
+      "title": "LOINC (Logical Observation Identifiers Names and Codes), Regenstrief Institute",
+      "summary": "LOINC (Logical Observation Identifiers Names and Codes), Regenstrief Institute: a med-e1 source (terminologies, ontologies and code sets).",
+      "path": "plugins/loinc"
+    },
+    {
+      "id": "mdcalc",
+      "kind": "source",
+      "category": "calculator",
+      "title": "MDCalc clinical calculators and diagnostic criteria (MDCalc)",
+      "summary": "MDCalc clinical calculators and diagnostic criteria (MDCalc): a med-e1 source (calculators and scores).",
+      "path": "plugins/mdcalc"
+    },
+    {
+      "id": "medlineplus",
+      "kind": "source",
+      "category": "consumer",
+      "title": "MedlinePlus health topics (U.S. National Library of Medicine)",
+      "summary": "MedlinePlus health topics (U.S. National Library of Medicine): a med-e1 source (consumer health information).",
+      "path": "plugins/medlineplus"
+    },
+    {
+      "id": "merck",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Merck Manual, Professional Version (Merck & Co.)",
+      "summary": "Merck Manual, Professional Version (Merck & Co.): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/merck"
+    },
+    {
+      "id": "moore",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Moore's Clinically Oriented Anatomy, 10th edition (Wolters Kluwer)",
+      "summary": "Moore's Clinically Oriented Anatomy, 10th edition (Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/moore"
+    },
+    {
+      "id": "nccn",
+      "kind": "source",
+      "category": "guideline",
+      "title": "NCCN Clinical Practice Guidelines in Oncology (National Comprehensive Cancer Network)",
+      "summary": "NCCN Clinical Practice Guidelines in Oncology (National Comprehensive Cancer Network): a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/nccn"
+    },
+    {
+      "id": "neligan",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Plastic Surgery, 5th edition (Neligan, Elsevier), six volumes",
+      "summary": "Plastic Surgery, 5th edition (Neligan, Elsevier), six volumes: a med-e1 source (textbooks and reference works).",
+      "path": "plugins/neligan"
+    },
+    {
+      "id": "nelson",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Nelson Textbook of Pediatrics, 22nd edition (Elsevier)",
+      "summary": "Nelson Textbook of Pediatrics, 22nd edition (Elsevier): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/nelson"
+    },
+    {
+      "id": "ods",
+      "kind": "source",
+      "category": "drug",
+      "title": "NIH Office of Dietary Supplements (ODS), Dietary Supplement Fact Sheets",
+      "summary": "NIH Office of Dietary Supplements (ODS), Dietary Supplement Fact Sheets: a med-e1 source (drug information).",
+      "path": "plugins/ods"
+    },
+    {
+      "id": "openfda",
+      "kind": "source",
+      "category": "drug",
+      "title": "openFDA, U.S. Food and Drug Administration",
+      "summary": "openFDA, U.S. Food and Drug Administration: a med-e1 source (drug information).",
+      "path": "plugins/openfda"
+    },
+    {
+      "id": "orphanet",
+      "kind": "source",
+      "category": "terminology",
+      "title": "Orphanet / Orphadata Science (rare diseases)",
+      "summary": "Orphanet / Orphadata Science (rare diseases): a med-e1 source (terminologies, ontologies and code sets).",
+      "path": "plugins/orphanet"
+    },
+    {
+      "id": "pathologyoutlines",
+      "kind": "source",
+      "category": "textbook",
+      "title": "PathologyOutlines.com textbook chapters",
+      "summary": "PathologyOutlines.com textbook chapters: a med-e1 source (textbooks and reference works).",
+      "path": "plugins/pathologyoutlines"
+    },
+    {
+      "id": "pubmed",
+      "kind": "source",
+      "category": "literature",
+      "title": "PubMed, U.S. National Library of Medicine, with PubMed Central full text and the NCBI Bookshelf",
+      "summary": "PubMed, U.S. National Library of Medicine, with PubMed Central full text and the NCBI Bookshelf: a med-e1 source (biomedical literature (live)).",
+      "path": "plugins/pubmed"
+    },
+    {
+      "id": "robbins",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Robbins & Cotran Pathologic Basis of Disease, 11th edition (Elsevier)",
+      "summary": "Robbins & Cotran Pathologic Basis of Disease, 11th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/robbins"
+    },
+    {
+      "id": "rxnorm",
+      "kind": "source",
+      "category": "drug",
+      "title": "RxNorm, U.S. National Library of Medicine",
+      "summary": "RxNorm, U.S. National Library of Medicine: a med-e1 source (drug information).",
+      "path": "plugins/rxnorm"
+    },
+    {
+      "id": "savarese",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Savarese, OMT Review: A Comprehensive Review in Osteopathic Medicine",
+      "summary": "Savarese, OMT Review: A Comprehensive Review in Osteopathic Medicine: a med-e1 source (textbooks and reference works).",
+      "path": "plugins/savarese"
+    },
+    {
+      "id": "statpearls",
+      "kind": "source",
+      "category": "textbook",
+      "title": "StatPearls [Internet] (StatPearls Publishing; NCBI Bookshelf)",
+      "summary": "StatPearls [Internet] (StatPearls Publishing; NCBI Bookshelf): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/statpearls"
+    },
+    {
+      "id": "uspstf",
+      "kind": "source",
+      "category": "guideline",
+      "title": "U.S. Preventive Services Task Force (USPSTF) recommendations",
+      "summary": "U.S. Preventive Services Task Force (USPSTF) recommendations: a med-e1 source (guideline libraries of professional societies and public agencies).",
+      "path": "plugins/uspstf"
+    },
+    {
+      "id": "williams-gyn",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Williams Gynecology, 4th edition (McGraw Hill)",
+      "summary": "Williams Gynecology, 4th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/williams-gyn"
+    },
+    {
+      "id": "williams-hem",
+      "kind": "source",
+      "category": "textbook",
+      "title": "Williams Hematology, 11th edition (McGraw Hill)",
+      "summary": "Williams Hematology, 11th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+      "path": "plugins/williams-hem"
+    },
+    {
+      "id": "uptodate",
+      "kind": "source",
+      "category": "point_of_care",
+      "title": "UpToDate",
+      "summary": "UpToDate, the point-of-care clinical reference, as an MCP server with six tools.",
+      "path": "plugins/uptodate"
+    }
+  ]
+}

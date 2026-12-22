@@ -1,0 +1,31 @@
+{
+  "id": "aap",
+  "package": "@med-e1/aap",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "American Academy of Pediatrics (AAP) clinical practice guidelines",
+  "version": "guidelines as of 2026-11-27",
+  "license": "Copyright American Academy of Pediatrics (Pediatrics)",
+  "url": "https://publications.aap.org/pediatrics",
+  "holds": "20 documents in 2,312 sections (2.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 20,
+    "sections": 2312,
+    "characters": 2019533,
+    "kinds": {
+      "guideline": 20
+    }
+  },
+  "pack": {
+    "file": "aap.sqlite",
+    "sha256": "91516784109150c3e3c7f4a2b7f9b6117368da91213431e071f3b83c8cabe03a",
+    "size": 2772992
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

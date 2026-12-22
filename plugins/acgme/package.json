@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/acgme",
+  "version": "1.0.0",
+  "description": "ACGME Common Program Requirements (Accreditation Council for Graduate Medical Education): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/acgme"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/acgme",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

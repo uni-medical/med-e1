@@ -1,0 +1,31 @@
+{
+  "id": "cdc-sti",
+  "package": "@med-e1/cdc-sti",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "CDC Sexually Transmitted Infections Treatment Guidelines",
+  "version": "full 2021 MMWR report and the CDC web pages as of 2026-11-28",
+  "license": "U.S. Government work (public domain); CDC/MMWR attribution requested",
+  "url": "https://www.cdc.gov/std/treatment-guidelines/",
+  "holds": "63 documents in 1,218 sections (1.5 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 63,
+    "sections": 1218,
+    "characters": 1468561,
+    "kinds": {
+      "guideline": 63
+    }
+  },
+  "pack": {
+    "file": "cdc-sti.sqlite",
+    "sha256": "701a47ec787349c28482f819918c727ef0159b06afbad7cb75152d35b26b31f8",
+    "size": 2109440
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

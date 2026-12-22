@@ -1,0 +1,49 @@
+#!/usr/bin/python3
+"""ae-profile <role> <profile> [--base headless|web] [--plugins <dir>] [--statics <dir>] [--check]
+
+Make the dsh profile of a role in $DSH_HOME, the one way everywhere: a fresh profile from dsh's shipped template
+(`dsh --profile <profile> --from-default-profile <base> --dump-config`), then `dsh plugin add` of the role's plugins
+(runtime/lib/aerules.py profile_plugins), then the composed profile once more. The engine runs it as root in a
+session's box before the session starts; the gate runs it on a proposer's commit; `ae-check --compose` runs it on a
+proposer's working tree. --check: only say whether the profile composes (it prints dsh's own output when it does not).
+"""
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
+import aerules  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog='ae-profile')
+    ap.add_argument('role', choices=list(aerules.ROLES))
+    ap.add_argument('profile')
+    ap.add_argument('--base', default='headless', choices=['headless', 'web'])
+    ap.add_argument('--plugins', default='/plugins')
+    ap.add_argument('--statics', default='/static-plugins')
+    ap.add_argument('--check', action='store_true')
+    a = ap.parse_args()
+    if not os.environ.get('DSH_HOME'):
+        print('ae-profile: DSH_HOME is not set', file=sys.stderr)
+        return 2
+    links = [f'link:{d}' for d in aerules.profile_plugins(a.role, Path(a.plugins), Path(a.statics))]
+    steps = [['dsh', '--profile', a.profile, '--from-default-profile', a.base, '--dump-config']]
+    if links:
+        steps.append(['dsh', 'plugin', '--profile', a.profile, 'add', *links])
+    steps.append(['dsh', '--profile', a.profile, '--dump-config'])
+    for cmd in steps:
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd='/tmp')
+        if p.returncode != 0:
+            print(f'ae-profile: `{" ".join(cmd[:6])} ...` failed ({p.returncode}):\n{(p.stdout or "")[-1500:]}{(p.stderr or "")[-3000:]}',
+                  file=sys.stderr)
+            return 1
+    print(f'{a.role} profile `{a.profile}` composes with {len(links)} plugin(s): '
+          + ', '.join(link.split(':', 1)[1] for link in links))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

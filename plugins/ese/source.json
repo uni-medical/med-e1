@@ -1,0 +1,31 @@
+{
+  "id": "ese",
+  "package": "@med-e1/ese",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "European Society of Endocrinology (ESE) clinical practice guideline on hyponatraemia",
+  "version": "ESE/ERBP hyponatraemia guideline, 2014",
+  "license": "Copyright European Society of Endocrinology (Eur J Endocrinol 2014;170(3):G1-G47)",
+  "url": "https://doi.org/10.1530/EJE-13-1020",
+  "holds": "1 documents in 187 sections (0.2 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 1,
+    "sections": 187,
+    "characters": 173423,
+    "kinds": {
+      "guideline": 1
+    }
+  },
+  "pack": {
+    "file": "ese.sqlite",
+    "sha256": "bad8275461f1497870040fae0abbcdf6e0ae63a85351976ebfae9cc5fd617f60",
+    "size": 270336
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "statpearls",
+  "package": "@med-e1/statpearls",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "StatPearls [Internet] (StatPearls Publishing; NCBI Bookshelf)",
+  "version": "NCBI LitArch release NBK430685, 2026",
+  "license": "each chapter's own statement (most CC BY-NC-ND 4.0, internal non-commercial use; the NCBI Bookshelf edition states CC BY 4.0); the chapter statement is returned",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+  "holds": "9,654 documents in 107,801 sections (211.1 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference",
+    "pubmed_search"
+  ],
+  "counts": {
+    "documents": 9654,
+    "sections": 107801,
+    "characters": 211114461,
+    "kinds": {
+      "textbook": 9654
+    }
+  },
+  "pack": {
+    "file": "statpearls.sqlite",
+    "sha256": "17b67846b7c0f167a8524d1c47cedd92c37ab286bf3fe213d50d08d75d245476",
+    "size": 271237120
+  },
+  "code": "server/statpearls.py",
+  "data_distribution": "not in this repository"
+}

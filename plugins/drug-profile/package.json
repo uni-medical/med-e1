@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/drug-profile",
+  "version": "1.0.0",
+  "description": "What the drug sources say about a drug, safety first: identity, label, monograph sections.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/drug-profile"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/drug-profile",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

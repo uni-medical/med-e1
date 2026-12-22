@@ -1,0 +1,31 @@
+{
+  "id": "gordis",
+  "package": "@med-e1/gordis",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Gordis Epidemiology, 7th edition (Celentano & Szklo, Elsevier)",
+  "version": "7th edition, 2025",
+  "license": "Copyright Elsevier (2025)",
+  "url": "https://www.clinicalkey.com/dura/browse/bookChapter/3-s2.0-C2020103101X",
+  "holds": "20 documents in 390 sections (1.4 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 20,
+    "sections": 390,
+    "characters": 1352341,
+    "kinds": {
+      "textbook": 20
+    }
+  },
+  "pack": {
+    "file": "gordis.sqlite",
+    "sha256": "ab9f5da7095eeae397b238dd395cceb1318374f6424b2312a28d6f9346cde91e",
+    "size": 1671168
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

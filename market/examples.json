@@ -1,0 +1,765 @@
+{
+  "index": {
+    "aad": {
+      "query": "acne",
+      "id": "aad:1-s2.0-S0190962223033893",
+      "title": "Guidelines of care for the management of acne vulgaris",
+      "kind": "guideline",
+      "count": 93
+    },
+    "aan": {
+      "query": "migraine",
+      "id": "aan:1158-Pharmacologic_Treatment_for_Migraine_Prevention_in_Adults_Pr/Migraine-PharmLactMed-InfoSheet_8-25-2026.pdf",
+      "title": "Migraine-PharmLactMed-InfoSheet 8-25-2026",
+      "kind": "guideline",
+      "count": 10
+    },
+    "aao-hns": {
+      "query": "sinusitis",
+      "id": "aao-hns:10.1002_ohn.1344",
+      "title": "Clinical Practice Guideline: Adult Sinusitis Update",
+      "kind": "guideline",
+      "count": 220
+    },
+    "aao-ppp": {
+      "query": "cataract",
+      "id": "aao-ppp:Cataract in the Adult Eye PPP_7.9.25",
+      "title": "Cataract in the Adult Eye PPP 2021",
+      "kind": "guideline",
+      "count": 270
+    },
+    "aaos": {
+      "query": "hip fracture",
+      "id": "aaos:hipfxcpg",
+      "title": "Management of Hip Fractures in Older Adults",
+      "kind": "guideline",
+      "count": 118
+    },
+    "aap": {
+      "query": "bronchiolitis",
+      "id": "aap:peds_2014-2742.pdf",
+      "title": "The Diagnosis, Management, and Prevention of Bronchiolitis",
+      "kind": "guideline",
+      "count": 115
+    },
+    "acc": {
+      "query": "aortic disease",
+      "id": "acc:2022 Aortic Disease Guideline.pdf",
+      "title": "2022 Aortic Disease Guideline",
+      "kind": "guideline",
+      "count": 584
+    },
+    "acep": {
+      "query": "head injury",
+      "id": "acep:1-s2.0-S0196064423000288",
+      "title": "Clinical Policy: Critical Issues in the Management of Adult Patients Presenting to the Emergency Department With Mild Traumatic Brain Injury",
+      "kind": "policy",
+      "count": 117
+    },
+    "acg": {
+      "query": "hepatitis",
+      "id": "acg:aasld-idsa-practice-guideline-on-treatment-of-chronic",
+      "title": "AASLD IDSA Practice Guideline on treatment of chronic hepatitis B",
+      "kind": "guideline",
+      "count": 101
+    },
+    "acgme": {
+      "query": "supervision",
+      "id": "acgme:cprresidency_2026.pdf",
+      "title": "cprresidency 2026",
+      "kind": "policy",
+      "count": 192
+    },
+    "acog": {
+      "query": "pregnancy",
+      "id": "acog:PB-2021-Anemia-in-Pregnancy",
+      "title": "Anemia in Pregnancy",
+      "kind": "guideline",
+      "count": 17
+    },
+    "acr": {
+      "query": "arthritis",
+      "id": "acr:osteoarthritis-guideline-2009.pdf",
+      "title": "osteoarthritis-guideline-2009",
+      "kind": "guideline",
+      "count": 202
+    },
+    "acr-ac": {
+      "query": "headache",
+      "id": "acr-ac:140",
+      "title": "Headache",
+      "kind": "guideline",
+      "count": 14
+    },
+    "ada": {
+      "query": "diabetes",
+      "id": "ada:ADA_ATA_AACE_Endocrinology_Guidelines:dc26s013",
+      "title": "13. Older Adults: Standards of Care in Diabetes—2026 (section PDF)",
+      "kind": "guideline",
+      "count": 87
+    },
+    "adams": {
+      "query": "epilepsy",
+      "id": "adams:276732326",
+      "title": "Epilepsy and Other Seizure Disorders",
+      "kind": "textbook",
+      "count": 63
+    },
+    "aha": {
+      "query": "stroke",
+      "id": "aha:2024 Guideline for the Primary Prevention of Stroke- A Guideline From the American Heart Association-American_STR.0000000000000475.pdf",
+      "title": "2024 Guideline for the Primary Prevention of Stroke: A Guideline From the American Heart Association/American Stroke Association",
+      "kind": "guideline",
+      "count": 303
+    },
+    "ama-ethics": {
+      "query": "consent",
+      "id": "ama-ethics:02-consent-communication-decision-making",
+      "title": "Chapter 2: Consent, Communication & Decision Making",
+      "kind": "policy",
+      "count": 21
+    },
+    "apa": {
+      "query": "schizophrenia",
+      "id": "apa:current:Schizophrenia_3rd_2020:02_Schizophrenia01",
+      "title": "Treatment of Patients With Schizophrenia, Third Edition",
+      "kind": "guideline",
+      "count": 6
+    },
+    "ash": {
+      "query": "thrombosis",
+      "id": "ash:ASH_VTE_2020_treatment-DVT-PE",
+      "title": "American Society of Hematology 2020 Guidelines for Management of Venous Thromboembolism: Treatment of Deep Vein Thrombosis and Pulmonary Embolism",
+      "kind": "guideline",
+      "count": 223
+    },
+    "aspen": {
+      "query": "nutrition",
+      "id": "aspen:nutritioncare/ASPEN-Pocket-Cards_Guidelines-Provision-Assessment-Nutrition-Support-Therapy-Pediatric-Critically-Ill-Patient.pdf",
+      "title": "ASPEN-Pocket-Cards Guidelines-Provision-Assessment-Nutrition-Support-Therapy-Pediatric-Critically-Ill-Patient",
+      "kind": "guideline",
+      "count": 22
+    },
+    "astro": {
+      "query": "radiation",
+      "id": "astro:Brain-Metastases_related-S1879-8500-21-00109-0",
+      "title": "Radiation Therapy for Brain Metastases: A Systematic Review",
+      "kind": "guideline",
+      "count": 33
+    },
+    "ats-chest": {
+      "query": "pneumonia",
+      "id": "ats-chest:1-s2.0-S0012369218324991",
+      "title": "Adult Outpatients With Acute Cough Due to Suspected Pneumonia or Influenza",
+      "kind": "guideline",
+      "count": 60
+    },
+    "aua": {
+      "query": "prostate",
+      "id": "aua:oncology/prostate-cancer-hypofractionated-radiotherapy-guideline.html",
+      "title": "Prostate Cancer: Hypofractionated Radiotherapy Guideline - American Urological Association",
+      "kind": "guideline",
+      "count": 24
+    },
+    "braunwald": {
+      "query": "heart failure",
+      "id": "braunwald:3-s2.0-B978044324974700064X",
+      "title": "Pathophysiology of heart failure",
+      "kind": "textbook",
+      "count": 44
+    },
+    "campbell-ortho": {
+      "query": "fracture",
+      "id": "campbell-ortho:3-s2.0-B9780443117633000728",
+      "title": "Malunited fractures",
+      "kind": "textbook",
+      "count": 201
+    },
+    "campbell-walsh": {
+      "query": "kidney",
+      "id": "campbell-walsh:3-s2.0-B9780323884051001504",
+      "title": "Contemporary open surgery of the kidney",
+      "kind": "textbook",
+      "count": 164
+    },
+    "cdc-mec": {
+      "query": "contraception",
+      "id": "cdc-mec:CDC_USMEC/when-to-start-contraception.pdf",
+      "title": "when-to-start-contraception",
+      "kind": "guideline",
+      "count": 7
+    },
+    "cdc-sti": {
+      "query": "syphilis",
+      "id": "cdc-sti:pages/syphilis.htm",
+      "title": "Syphilis - STI Treatment Guidelines",
+      "kind": "guideline",
+      "count": 9
+    },
+    "cdc-tb": {
+      "query": "tuberculosis",
+      "id": "cdc-tb:CDC_TB/html/tb_clinical-guidance_index.html",
+      "title": "Clinical Guidelines | Tuberculosis (TB) | CDC",
+      "kind": "guideline",
+      "count": 14
+    },
+    "cochrane": {
+      "query": "asthma",
+      "id": "cochrane:CD010346",
+      "title": "Yoga for asthma",
+      "kind": "review",
+      "count": 2
+    },
+    "criteria": {
+      "query": "sepsis",
+      "id": "criteria:surviving-sepsis-2026",
+      "title": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
+      "kind": "guideline",
+      "count": 258
+    },
+    "dailymed": {
+      "query": "metformin",
+      "id": "dailymed:7e41818c-60e9-4bcf-9586-7bb8d33d5e89",
+      "title": "metformin",
+      "kind": "drug_label",
+      "count": 50
+    },
+    "drugbank": {
+      "query": "aspirin",
+      "id": "drugbank:DB12445",
+      "title": "Nitroaspirin",
+      "kind": "drug",
+      "count": 5
+    },
+    "dsm5": {
+      "query": "anxiety",
+      "id": "dsm5:dsm-5-tr",
+      "title": "DSM-5-TR: Diagnostic and Statistical Manual of Mental Disorders",
+      "kind": "textbook",
+      "count": 2893
+    },
+    "endocrine": {
+      "query": "thyroid",
+      "id": "endocrine:jc.2018-01175.pdf",
+      "title": "Hypothalamic-Pituitary and Growth Disorders in Survivors of Childhood Cancer (2018)",
+      "kind": "guideline",
+      "count": 88
+    },
+    "esc": {
+      "query": "heart failure",
+      "id": "esc:ehag100",
+      "title": "2026 ESC Guidelines for the management of heart failure",
+      "kind": "guideline",
+      "count": 391
+    },
+    "ese": {
+      "query": "adrenal",
+      "id": "ese:g1.pdf",
+      "title": "Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia (ESE/ERBP 2014)",
+      "kind": "guideline",
+      "count": 187
+    },
+    "foundations-omt": {
+      "query": "osteopathic",
+      "id": "foundations-omt:pp31-36",
+      "title": "Foundations of Osteopathic Medicine, 4th ed. — pp. 31–36",
+      "kind": "textbook",
+      "count": 43
+    },
+    "fsmb": {
+      "query": "licensure",
+      "id": "fsmb:professionalism-in-the-context-of-assessment-in-licensure",
+      "title": "Professionalism in the context of assessment in licensure",
+      "kind": "policy",
+      "count": 23
+    },
+    "goodman": {
+      "query": "pharmacokinetics",
+      "id": "goodman:02-Pharmacokinetics-The-Dynamics-of-Drug-Absorption-Distribution-Metabolism-and-Elimination",
+      "title": "Pharmacokinetics: The Dynamics of Drug Absorption, Distribution, Metabolism, and Elimination",
+      "kind": "textbook",
+      "count": 54
+    },
+    "gordis": {
+      "query": "incidence",
+      "id": "gordis:3-s2.0-B978032387775600022X",
+      "title": "More on risk: Estimating the potential for prevention",
+      "kind": "textbook",
+      "count": 19
+    },
+    "guyton": {
+      "query": "cardiac output",
+      "id": "guyton:3-s2.0-B9780443111013000202",
+      "title": "Cardiac Output, Venous Return, and Their Regulation",
+      "kind": "textbook",
+      "count": 47
+    },
+    "harrison": {
+      "query": "asthma",
+      "id": "harrison:294354591",
+      "title": "Chapter 298: Asthma",
+      "kind": "textbook",
+      "count": 9
+    },
+    "hpo": {
+      "query": "ataxia",
+      "id": "hpo:HP:0001251",
+      "title": "Ataxia",
+      "kind": "phenotype",
+      "count": 4
+    },
+    "icd10": {
+      "query": "asthma",
+      "id": "icd10:J45",
+      "title": "J45 Asthma",
+      "kind": "code",
+      "count": 26
+    },
+    "idsa": {
+      "query": "pneumonia",
+      "id": "idsa:pdf/2019_community-acquired-pneumonia-cap-in-adults.pdf",
+      "title": "ATS/IDSA Guidelines for Diagnosis and Treatment of Adults with Community-Acquired Pneumonia",
+      "kind": "guideline",
+      "count": 101
+    },
+    "jawetz": {
+      "query": "bacteria",
+      "id": "jawetz:23-Mycobacteria",
+      "title": "Mycobacteria",
+      "kind": "textbook",
+      "count": 50
+    },
+    "joint-commission": {
+      "query": "patient safety",
+      "id": "jc:JointCommission_NPSG_SEA_2026-11-27/Sentinel_Event_Alerts/SEA 57 Safety Culture and Leadership FINAL3.pdf",
+      "title": "JointCommission NPSG SEA 2026-11-27 — SEA 57 Safety Culture and Leadership FINAL3",
+      "kind": "guideline",
+      "count": 25
+    },
+    "katzung": {
+      "query": "pharmacokinetics",
+      "id": "katzung:03-Pharmacokinetics-Pharmacodynamics-Rational-Dosing-the-Time-Course-of-Drug-Action",
+      "title": "Pharmacokinetics & Pharmacodynamics: Rational Dosing & the Time Course of Drug Action",
+      "kind": "textbook",
+      "count": 36
+    },
+    "kdigo": {
+      "query": "kidney",
+      "id": "kdigo:living-kidney-donor/KDIGO-2017-Living-Kidney-Donors-Guideline.pdf",
+      "title": "KDIGO-2017-Living-Kidney-Donors-Guideline",
+      "kind": "guideline",
+      "count": 512
+    },
+    "langman": {
+      "query": "neural tube",
+      "id": "langman:253321310",
+      "title": "6: Third to Eighth Weeks: The Embryonic Period",
+      "kind": "textbook",
+      "count": 25
+    },
+    "mdcalc": {
+      "query": "stroke",
+      "id": "mdcalc:plan-score-stroke",
+      "title": "PLAN Score for Stroke",
+      "kind": "calculator",
+      "count": 5
+    },
+    "medlineplus": {
+      "query": "asthma",
+      "id": "medlineplus:2",
+      "title": "Asthma",
+      "kind": "topic",
+      "count": 4
+    },
+    "merck": {
+      "query": "asthma",
+      "id": "merck:professional/pulmonary-disorders/asthma-and-related-disorders/asthma",
+      "title": "Asthma",
+      "kind": "topic",
+      "count": 39
+    },
+    "moore": {
+      "query": "anatomy",
+      "id": "moore:013_261962096_back",
+      "title": "2: Back",
+      "kind": "textbook",
+      "count": 51
+    },
+    "nccn": {
+      "query": "breast cancer",
+      "id": "nccn:breast",
+      "title": "Breast Cancer",
+      "kind": "guideline",
+      "count": 693
+    },
+    "neligan": {
+      "query": "reconstruction",
+      "id": "neligan:3-s2.0-B9780323810401000139",
+      "title": "Lip reconstruction",
+      "kind": "textbook",
+      "count": 22
+    },
+    "nelson": {
+      "query": "asthma",
+      "id": "nelson:3-s2.0-B9780323883054001851",
+      "title": "Childhood Asthma",
+      "kind": "textbook",
+      "count": 51
+    },
+    "ods": {
+      "query": "vitamin D",
+      "id": "ods:vitamind-consumer",
+      "title": "Vitamin D",
+      "kind": "fact_sheet",
+      "count": 11
+    },
+    "orphanet": {
+      "query": "cystic fibrosis",
+      "id": "orphanet:586",
+      "title": "Cystic fibrosis",
+      "kind": "disease",
+      "count": 7
+    },
+    "pathologyoutlines": {
+      "query": "carcinoma",
+      "id": "pathologyoutlines:topic/anusadenocarcinoma.html",
+      "title": "Adenocarcinoma",
+      "kind": "textbook",
+      "count": 29
+    },
+    "robbins": {
+      "query": "inflammation",
+      "id": "robbins:3-s2.0-B9780443264528000126",
+      "title": "Inflammation and repair",
+      "kind": "textbook",
+      "count": 84
+    },
+    "savarese": {
+      "query": "sacrum",
+      "id": "savarese:p111",
+      "title": "OMT Review: pages 111-120",
+      "kind": "textbook",
+      "count": 22
+    },
+    "statpearls": {
+      "query": "asthma",
+      "id": "statpearls:article-17920",
+      "title": "Asthma",
+      "kind": "textbook",
+      "count": 14
+    },
+    "uspstf": {
+      "query": "screening",
+      "id": "uspstf:365",
+      "title": "Thyroid Cancer: Screening -- Adults",
+      "kind": "guideline",
+      "count": 2
+    },
+    "williams-gyn": {
+      "query": "endometriosis",
+      "id": "williams:241008650",
+      "title": "Endometriosis",
+      "kind": "textbook",
+      "count": 42
+    },
+    "williams-hem": {
+      "query": "anemia",
+      "id": "williams-hem:309804062",
+      "title": "Immune Aplastic Anemia",
+      "kind": "textbook",
+      "count": 32
+    }
+  },
+  "aspirin": [
+    {
+      "id": "drugbank:DB12445",
+      "title": "Nitroaspirin"
+    },
+    {
+      "id": "drugbank:DB13612",
+      "title": "Carbaspirin calcium"
+    },
+    {
+      "id": "drugbank:DB00945",
+      "title": "Acetylsalicylic acid"
+    }
+  ],
+  "captures": {
+    "medical-calculator": {
+      "tool": "medical_calculator",
+      "args": {
+        "formula": "curb65",
+        "inputs": {
+          "age_years": 72,
+          "confusion": 0,
+          "respiratory_rate": 32,
+          "systolic_bp": 112,
+          "diastolic_bp": 68,
+          "bun_mg_dl": 28
+        }
+      },
+      "result": {
+        "curb65_score": 3,
+        "points": {
+          "urea_mmol_l (from BUN mg/dL)": 10.0,
+          "urea > 7 mmol/L": 1,
+          "respiratory rate >= 30": 1,
+          "age >= 65": 1
+        }
+      }
+    },
+    "medref": {
+      "tool": "medical_calculator",
+      "args": {
+        "formula": "curb65",
+        "inputs": {
+          "age_years": 72,
+          "confusion": 0,
+          "respiratory_rate": 32,
+          "systolic_bp": 112,
+          "diastolic_bp": 68
+        }
+      },
+      "result": {
+        "curb65_score": 2,
+        "points": {
+          "respiratory rate >= 30": 1,
+          "age >= 65": 1
+        },
+        "score_is_lower_bound": true,
+        "missing_inputs": [
+          "urea_mmol_l"
+        ],
+        "possible_score_range": [
+          2,
+          3
+        ]
+      }
+    },
+    "loinc": {
+      "tool": "loinc_lookup",
+      "args": {
+        "query": "4548-4"
+      },
+      "result": {
+        "code": "4548-4",
+        "long_name": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+    },
+    "loinc-lookup": {
+      "tool": "loinc_lookup",
+      "args": {
+        "query": "4548-4"
+      },
+      "result": {
+        "code": "4548-4",
+        "long_name": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+    },
+    "clinvar": {
+      "tool": "clinvar_lookup",
+      "args": {
+        "gene": "BRCA1",
+        "limit": 2
+      },
+      "result": {
+        "id": 290685,
+        "gene": "BRCA1",
+        "hgvs": "c.80G>C (p.Cys27Ser)"
+      }
+    },
+    "clinvar-lookup": {
+      "tool": "clinvar_lookup",
+      "args": {
+        "gene": "BRCA1",
+        "limit": 2
+      },
+      "result": {
+        "id": 290685,
+        "gene": "BRCA1",
+        "hgvs": "c.80G>C (p.Cys27Ser)"
+      }
+    },
+    "rxnorm": {
+      "tool": "drug_profile",
+      "args": {
+        "name": "metformin"
+      },
+      "result": {
+        "id": "rxnorm:6809",
+        "title": "metformin",
+        "source": "rxnorm"
+      }
+    },
+    "drug-profile": {
+      "tool": "drug_profile",
+      "args": {
+        "name": "metformin"
+      },
+      "result": {
+        "id": "rxnorm:6809",
+        "title": "metformin",
+        "source": "rxnorm"
+      }
+    },
+    "aacom-glossary": {
+      "tool": "osteopathic_terminology",
+      "args": {
+        "query": "sacral torsion",
+        "limit": 3
+      },
+      "result": {
+        "term": "left on left (forward) sacral torsion"
+      }
+    },
+    "osteopathic-terminology": {
+      "tool": "osteopathic_terminology",
+      "args": {
+        "query": "sacral torsion",
+        "limit": 3
+      },
+      "result": {
+        "term": "left on left (forward) sacral torsion"
+      }
+    },
+    "pubmed": {
+      "tool": "pubmed_search",
+      "args": {
+        "query": "asthma",
+        "max_results": 3
+      },
+      "result": {
+        "pmid": "26335832",
+        "title": "Asthma: definitions and pathophysiology."
+      }
+    },
+    "pubmed-search": {
+      "tool": "pubmed_search",
+      "args": {
+        "query": "asthma",
+        "max_results": 3
+      },
+      "result": {
+        "pmid": "26335832",
+        "title": "Asthma: definitions and pathophysiology."
+      }
+    },
+    "europepmc": {
+      "tool": "_europepmc_search",
+      "args": {
+        "q": "asthma",
+        "max_results": 3
+      },
+      "result": {
+        "pmid": "43199014",
+        "title": "A rationale is not an audit trail: Chain-of-thought prompting in asthma care."
+      }
+    },
+    "openfda": {
+      "tool": "drug_recall",
+      "args": {
+        "name": "metformin",
+        "limit": 3
+      },
+      "result": {
+        "recall_number": "D-0657-2026"
+      }
+    },
+    "drug-recall": {
+      "tool": "drug_recall",
+      "args": {
+        "name": "metformin",
+        "limit": 3
+      },
+      "result": {
+        "recall_number": "D-0657-2026"
+      }
+    },
+    "uptodate": {
+      "tool": "mcp__utd__utd_search",
+      "args": {
+        "query": "asthma",
+        "limit": 3
+      },
+      "result": {
+        "topic_id": "544",
+        "title": "Characterizing severe asthma phenotypes",
+        "kind": "clinical"
+      }
+    }
+  },
+  "drugbank": {
+    "metformin": {
+      "input": {
+        "query": "metformin",
+        "source": "drugbank",
+        "limit": 1
+      },
+      "hit": {
+        "source": "drugbank",
+        "title": "Metformin",
+        "id": "drugbank:DB00331"
+      },
+      "args": {
+        "id": "drugbank:DB00331",
+        "max_chars": 200
+      },
+      "doc": {
+        "source": "drugbank",
+        "title": "Metformin",
+        "id": "drugbank:DB00331",
+        "kind": "drug",
+        "url": "https://go.drugbank.com/drugs/DB00331",
+        "updated": ""
+      }
+    },
+    "aspirin": {
+      "input": {
+        "query": "aspirin",
+        "source": "drugbank",
+        "limit": 1
+      },
+      "hit": {
+        "source": "drugbank",
+        "title": "Nitroaspirin",
+        "id": "drugbank:DB12445"
+      },
+      "args": {
+        "id": "drugbank:DB12445",
+        "max_chars": 200
+      },
+      "doc": {
+        "source": "drugbank",
+        "title": "Nitroaspirin",
+        "id": "drugbank:DB12445",
+        "kind": "drug",
+        "url": "https://go.drugbank.com/drugs/DB12445",
+        "updated": ""
+      }
+    },
+    "refine": {
+      "input": {
+        "query": "aspirin",
+        "source": "drugbank",
+        "limit": 8
+      },
+      "hit": {
+        "source": "drugbank",
+        "title": "Acetylsalicylic acid",
+        "id": "drugbank:DB00945"
+      },
+      "args": {
+        "id": "drugbank:DB00945",
+        "max_chars": 200
+      },
+      "doc": {
+        "source": "drugbank",
+        "title": "Acetylsalicylic acid",
+        "id": "drugbank:DB00945",
+        "kind": "drug",
+        "url": "https://go.drugbank.com/drugs/DB00945"
+      },
+      "rank": 3
+    }
+  }
+}

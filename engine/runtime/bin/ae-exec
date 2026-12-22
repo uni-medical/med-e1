@@ -1,0 +1,31 @@
+#!/bin/sh
+# ae-exec <user> <cwd> [--mask <path>]... -- <command> [arguments]
+#
+# How the engine runs a command in a box (as root, already inside its namespaces): in <cwd>, as <user> (root: as it
+# is). With masks, in a mount namespace of its own in which each <path> is gone: a file is /opt/ae/bin/ae-unavailable,
+# a directory an empty read-only tmpfs. That is how a task session lacks the gated programs its task does not allow
+# (runtime/gates), while root in the same box (dsh plugin add) has them. The environment is passed on as it is.
+set -eu
+user=$1; cwd=$2; shift 2
+masks=""
+while [ "$1" != "--" ]; do
+  [ "$1" = "--mask" ] || { echo "ae-exec: unexpected argument $1" >&2; exit 2; }
+  masks="$masks $2"; shift 2
+done
+shift
+if [ -n "$masks" ] && [ -z "${AE_EXEC_MASKED:-}" ]; then
+  flags=""
+  for m in $masks; do flags="$flags --mask $m"; done
+  AE_EXEC_MASKED=1 exec unshare --mount --propagation private -- "$0" "$user" "$cwd" $flags -- "$@"
+fi
+for m in $masks; do
+  if [ -d "$m" ] && [ ! -L "$m" ]; then
+    mount -t tmpfs -o ro,mode=755,size=4k ae-gate "$m"
+  elif [ -e "$m" ]; then
+    mount --bind /opt/ae/bin/ae-unavailable "$m" && mount -o remount,bind,ro "$m"
+  fi
+done
+unset AE_EXEC_MASKED
+cd "$cwd"
+[ "$user" = root ] && exec "$@"
+exec setpriv --reuid="$user" --regid="$user" --init-groups -- "$@"

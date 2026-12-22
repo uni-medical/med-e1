@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/ehr-clinical-note",
+  "version": "1.0.0",
+  "description": "For a clinical note, assessment or plan written into a patient's record after a chart review, when the task gives you the record (FHIR/EHR data: problems, medicines, labs, notes, vitals, procedures) and asks for notes, orders or a plan.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/ehr-clinical-note"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/ehr-clinical-note",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "skills",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": "*"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ehr-clinical-note",
+    "description": "For a clinical note, assessment or plan written into a patient's record after a chart review, when the task gives you the record (FHIR/EHR data: problems, medicines, labs, notes, vitals, procedures) and asks for notes, orders or a plan."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ada",
+  "package": "@med-e1/ada",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "American Diabetes Association (ADA) Standards of Care in Diabetes, American Thyroid Association (ATA) and American Association of Clinical Endocrinology (AACE) guidelines",
+  "version": "ADA Standards of Care 2026; ATA 2014-2026; AACE 2019-2026; as of 2026-11-30",
+  "license": "ADA Standards of Care are published openly by Diabetes Care; ATA and AACE guidelines: publisher copyright",
+  "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+  "holds": "39 documents in 7,034 sections (7.2 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 39,
+    "sections": 7034,
+    "characters": 7194390,
+    "kinds": {
+      "guideline": 39
+    }
+  },
+  "pack": {
+    "file": "ada.sqlite",
+    "sha256": "737ad4c6378b95a805f698d48b71a3e9559aad4c4f70e70b5605982a0965ecbb",
+    "size": 11456512
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

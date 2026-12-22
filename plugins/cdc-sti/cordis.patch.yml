@@ -1,0 +1,4 @@
+# cdc-sti: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: cdc-sti
+      name: '@med-e1/cdc-sti'

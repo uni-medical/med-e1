@@ -1,0 +1,31 @@
+{
+  "id": "fsmb",
+  "package": "@med-e1/fsmb",
+  "kind": "source",
+  "type": "standard",
+  "type_title": "Clinical criteria, professional standards, policy and ethics",
+  "title": "FSMB Public Policy Compendium and adopted policy documents (Federation of State Medical Boards)",
+  "version": "Public Policy Compendium 2026-27 and its linked policies",
+  "license": "Copyright Federation of State Medical Boards",
+  "url": "https://www.fsmb.org/advocacy/fsmb-policies/",
+  "holds": "33 documents in 1,283 sections (1.3 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 33,
+    "sections": 1283,
+    "characters": 1332844,
+    "kinds": {
+      "policy": 33
+    }
+  },
+  "pack": {
+    "file": "fsmb.sqlite",
+    "sha256": "ee06e741435cd5919c1642b3c714950b77373f43706dbe48c40742670998011b",
+    "size": 1855488
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

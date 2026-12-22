@@ -1,0 +1,31 @@
+{
+  "id": "aha",
+  "package": "@med-e1/aha",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "American Heart Association (AHA) guidelines and scientific statements",
+  "version": "135 documents",
+  "license": "Copyright American Heart Association (Circulation, Stroke and other AHA journals); each article under its own terms",
+  "url": "https://professional.heart.org/en/guidelines-and-statements",
+  "holds": "135 documents in 22,553 sections (21.5 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 135,
+    "sections": 22553,
+    "characters": 21471539,
+    "kinds": {
+      "guideline": 135
+    }
+  },
+  "pack": {
+    "file": "aha.sqlite",
+    "sha256": "37baddd229725476c828e12d4bfa4c4a8803e4bf9c68525fae80b456265c4ef9",
+    "size": 36368384
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

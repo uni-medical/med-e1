@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/katzung",
+  "version": "1.0.0",
+  "description": "Katzung's Basic & Clinical Pharmacology, 16th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/katzung"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/katzung",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

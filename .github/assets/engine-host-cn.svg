@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-label="主机配置">
+  <title>主机配置</title>
+  <style>
+    svg { color: #106666 }
+    rect { fill: #E8F5F4; stroke: #B3D8D2 }
+    text { font: 600 16px system-ui, 'Noto Sans CJK SC', sans-serif; fill: currentColor }
+    .short { display: none }
+    @media (max-width: 125px) {
+      .wide { display: none }
+      .short { display: inline }
+      text { font-size: 15px }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #B3E5DC }
+      rect { fill: #132E32; stroke: #33615F }
+    }
+  </style>
+  <rect x="0.5%" y="1" width="99%" height="44" rx="9"/>
+  <g class="wide">
+    <g transform="translate(-50 12)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <svg x="50%" width="22" height="22" viewBox="0 0 24 24"><path d="M4.5 3.5h15a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2ZM4.5 13.5h15a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z"/><circle fill="currentColor" r=".55" cx="7" cy="7"/><circle fill="currentColor" r=".55" cx="7" cy="17"/></svg>
+    </g>
+    <text x="50%" y="29" text-anchor="middle" dx="15">主机配置</text>
+  </g>
+  <text class="short" x="50%" y="28" text-anchor="middle">主机配置</text>
+</svg>

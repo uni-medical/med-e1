@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""new_task: see engine/README.md. A thin wrapper over ae/cli.py."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ae.cli import main
+sys.exit(main('new_task', sys.argv[1:]))

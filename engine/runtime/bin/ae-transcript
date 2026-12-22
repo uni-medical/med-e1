@@ -1,0 +1,73 @@
+#!/usr/bin/python3
+"""ae-transcript <directory> [--list] [--session <id>] [--all] [--facts] [--json]
+
+A session's whole trajectory as text you can read: its tools, its system prompt, every message, tool call and tool
+result in order. <directory> is a session's directory of a step (.../step-3/task-1, .../step-3/proposer) or a dsh
+home (.../dsh_home).
+
+  (nothing)          the session the directory was made for
+  --list             the sessions in it (a session may have started subagents)
+  --session <id>     that one
+  --all              every one, one after the other
+  --facts            counts instead of text: steps, calls of each tool, skills loaded, tool errors, how it ended
+  --json             the raw events, a JSON object a line
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
+import aetranscript  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog='ae-transcript', description=__doc__.split('\n\n')[1])
+    ap.add_argument('directory')
+    ap.add_argument('--list', action='store_true')
+    ap.add_argument('--session')
+    ap.add_argument('--all', action='store_true')
+    ap.add_argument('--facts', action='store_true')
+    ap.add_argument('--json', action='store_true')
+    a = ap.parse_args()
+    home = Path(a.directory)
+    if (home / 'dsh_home').is_dir():
+        home = home / 'dsh_home'
+    if not (home / 'sessions').is_dir():
+        print(f'ae-transcript: {a.directory} holds no sessions (a step\'s task-<i> or proposer directory, or a dsh_home)',
+              file=sys.stderr)
+        return 1
+    found = aetranscript.sessions(home)
+    if a.list:
+        for s in found:
+            f = aetranscript.facts(s['events'])
+            print(f"{s['id']}\t{'subagent' if s['subagent'] else 'session'}\t{f['steps']} steps\t{len(s['events'])} events")
+        return 0
+    if a.session:
+        want = a.session if a.session.startswith('session-') else f'session-{a.session}'
+        chosen = [s for s in found if s['id'] == want]
+    elif a.all:
+        chosen = found
+    else:
+        chosen = [s for s in found if not s['subagent']][:1]
+    if not chosen:
+        print('ae-transcript: no such session (--list shows them)', file=sys.stderr)
+        return 1
+    for s in chosen:
+        if a.json:
+            for e in s['events']:
+                print(json.dumps(e, ensure_ascii=False))
+        elif a.facts:
+            print(json.dumps({'session': s['id'], **aetranscript.facts(s['events'])}, indent=2, ensure_ascii=False))
+        else:
+            if len(chosen) > 1:
+                print(f"# {s['id']}{' (subagent)' if s['subagent'] else ''}\n")
+            sys.stdout.write(aetranscript.markdown(s['events']))
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        sys.exit(0)

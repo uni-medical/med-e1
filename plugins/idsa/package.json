@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/idsa",
+  "version": "1.0.0",
+  "description": "IDSA clinical practice guidelines (Infectious Diseases Society of America): a med-e1 source (guideline libraries of professional societies and public agencies).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/idsa"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/idsa",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

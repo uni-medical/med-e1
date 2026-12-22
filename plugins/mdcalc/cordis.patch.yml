@@ -1,0 +1,4 @@
+# mdcalc: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: mdcalc
+      name: '@med-e1/mdcalc'

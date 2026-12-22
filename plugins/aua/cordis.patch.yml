@@ -1,0 +1,4 @@
+# aua: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: aua
+      name: '@med-e1/aua'

@@ -1,0 +1,27 @@
+{
+  "name": "@med-e1/loinc",
+  "version": "1.0.0",
+  "description": "LOINC (Logical Observation Identifiers Names and Codes), Regenstrief Institute: a med-e1 source (terminologies, ontologies and code sets).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/loinc"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/loinc",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md",
+    "server"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

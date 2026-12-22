@@ -1,0 +1,31 @@
+{
+  "id": "cdc-mec",
+  "package": "@med-e1/cdc-mec",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "CDC U.S. Medical Eligibility Criteria / Selected Practice Recommendations 2024",
+  "version": "2024 edition",
+  "license": "U.S. Government work (public domain); CDC asks for attribution",
+  "url": "https://www.cdc.gov/contraception/hcp/usmec/index.html",
+  "holds": "26 documents in 952 sections (1.1 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 26,
+    "sections": 952,
+    "characters": 1134899,
+    "kinds": {
+      "guideline": 26
+    }
+  },
+  "pack": {
+    "file": "cdc-mec.sqlite",
+    "sha256": "0b974624d93345cd623bcdd921dfd8c20b6404915bf32320f9764813d0b13ed2",
+    "size": 1486848
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

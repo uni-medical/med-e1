@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/joint-commission",
+  "version": "1.0.0",
+  "description": "The Joint Commission National Patient Safety Goals and Sentinel Event Alerts: a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/joint-commission"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/joint-commission",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/medlineplus",
+  "version": "1.0.0",
+  "description": "MedlinePlus health topics (U.S. National Library of Medicine): a med-e1 source (consumer health information).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/medlineplus"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/medlineplus",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ods",
+  "package": "@med-e1/ods",
+  "kind": "source",
+  "type": "drug",
+  "type_title": "Drug information",
+  "title": "NIH Office of Dietary Supplements (ODS), Dietary Supplement Fact Sheets",
+  "version": "fact sheets as of 2026-12-04, each with its own Updated date",
+  "license": "U.S. Government work (public domain); NIH Office of Dietary Supplements",
+  "url": "https://ods.od.nih.gov/factsheets/list-all/",
+  "holds": "82 documents in 748 sections (1.9 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference",
+    "drug_profile"
+  ],
+  "counts": {
+    "documents": 82,
+    "sections": 748,
+    "characters": 1914807,
+    "kinds": {
+      "fact_sheet": 82
+    }
+  },
+  "pack": {
+    "file": "ods.sqlite",
+    "sha256": "0beeb9089e1a3d8ac32c6ba6c737b401de7b3fb439ad3438282075a5b2bd0e3f",
+    "size": 2318336
+  },
+  "code": "server/ods.py",
+  "data_distribution": "not in this repository"
+}

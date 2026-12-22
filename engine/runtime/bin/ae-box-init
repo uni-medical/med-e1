@@ -1,0 +1,121 @@
+#!/usr/bin/python3
+"""ae-box-init <conf.json> -- the root of a box, as root, as PID 1 of the box's new PID namespace, in its new mount,
+UTS and IPC namespaces and in its user's network namespace. The engine starts it on the host (ae/cluster.py):
+
+    nsenter --net=/proc/<the user's holder>/ns/net -- unshare --mount --uts --ipc --pid --fork --propagation private \\
+        /usr/bin/python3 <engine>/runtime/bin/ae-box-init <box dir>/conf.json
+
+It makes the box's filesystem from the host's (a whitelist: what is not named here is not there), pivots into it,
+and then only reaps orphans until the engine kills it, which ends every process of the box.
+
+    /usr /etc            the host's, read-only (with what conf.json hides covered); /etc/hosts and /etc/resolv.conf
+                         the box's own
+    /opt /var /home /run /root /dev/shm    empty tmpfs; /dev: the usual devices, /dev/net/tun and /dev/fuse (a
+                         rootless docker), a devpts of its own
+    /proc                the box's processes only; /sys read-only
+    everything else      conf.json's binds: [[host path, path in the box, "ro" | "rw"], ...]
+
+conf.json: {name, hostname, root (an empty directory of the host: where the new root is mounted), binds, hosts,
+resolv (files of the host), hide (host paths under /usr or /etc that the box must not see)}.
+"""
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+
+conf = json.load(open(sys.argv[1]))
+R = conf['root']
+
+
+def sh(*cmd: str) -> None:
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode != 0:
+        sys.exit(f'ae-box-init: {" ".join(cmd)} failed: {p.stderr.strip()}')
+
+
+def mkdir(path: str, mode: int = 0o755) -> None:
+    os.makedirs(path, exist_ok=True)
+    os.chmod(path, mode)
+
+
+def tmpfs(target: str, mode: str = '755', extra: str = '') -> None:
+    mkdir(target)
+    sh('mount', '-t', 'tmpfs', '-o', f'mode={mode},nosuid,nodev{extra}', 'ae-box', target)
+
+
+def bind(src: str, target: str, ro: bool) -> None:
+    """Bind src (a host path) at target (a path below R; a file or a directory, as src is)."""
+    if os.path.isdir(src):
+        os.makedirs(target, exist_ok=True)
+    else:
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        if not os.path.lexists(target):
+            open(target, 'a').close()
+    sh('mount', '--rbind' if src in ('/sys', '/dev') else '--bind', src, target)
+    if ro:
+        sh('mount', '-o', 'remount,bind,ro', target)
+
+
+sh('mount', '--make-rprivate', '/')
+tmpfs(R)
+for name in sorted(os.listdir('/')):                 # the host's top-level links (a merged /usr: /bin -> usr/bin, ...)
+    p = os.path.join('/', name)
+    if os.path.islink(p) and os.readlink(p).startswith('usr/'):
+        os.symlink(os.readlink(p), os.path.join(R, name))
+for d in ('usr', 'etc'):
+    bind(f'/{d}', f'{R}/{d}', True)
+for h in conf.get('hide') or []:                      # e.g. the engine's own state, which is under /usr/lib
+    real = os.path.realpath(h)
+    if real.startswith(('/usr/', '/etc/')) and os.path.isdir(real):
+        sh('mount', '-t', 'tmpfs', '-o', 'ro,mode=000,size=4k', 'ae-hidden', R + real)
+for d, mode in (('opt', '755'), ('var', '755'), ('home', '755'), ('root', '700'), ('run', '755'), ('dev', '755')):
+    tmpfs(f'{R}/{d}', mode)
+for d in ('proc', 'sys', 'tmp', 'var/lib', 'var/log', 'var/cache', 'var/tmp', 'run/user', 'run/lock'):
+    mkdir(f'{R}/{d}')
+os.symlink('/run', f'{R}/var/run')
+os.symlink('/run/lock', f'{R}/var/lock')
+for dev in ('null', 'zero', 'full', 'random', 'urandom', 'tty', 'net/tun', 'fuse'):
+    if os.path.exists(f'/dev/{dev}'):
+        bind(f'/dev/{dev}', f'{R}/dev/{dev}', False)
+mkdir(f'{R}/dev/pts')
+sh('mount', '-t', 'devpts', '-o', 'newinstance,ptmxmode=0666,mode=620,gid=5', 'devpts', f'{R}/dev/pts')
+os.symlink('pts/ptmx', f'{R}/dev/ptmx')
+tmpfs(f'{R}/dev/shm', '1777')
+for name, target in (('fd', '/proc/self/fd'), ('stdin', '/proc/self/fd/0'), ('stdout', '/proc/self/fd/1'),
+                     ('stderr', '/proc/self/fd/2')):
+    os.symlink(target, f'{R}/dev/{name}')
+bind('/sys', f'{R}/sys', True)
+# shorter targets first: a bind inside another bind's directory lands on top of it
+for src, target, mode in sorted(conf['binds'], key=lambda b: b[1].count('/')):
+    bind(src, R + target, mode == 'ro')
+# /etc/resolv.conf may be a link into /run (systemd-resolved): then the box's file goes where the link points
+real = os.path.realpath('/etc/resolv.conf')
+if real.startswith('/run/'):
+    os.makedirs(os.path.dirname(R + real), exist_ok=True)
+    with open(R + real, 'w') as f:
+        f.write(open(conf['resolv']).read())
+else:
+    bind(conf['resolv'], f'{R}/etc/resolv.conf', True)
+bind(conf['hosts'], f'{R}/etc/hosts', False)
+sh('hostname', conf['hostname'])
+os.chdir(R)
+os.mkdir('.oldroot')
+sh('pivot_root', '.', '.oldroot')
+os.chdir('/')
+sh('mount', '-t', 'proc', '-o', 'nosuid,nodev,noexec', 'proc', '/proc')
+sh('umount', '-l', '/.oldroot')
+os.rmdir('/.oldroot')
+open('/run/ae-ready', 'w').write(f'{time.time()}\n')
+print(f'ae-box-init: {conf["name"]} ready', file=sys.stderr, flush=True)
+
+# PID 1 of the box: reap whatever ends (daemons are reparented here); SIGTERM ends the box
+signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
+while True:
+    try:
+        os.wait()
+    except ChildProcessError:
+        time.sleep(1)
+    except InterruptedError:
+        pass

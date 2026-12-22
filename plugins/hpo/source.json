@@ -1,0 +1,31 @@
+{
+  "id": "hpo",
+  "package": "@med-e1/hpo",
+  "kind": "source",
+  "type": "terminology",
+  "type_title": "Terminologies, ontologies and code sets",
+  "title": "Human Phenotype Ontology (The Jackson Laboratory / Monarch Initiative)",
+  "version": "2026-09-01",
+  "license": "HPO licence (https://hpo.jax.org/app/license)",
+  "url": "https://hpo.jax.org/",
+  "holds": "19,893 documents in 50,905 sections (4.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 19893,
+    "sections": 50905,
+    "characters": 4022817,
+    "kinds": {
+      "phenotype": 19893
+    }
+  },
+  "pack": {
+    "file": "hpo.sqlite",
+    "sha256": "a9df0eb58cd0d38f7ec6f7adbe7f8541bdaf85709549bd13b5c792103a21cb00",
+    "size": 11988992
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

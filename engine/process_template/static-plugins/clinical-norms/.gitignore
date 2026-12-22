@@ -1,0 +1,4 @@
+# built in a process's copy from the raw resource clinical-norms (build.py); not kept by git
+norms.sqlite
+norms.sqlite.tmp
+norms.json

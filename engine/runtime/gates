@@ -1,0 +1,16 @@
+# The gated programs: what a task session may use only when its task's task.engine.yml allows it (allow: [...]),
+# and the paths that are each of them on the host. Each line: <name> <paths...>.
+#
+# In a task session's view every path of a program its task does not allow is masked: a file by
+# /opt/ae/bin/ae-unavailable, a directory by an empty read-only tmpfs. A path the host does not have is skipped.
+# Nothing changes on the host, and the proposer has them all.
+#
+# This shapes what a session does; it is not a wall (python3 stays, and can open a socket).
+# docker: the client, the daemon and the rootless launcher, so that a session cannot start a daemon of its own.
+curl    /usr/bin/curl
+wget    /usr/bin/wget
+git     /usr/bin/git /usr/lib/git-core
+pip     /usr/bin/pip /usr/bin/pip3 /usr/local/bin/pip /usr/local/bin/pip3 /usr/lib/python3/dist-packages/pip
+uv      /usr/local/bin/uv /usr/local/bin/uvx
+npm     /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/lib/node_modules/pnpm
+docker  /usr/bin/docker /usr/local/bin/docker /usr/bin/dockerd /usr/local/bin/dockerd /usr/local/bin/rootlesskit /usr/local/bin/dockerd-rootless.sh /usr/bin/containerd

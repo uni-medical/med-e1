@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "clinvar_lookup",
+    "description": "Look up the ClinVar classification of a germline variant or a gene."
+  }
+}

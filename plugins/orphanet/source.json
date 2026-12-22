@@ -1,0 +1,31 @@
+{
+  "id": "orphanet",
+  "package": "@med-e1/orphanet",
+  "kind": "source",
+  "type": "terminology",
+  "type_title": "Terminologies, ontologies and code sets",
+  "title": "Orphanet / Orphadata Science (rare diseases)",
+  "version": "2026-06-23",
+  "license": "CC BY 4.0 (attribution: Orphanet, https://www.orpha.net)",
+  "url": "https://www.orphadata.com/data/xml/",
+  "holds": "11,645 documents in 50,972 sections (9.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 11645,
+    "sections": 50972,
+    "characters": 9014281,
+    "kinds": {
+      "disease": 11645
+    }
+  },
+  "pack": {
+    "file": "orphanet.sqlite",
+    "sha256": "6e95b41359a4df637fd194e34562297e7b497bfcf098e8d55f6c41159d117494",
+    "size": 19046400
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

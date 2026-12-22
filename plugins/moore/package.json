@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/moore",
+  "version": "1.0.0",
+  "description": "Moore's Clinically Oriented Anatomy, 10th edition (Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/moore"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/moore",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

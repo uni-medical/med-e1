@@ -1,0 +1,4 @@
+# clinvar-lookup: one tool, `clinvar_lookup`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: clinvar-lookup
+      name: '@med-e1/clinvar-lookup'

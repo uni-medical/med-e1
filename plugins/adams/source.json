@@ -1,0 +1,31 @@
+{
+  "id": "adams",
+  "package": "@med-e1/adams",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Adams and Victor's Principles of Neurology, 12th edition (McGraw Hill)",
+  "version": "12th edition, 2023",
+  "license": "Copyright McGraw Hill (2023)",
+  "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3313",
+  "holds": "49 documents in 2,314 sections (7.7 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 49,
+    "sections": 2314,
+    "characters": 7739236,
+    "kinds": {
+      "textbook": 49
+    }
+  },
+  "pack": {
+    "file": "adams.sqlite",
+    "sha256": "71080ee59791712d34582cf65cc658f012a5e868475bca6a7cf9740236abeb5f",
+    "size": 9617408
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

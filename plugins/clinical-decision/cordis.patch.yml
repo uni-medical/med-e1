@@ -1,0 +1,4 @@
+# clinical-decision: one skill, no tools and no service.
+- insert:
+    - id: clinical-decision
+      name: '@med-e1/clinical-decision'

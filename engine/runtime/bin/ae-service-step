@@ -1,0 +1,62 @@
+#!/bin/sh
+# ae-service-step: run by the engine as root in a service container at the start of every step.
+#   1. ends every process the step before left (the service, the commands of ssh sessions), but the container's
+#      init and keepalive; starts the sshd again;
+#   2. empties /tmp, /var/tmp, /dev/shm and the users' homes (their .ssh stays);
+#   3. writes /etc/hosts from /opt/ae-conf/hosts;
+#   4. runs $AE_SERVICE_DIR/run_service.sh as root in that directory: it starts the service in the background and
+#      exits 0 once it is ready.
+# Environment: AE_SERVICE_ID, AE_SERVICE_DIR, the service.yml environment, AE_OUT for a task's own service. Exit
+# status: run_service.sh's (124: it took longer than AE_SERVICE_TIMEOUT seconds). Its output: /var/log/ae-service.log.
+set -u
+keep=$(cat /run/ae-keepalive.pid 2>/dev/null || echo 1)
+me=$$
+victims() {
+  for d in /proc/[0-9]*; do
+    p=${d#/proc/}
+    case "$p" in 1|"$keep"|"$me") continue ;; esac
+    pp=$(sed -n 's/^PPid:[[:space:]]*//p' "$d/status" 2>/dev/null)
+    [ "$pp" = "$keep" ] && continue       # the keepalive's own sleep
+    [ "$p" = "$PPID" ] && continue        # docker exec's process
+    [ "$pp" = "$me" ] && continue
+    echo "$p"
+  done
+}
+for sig in TERM KILL; do
+  v=$(victims)
+  [ -n "$v" ] && kill -s "$sig" $v 2>/dev/null
+  [ "$sig" = TERM ] && [ -n "$v" ] && sleep 2
+done
+for d in /tmp /var/tmp /dev/shm; do
+  [ -d "$d" ] && for f in "$d"/* "$d"/.[!.]* "$d"/..?*; do [ -e "$f" ] || [ -L "$f" ] || continue; rm -rf "$f"; done
+done
+for h in /home/*; do
+  [ -d "$h" ] || continue
+  for f in "$h"/* "$h"/.[!.]* "$h"/..?*; do
+    [ -e "$f" ] || [ -L "$f" ] || continue
+    [ "${f##*/}" = .ssh ] && continue
+    rm -rf "$f"
+  done
+done
+[ -r /opt/ae-conf/hosts ] && cat /opt/ae-conf/hosts > /etc/hosts 2>/dev/null
+mkdir -p /etc/dropbear /var/log
+/opt/ae-layer/dropbear -R -s -p 22 -P /run/ae-dropbear.pid 2>>/var/log/ae-dropbear.log || echo "ae-service-step: the sshd failed to start" >&2
+dir=${AE_SERVICE_DIR:?AE_SERVICE_DIR is not set}
+[ -f "$dir/run_service.sh" ] || { echo "ae-service-step: $dir/run_service.sh does not exist" >&2; exit 2; }
+cd "$dir" || exit 2
+limit=${AE_SERVICE_TIMEOUT:-600}
+sh ./run_service.sh > /var/log/ae-service.log 2>&1 &
+pid=$!
+t=0
+while kill -0 "$pid" 2>/dev/null; do
+  if [ "$t" -ge "$limit" ]; then
+    kill -9 "$pid" 2>/dev/null
+    echo "ae-service-step: run_service.sh did not finish within ${limit}s" >> /var/log/ae-service.log
+    tail -c 3000 /var/log/ae-service.log >&2
+    exit 124
+  fi
+  sleep 1; t=$((t + 1))
+done
+wait "$pid"; code=$?
+[ "$code" = 0 ] || tail -c 3000 /var/log/ae-service.log >&2
+exit "$code"

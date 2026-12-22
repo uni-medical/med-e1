@@ -1,0 +1,32 @@
+{
+  "id": "nccn",
+  "package": "@med-e1/nccn",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "NCCN Clinical Practice Guidelines in Oncology (National Comprehensive Cancer Network)",
+  "version": "each guideline its own version, as of 2026-11-24",
+  "license": "Copyright NCCN",
+  "url": "https://www.nccn.org/guidelines/category_1",
+  "holds": "154 documents in 24,948 sections (26.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 154,
+    "sections": 24948,
+    "characters": 25975947,
+    "kinds": {
+      "guideline": 92,
+      "pathway": 62
+    }
+  },
+  "pack": {
+    "file": "nccn.sqlite",
+    "sha256": "50ec0fa9c783f55ffcc08705d5caa8a5ced9a2f1ce82b232fe3180edf78e8386",
+    "size": 34938880
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,170 @@
+#!/usr/bin/python3
+"""norms -- the library of clinical norms: which norms govern a kind of medical work, and what they set out.
+
+  norms list [--epa N] [--type KIND] [--text WORDS]   the norms (all, or those of an activity, a kind of task, words)
+  norms find WORDS [--epa N] [--type KIND] [--limit N] the pages that speak of WORDS, best first (those with every
+                                                      word, then those with some): norm, page, extract
+  norms show ID                                       one norm: what it is, what doing the work well means by it,
+                                                      its citation, its files and pages
+  norms read ID [--page N | --pages A-B] [--file F]   pages of a norm's text, as they are
+  norms epas                                          the activities (AAMC Core EPAs 1..13) the library is organised by
+
+An activity is an AAMC Core EPA (1..13); a kind of task is one of the collection's task types (diagnosis, prognosis,
+treatment, prescribing, prevention, communication, documentation, safety, evidence, ...). A norm whose text has not
+been collected yet is listed as such: its description is here, its pages are not.
+"""
+import argparse
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DB = ROOT / 'norms.sqlite'
+
+
+def connect() -> sqlite3.Connection:
+    if not DB.is_file():
+        sys.exit(f'norms: the library is not built here ({DB} is missing): build.py builds it from the raw resource '
+                 'clinical-norms')
+    db = sqlite3.connect(f'file:{DB}?mode=ro&immutable=1', uri=True)
+    db.row_factory = sqlite3.Row
+    return db
+
+
+def where(args, alias: str = 'n') -> tuple[str, list]:
+    cond, params = [], []
+    if getattr(args, 'epa', None):
+        cond.append(f"(',' || {alias}.epa || ',') LIKE ?")
+        params.append(f'%,{args.epa},%')
+    if getattr(args, 'type', None):
+        cond.append(f"(',' || {alias}.task_type || ',') LIKE ?")
+        params.append(f'%,{args.type},%')
+    return (' AND ' + ' AND '.join(cond) if cond else ''), params
+
+
+def fts_queries(words: str) -> list[str]:
+    """The query as given (FTS5 syntax), then every word required, then any word."""
+    terms = [t for t in ''.join(c if c.isalnum() or c in "-'" else ' ' for c in words).split() if t]
+    quoted = [f'"{t}"' for t in terms]
+    return [q for q in (words, ' AND '.join(quoted), ' OR '.join(quoted)) if q]
+
+
+def label(r) -> str:
+    return f'{r["id"]}  {r["short"] or r["title"]} ({r["authority"]}, {r["year"]})'
+
+
+def cmd_list(db, args) -> None:
+    w, params = where(args)
+    rows = db.execute(f'SELECT * FROM norms n WHERE 1=1{w} ORDER BY n.collected DESC, n.id', params).fetchall()
+    if args.text:
+        ids = set()
+        for q in fts_queries(args.text):
+            try:
+                ids = {r['id'] for r in db.execute('SELECT id FROM norms_fts WHERE norms_fts MATCH ?', (q,))}
+            except sqlite3.OperationalError:
+                continue
+            if ids:
+                break
+        rows = [r for r in rows if r['id'] in ids]
+    for r in rows:
+        tail = '' if r['collected'] else '   [not collected yet: description only]'
+        print(f'{label(r)}\n    EPA {r["epa"] or "-"}; task: {r["task_type"] or "-"}; {r["type"]}{tail}\n    {r["what"] or ""}')
+    print(f'({len(rows)} norm(s))')
+
+
+def cmd_find(db, args) -> None:
+    """The pages that have every word first, best first; then, up to the limit, those that have some of them."""
+    w, params = where(args)
+    words = ' '.join(args.words)
+    rows, seen = [], set()
+    for q in fts_queries(words):
+        try:
+            got = db.execute(
+                f'''SELECT n.*, f.file, f.page, snippet(pages_fts, 0, '[', ']', ' ... ', 24) AS extract, bm25(pages_fts) AS score
+                    FROM pages_fts f JOIN norms n ON n.id = f.norm
+                    WHERE pages_fts MATCH ?{w} ORDER BY score LIMIT ?''', [q, *params, args.limit]).fetchall()
+        except sqlite3.OperationalError:
+            continue
+        for r in got:
+            if (r['id'], r['file'], r['page']) not in seen:
+                seen.add((r['id'], r['file'], r['page']))
+                rows.append(r)
+        if len(rows) >= args.limit:
+            break
+    rows = rows[:args.limit]
+    for r in rows:
+        extract = ' '.join((r['extract'] or '').split())
+        print(f'{label(r)}  {r["file"]} p.{r["page"]}\n    {extract}')
+    print(f'({len(rows)} page(s); `norms read <id> --page N` for a whole page)')
+
+
+def cmd_show(db, args) -> None:
+    r = db.execute('SELECT * FROM norms WHERE id = ?', (args.id,)).fetchone()
+    if r is None:
+        sys.exit(f'norms: no norm {args.id!r} (norms list)')
+    print(f'# {r["title"]}\n')
+    for k in ('id', 'short', 'authority', 'year', 'type', 'role', 'epa', 'task_type', 'access', 'url', 'citation'):
+        print(f'- {k}: {r[k]}')
+    print(f'\nWhat it is: {r["what"]}\n\nWhat doing the work well means by it: {r["done_well"]}\n')
+    files = db.execute('SELECT * FROM files WHERE norm = ? ORDER BY file', (args.id,)).fetchall()
+    if not files:
+        print('Its text is not collected yet: only its description is here.')
+    for f in files:
+        print(f'- file {f["file"]}: {f["pages"]} page(s)  (/raw_resources/clinical-norms/<get>/files/{r["path"]}/files/{f["file"]})')
+
+
+def cmd_read(db, args) -> None:
+    q, params = 'SELECT file, page, text FROM pages WHERE norm = ?', [args.id]
+    if args.file:
+        q += ' AND file = ?'
+        params.append(args.file)
+    if args.page:
+        q += ' AND page = ?'
+        params.append(args.page)
+    elif args.pages:
+        a, _, b = args.pages.partition('-')
+        q += ' AND page BETWEEN ? AND ?'
+        params += [int(a), int(b or a)]
+    else:
+        q += ' AND page <= 3'
+    rows = db.execute(q + ' ORDER BY file, page', params).fetchall()
+    if not rows:
+        sys.exit(f'norms: no such page of {args.id!r} (norms show {args.id})')
+    for r in rows:
+        print(f'=== {args.id} {r["file"]} p.{r["page"]} ===\n{r["text"]}\n')
+
+
+def cmd_epas(db, args) -> None:
+    row = db.execute("SELECT value FROM meta WHERE key = 'spine'").fetchone()
+    spine = json.loads(row['value']) if row else None
+    print(json.dumps(spine, ensure_ascii=False, indent=1) if spine is not None else '(no description of the activities)')
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog='norms', description=__doc__.split('\n\n')[0])
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    p = sub.add_parser('list')
+    p.add_argument('--epa', type=int)
+    p.add_argument('--type')
+    p.add_argument('--text')
+    p = sub.add_parser('find')
+    p.add_argument('words', nargs='+')
+    p.add_argument('--epa', type=int)
+    p.add_argument('--type')
+    p.add_argument('--limit', type=int, default=10)
+    p = sub.add_parser('show')
+    p.add_argument('id')
+    p = sub.add_parser('read')
+    p.add_argument('id')
+    p.add_argument('--page', type=int)
+    p.add_argument('--pages')
+    p.add_argument('--file')
+    sub.add_parser('epas')
+    args = ap.parse_args()
+    db = connect()
+    {'list': cmd_list, 'find': cmd_find, 'show': cmd_show, 'read': cmd_read, 'epas': cmd_epas}[args.cmd](db, args)
+
+
+if __name__ == '__main__':
+    main()

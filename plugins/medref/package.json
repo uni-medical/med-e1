@@ -1,0 +1,30 @@
+{
+  "name": "@med-e1/medref",
+  "version": "1.0.0",
+  "description": "The med-e1 reference service: the full-text index, the routes of the medref tools, and the client they share.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/medref"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/medref",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "Dockerfile",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  }
+}

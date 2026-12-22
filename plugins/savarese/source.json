@@ -1,0 +1,31 @@
+{
+  "id": "savarese",
+  "package": "@med-e1/savarese",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Savarese, OMT Review: A Comprehensive Review in Osteopathic Medicine",
+  "version": "e-book edition",
+  "license": "Copyright the publisher",
+  "url": "https://www.omtreview.net/",
+  "holds": "36 documents in 707 sections (0.5 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 36,
+    "sections": 707,
+    "characters": 541114,
+    "kinds": {
+      "textbook": 36
+    }
+  },
+  "pack": {
+    "file": "savarese.sqlite",
+    "sha256": "80ed165fa5f32cfeb3954d1411c90f623e19589ed942b99ac9b83d61a4201801",
+    "size": 712704
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "clinvar",
+  "package": "@med-e1/clinvar",
+  "kind": "source",
+  "type": "variant",
+  "type_title": "Genomic variant archive",
+  "title": "ClinVar, NCBI",
+  "version": "variant_summary release as of 2026-11-23",
+  "license": "public domain (U.S. Government work, NCBI/NLM)",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
+  "holds": "4,643,848 germline variant records",
+  "reached_through": [
+    "clinvar_lookup"
+  ],
+  "pack": {
+    "file": "clinvar.sqlite",
+    "sha256": "e1da6f77e53f9c3bc3be3e0f8521765f0ab585d606a39996fc92c6f5f1a9c403",
+    "size": 879788032,
+    "env": "MEDREF_CLINVAR"
+  },
+  "code": "server/clinvar.py",
+  "data_distribution": "not in this repository"
+}

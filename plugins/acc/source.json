@@ -1,0 +1,31 @@
+{
+  "id": "acc",
+  "package": "@med-e1/acc",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "ACC/AHA clinical practice guidelines 2022-2026 (American College of Cardiology)",
+  "version": "13 guidelines, 2022-2026",
+  "license": "Copyright American College of Cardiology Foundation and American Heart Association",
+  "url": "https://www.acc.org/guidelines",
+  "holds": "13 documents in 5,735 sections (5.1 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 13,
+    "sections": 5735,
+    "characters": 5138181,
+    "kinds": {
+      "guideline": 13
+    }
+  },
+  "pack": {
+    "file": "acc.sqlite",
+    "sha256": "77d4ad44ee3cef93563d1e70b64d470a305a1a68a63efb946fa505745bd54e17",
+    "size": 6819840
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

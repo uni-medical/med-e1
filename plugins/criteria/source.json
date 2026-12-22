@@ -1,0 +1,32 @@
+{
+  "id": "criteria",
+  "package": "@med-e1/criteria",
+  "kind": "source",
+  "type": "standard",
+  "type_title": "Clinical criteria, professional standards, policy and ethics",
+  "title": "Published clinical criteria and definitions (AGS Beers 2023, STOPP/START v3, NEWS2, Sepsis-3, Surviving Sepsis Campaign 2026, Duke-ISCVID 2023, Jones 2015, Berlin 2012, Fourth Universal Definition of MI, WHO Essential Medicines List)",
+  "version": "as of 2026-12-06; the Surviving Sepsis guideline in its 2026 edition; each document its own publication year",
+  "license": "Each document's own publication terms",
+  "url": "",
+  "holds": "10 documents in 1,120 sections (1.1 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 10,
+    "sections": 1120,
+    "characters": 1055291,
+    "kinds": {
+      "standard": 9,
+      "guideline": 1
+    }
+  },
+  "pack": {
+    "file": "criteria.sqlite",
+    "sha256": "162bd7935531bdf8dea416f06226d54e2c31a9c3ffe407555dec26de6c7f912b",
+    "size": 1486848
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "pathologyoutlines",
+  "package": "@med-e1/pathologyoutlines",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "PathologyOutlines.com textbook chapters",
+  "version": "6,117 current topic pages (the archived old-topic pages are not indexed), as of 2026-11-27",
+  "license": "Copyright PathologyOutlines.com",
+  "url": "https://www.pathologyoutlines.com/",
+  "holds": "6,117 documents in 103,750 sections (53.1 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 6117,
+    "sections": 103750,
+    "characters": 53130177,
+    "kinds": {
+      "textbook": 6117
+    }
+  },
+  "pack": {
+    "file": "pathologyoutlines.sqlite",
+    "sha256": "b08a775fb1a20e743f155a9022cfa4146316f769e5aa9a534d4ca168f94e0de8",
+    "size": 77103104
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

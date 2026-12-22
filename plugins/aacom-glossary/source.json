@@ -1,0 +1,18 @@
+{
+  "id": "aacom-glossary",
+  "package": "@med-e1/aacom-glossary",
+  "kind": "source",
+  "type": "terminology",
+  "type_title": "Terminologies, ontologies and code sets",
+  "title": "AACOM Glossary of Osteopathic Terminology (Third Edition, 2017)",
+  "version": "Third Edition, 2017",
+  "license": "Copyright American Association of Colleges of Osteopathic Medicine",
+  "url": "https://www.aacom.org",
+  "holds": "the glossary, read from its PDF (a local copy in MEDREF_RAW, else the open Internet Archive capture)",
+  "reached_through": [
+    "osteopathic_terminology"
+  ],
+  "pack": null,
+  "code": "server/aacom_glossary.py",
+  "data_distribution": "none (live service or local file)"
+}

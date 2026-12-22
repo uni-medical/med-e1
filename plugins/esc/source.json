@@ -1,0 +1,31 @@
+{
+  "id": "esc",
+  "package": "@med-e1/esc",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "European Society of Cardiology (ESC) clinical practice guidelines",
+  "version": "31 current guideline topics, 2002-2026, as of 2026-11-28",
+  "license": "Copyright European Society of Cardiology / Oxford University Press (European Heart Journal)",
+  "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/",
+  "holds": "31 documents in 11,416 sections (10.8 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 31,
+    "sections": 11416,
+    "characters": 10798933,
+    "kinds": {
+      "guideline": 31
+    }
+  },
+  "pack": {
+    "file": "esc.sqlite",
+    "sha256": "5dc9a833cefdb13a1ea5d41a9cf6cf5430580501e1b717a923d9f86ada54a9f7",
+    "size": 14802944
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

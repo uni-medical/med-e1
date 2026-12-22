@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/loinc-lookup",
+  "version": "1.0.0",
+  "description": "Resolve a laboratory test to its LOINC code, or a code to its term.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/loinc-lookup"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/loinc-lookup",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@med-e1/uptodate",
+  "version": "1.0.0",
+  "description": "UpToDate, the point-of-care clinical reference, as an MCP server: six read-only tools.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/uptodate"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/uptodate",
+  "files": [
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": "*"
+  }
+}

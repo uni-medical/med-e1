@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/foundations-omt",
+  "version": "1.0.0",
+  "description": "Foundations of Osteopathic Medicine, 4th edition (Seffinger, AOA/Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/foundations-omt"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/foundations-omt",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

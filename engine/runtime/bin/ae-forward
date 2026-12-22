@@ -1,0 +1,61 @@
+#!/usr/bin/python3
+"""ae-forward <listen ip>:<port>=<target ip>:<port> ... -- TCP forwarders for ae-deploy.
+
+A rootless docker publishes a container's port through rootlesskit, whose builtin port driver binds every published
+port on the one loopback address of the daemon's own network namespace: two containers cannot both publish port 8000
+(or 22), whatever address they were asked to publish it on. So ae-deploy publishes each port of a
+service on a port number of its own (127.0.0.1:<n>), and this program listens on the service's own address of the
+slot, 127.0.0.<k>:<port>, and passes every connection on. One process a service; ae-deploy starts it and ends it.
+"""
+import asyncio
+import sys
+
+
+async def pump(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+    try:
+        while True:
+            data = await reader.read(65536)
+            if not data:
+                break
+            writer.write(data)
+            await writer.drain()
+    except (OSError, asyncio.CancelledError):
+        pass
+    finally:
+        try:
+            writer.close()
+        except OSError:
+            pass
+
+
+async def serve(listen: tuple[str, int], target: tuple[str, int]) -> None:
+    async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        try:
+            up_reader, up_writer = await asyncio.open_connection(*target)
+        except OSError:
+            writer.close()
+            return
+        await asyncio.gather(pump(reader, up_writer), pump(up_reader, writer))
+    server = await asyncio.start_server(handle, *listen)
+    async with server:
+        await server.serve_forever()
+
+
+def pair(text: str) -> tuple[tuple[str, int], tuple[str, int]]:
+    left, _, right = text.partition('=')
+    lh, _, lp = left.rpartition(':')
+    rh, _, rp = right.rpartition(':')
+    return (lh, int(lp)), (rh, int(rp))
+
+
+async def main() -> None:
+    await asyncio.gather(*(serve(*pair(a)) for a in sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        pass

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "medref",
+    "description": "The med-e1 reference service that the medref tools and sources run in."
+  }
+}

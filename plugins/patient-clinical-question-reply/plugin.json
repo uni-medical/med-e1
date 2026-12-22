@@ -1,0 +1,23 @@
+{
+  "id": "patient-clinical-question-reply",
+  "package": "@med-e1/patient-clinical-question-reply",
+  "kind": "skill",
+  "title": "patient-clinical-question-reply",
+  "summary": "For a reply to a person who asks a clinical question (symptoms, diagnosis, investigations, treatment, a medicine, a report, a score), including a clinician asking about a patient.",
+  "skills": [
+    "patient-clinical-question-reply"
+  ],
+  "steps": 6,
+  "uses": [
+    "drug_profile",
+    "get_reference",
+    "mcp__utd__utd_calculator",
+    "mcp__utd__utd_check_interactions",
+    "mcp__utd__utd_drug",
+    "mcp__utd__utd_renal_dose",
+    "medical_calculator",
+    "pubmed_search",
+    "search_medical_references",
+    "utd_drug"
+  ]
+}

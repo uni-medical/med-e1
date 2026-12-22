@@ -1,0 +1,32 @@
+{
+  "id": "medical-calculator",
+  "package": "@med-e1/medical-calculator",
+  "kind": "tool",
+  "title": "medical_calculator",
+  "summary": "Compute one of 42 published clinical formulas and scores, with the formula text and its source.",
+  "tools": [
+    "medical_calculator"
+  ],
+  "needs": [
+    "medref",
+    "mdcalc (for scores outside the 42 formulas)"
+  ],
+  "definitions": [
+    {
+      "name": "medical_calculator",
+      "description": "Compute a published clinical formula or score and return the result, the formula text and its source; when the name is not one of the computed formulas it returns the published criteria (the points and thresholds) for that score instead of an error — MDCalc's when MDCalc holds the score, otherwise the indexed clinical criteria and definitions (NEWS2, Beers, STOPP/START, Sepsis-3, and the rest). Computes: body size and renal function (BMI, BSA, ideal body weight, CKD-EPI 2021 eGFR, Cockcroft-Gault), electrolytes and acid-base (anion gap, corrected sodium, osmolality, osmolal gap, A-a gradient, FENa, FEUrea, Winter's formula), labs (HbA1c-eAG, Friedewald LDL, MAP, corrected calcium, transferrin saturation), liver and haematology (MELD-Na, FIB-4, BUN:creatinine ratio, ANC), fluids (free water deficit), scores (CHA2DS2-VASc, HAS-BLED, CURB-65, qSOFA, Wells DVT, Wells PE, Child-Pugh, GCS, corrected QT, PERC, HEART, AIMS65, Alvarado, AUDIT-C, CAGE, Light's criteria) and study measures (test performance from a 2x2 table, effect size). Formula ids and common short names are accepted. A rule that is a disjunction (Light's criteria) answers from the criteria the inputs allow and asks only for what is still needed to exclude the alternative; its result names the criteria met. An item-based score whose case lacks an item (CURB-65 without urea or respiratory rate, qSOFA with only the respiratory rate) returns the points the case supports, the missing items and the range they could add, with the interpretation; the A-a gradient accepts FiO2 as a fraction or a percentage or the inspired O2 tension (PiO2) directly, takes the respiratory exchange ratio R, and, with no PaCO2 sent, computes at the normal 40 mm Hg and says so. Call with no formula to list the computed ones; call with a formula and no inputs to read its formula text, its inputs and its source without computing anything; a score outside that list (an ACR/EULAR criterion, a decision rule) returns its MDCalc criteria and points, or the indexed published criterion when MDCalc does not hold it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "formula": {
+            "type": "string",
+            "description": "formula id or common name (e.g. curb65, CURB-65, egfr, cockcroft-gault); omit to list all"
+          },
+          "inputs": {
+            "description": "object of named inputs, e.g. {\"age_years\":72,\"confusion\":0,\"respiratory_rate\":32,\"systolic_bp\":112,\"diastolic_bp\":68,\"bun_mg_dl\":28}. Pass an object, not a string; the common short names (age, sbp, scr) are mapped, and an input name may carry its unit (bicarbonate_meq_l, platelets_k_ul, age_year) or a value may be text with its unit (\"8 mmol/L\"). Omit unknown inputs or pass null. Missing required inputs are listed in the error. CURB-65 can return a score range with missing items. Supply urea in mmol/L as urea_mmol_l or blood urea nitrogen in mg/dL as bun_mg_dl."
+          }
+        }
+      }
+    }
+  ]
+}

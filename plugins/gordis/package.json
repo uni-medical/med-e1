@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/gordis",
+  "version": "1.0.0",
+  "description": "Gordis Epidemiology, 7th edition (Celentano & Szklo, Elsevier): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/gordis"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/gordis",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

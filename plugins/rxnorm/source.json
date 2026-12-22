@@ -1,0 +1,23 @@
+{
+  "id": "rxnorm",
+  "package": "@med-e1/rxnorm",
+  "kind": "source",
+  "type": "drug",
+  "type_title": "Drug information",
+  "title": "RxNorm, U.S. National Library of Medicine",
+  "version": "full monthly release of 2026-11-02",
+  "license": "U.S. National Library of Medicine; UMLS licence terms",
+  "url": "https://www.nlm.nih.gov/research/umls/rxnorm/",
+  "holds": "165,170 drug names of 99,726 concepts",
+  "reached_through": [
+    "drug_profile"
+  ],
+  "pack": {
+    "file": "rxnorm.sqlite",
+    "sha256": "ee901e864918e93ce27a55789a69178fe640d99045f0d052560f21da4017b4de",
+    "size": 54681600,
+    "env": "MEDREF_RXNORM"
+  },
+  "code": "server/rxnorm.py",
+  "data_distribution": "not in this repository"
+}

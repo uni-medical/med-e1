@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/jawetz",
+  "version": "1.0.0",
+  "description": "Jawetz, Melnick & Adelberg's Medical Microbiology, 29th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/jawetz"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/jawetz",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

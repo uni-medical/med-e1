@@ -1,0 +1,31 @@
+{
+  "id": "aad",
+  "package": "@med-e1/aad",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "AAD (American Academy of Dermatology) clinical practice guidelines",
+  "version": "22 current guidelines, 2016-2026, as of 2026-12-06; the 2016 acne guideline is superseded by the 2024 edition of the same title and is not indexed",
+  "license": "Copyright American Academy of Dermatology and Elsevier (Journal of the American Academy of Dermatology)",
+  "url": "https://www.aad.org/member/clinical-quality/guidelines",
+  "holds": "22 documents in 1,933 sections (1.9 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 22,
+    "sections": 1933,
+    "characters": 1904413,
+    "kinds": {
+      "guideline": 22
+    }
+  },
+  "pack": {
+    "file": "aad.sqlite",
+    "sha256": "f3a8dd0065f024b51e57645c47067389ac646e282c7e03f52068c38287b252b3",
+    "size": 2818048
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,3653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>med-e1</title>
+<meta name="description" content="med-e1: medical plugins for DeepSeek Harness. Reference sources, the tools that reach them, and clinical skills.">
+<style>
+/* One page for the whole market: the market (#) and each plugin (#<plugin>)
+   are rendered here, in the browser, from the plugins' own files -- site.json,
+   made with every release by market/build.py, says which. In English
+   and Simplified Chinese: the page's own words are
+   translated; the plugins' files are shown as they are. A rail on the left lists the
+   plugins (a group that folds) and this page's sections, marking the one
+   in view; on phones it folds into a menu under a sticky bar. System fonts
+   only: the site must load where Google Fonts doesn't. */
+:root {
+  --bg: #f6f9fa;
+  --surface: #ffffff;
+  --fg: #162d36;
+  --muted: #51646c;
+  --line: #d9e1dd;
+  --accent: #00695e;
+  --accent-soft: #e2f0eb;
+  --code-bg: #edf2ef;
+  --without: #778984;
+  --bad: #a33a2b;
+  --warn: #8a5a00;
+  --warn-soft: #f6ecd7;
+  --hover: #e8eeeb;
+  --display: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", "Songti SC", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Noto Sans Mono", monospace;
+  --bar: 3.25rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e181e; --surface: #16252d; --fg: #e7f1f3; --muted: #adc0c8; --line: #35474e;
+    --accent: #6adbc2; --accent-soft: #183c39; --code-bg: #1c3038; --without: #8098a1; --bad: #e58a7a;
+    --warn: #e0b45c; --warn-soft: #2e2716; --hover: #22373e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e181e; --surface: #16252d; --fg: #e7f1f3; --muted: #adc0c8; --line: #35474e;
+  --accent: #6adbc2; --accent-soft: #183c39; --code-bg: #1c3038; --without: #8098a1; --bad: #e58a7a;
+  --warn: #e0b45c; --warn-soft: #2e2716; --hover: #22373e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 var(--body); }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+
+/* the frame, as Claude Code's docs: the plugins on the left of the page,
+   its sections on the right, the one in view in bold; each rail folds to
+   its round button. Under 72rem the sections start folded; under 56rem
+   both rails move into a menu behind a bar with a breadcrumb. */
+.topbar { display: none; }
+.layout {
+  display: grid; grid-template-columns: auto minmax(0, 49rem) auto; gap: 0 2rem;
+  justify-content: center; padding-inline: 16px;
+}
+.rails { display: contents; }
+#plugins-rail { grid-column: 1; grid-row: 1; width: 15rem; }
+main { grid-column: 2; grid-row: 1; }
+#toc-rail { grid-column: 3; grid-row: 1; width: 14rem; }
+.rail {
+  position: sticky; top: env(safe-area-inset-top, 0px); align-self: start;
+  max-height: 100vh; overflow-y: auto; padding-block: 2rem 2.5rem; font-size: 0.9rem;
+}
+#plugins-rail.folded, #toc-rail.folded { width: 1.75rem; overflow: visible; }
+.rail.folded .rail-body, #plugins-rail.folded .rail-title, #toc-rail.folded .rail-title { display: none; }
+.rail-head { display: flex; align-items: center; gap: 0.6rem; min-height: 1.75rem; margin-bottom: 0.6rem; }
+#plugins-rail .rail-head { justify-content: space-between; padding-left: 0.75rem; }
+.rail.folded .rail-head { padding-left: 0; }
+.rail-title { min-width: 0; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; text-decoration: none; }
+#toc-rail .rail-title { display: flex; align-items: center; gap: 0.45rem; font-weight: 500; }
+.rail-title svg { flex: none; width: 0.85rem; height: 0.85rem; }
+.fold {
+  flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0;
+  color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.fold:hover { color: var(--fg); border-color: var(--muted); }
+.chev { width: 0.38rem; height: 0.38rem; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+#plugins-rail .chev { transform: translateX(1px) rotate(45deg); }
+#plugins-rail.folded .chev { transform: translateX(-1px) rotate(-135deg); }
+#toc-rail .chev { transform: translateX(-1px) rotate(-135deg); }
+#toc-rail.folded .chev { transform: translateX(1px) rotate(45deg); }
+.nav-head { margin: 1.5rem 0 0.4rem; padding-left: 0.75rem; font-weight: 600; color: var(--fg); }
+.count { font-variant-numeric: tabular-nums; font-weight: 400; color: var(--muted); }
+.pages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.pages li { margin: 0; }
+.pages a {
+  display: block; padding: 0.38rem 0.75rem; border-radius: 0.75rem; color: var(--muted);
+  text-decoration: none; line-height: 1.35; overflow-wrap: anywhere;
+}
+.pages a:hover { color: var(--fg); background: var(--hover); }
+.pages a[aria-current] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.brand { font: 600 1rem/1.3 var(--mono); color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
+.toc, .toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a { display: block; padding: 0.25rem 0; color: var(--muted); text-decoration: none; line-height: 1.4; font-size: 0.875rem; }
+.toc ol a { padding-left: 1rem; font-size: 0.85rem; }
+.toc a:hover { color: var(--fg); }
+.toc a[aria-current] { color: var(--fg); font-weight: 600; }
+.toc code { background: none; padding: 0; font-size: 0.92em; }
+.side-foot { margin: 1.5rem 0 0; padding-left: 0.75rem; font-size: 0.85rem; }
+.side-foot a { color: var(--muted); }
+main { min-width: 0; padding-block: 2.25rem 4rem; }
+footer { grid-column: 2; grid-row: 2; padding-block: 1.25rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+h2, h3 { scroll-margin-top: 1.5rem; }
+@media (max-width: 55.99rem) {
+  h2, h3 { scroll-margin-top: calc(var(--bar) + 1rem); }
+  .topbar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; display: flex; align-items: center;
+    gap: 0.75rem; min-height: var(--bar); padding-inline: 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menu {
+    flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
+    color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+  }
+  .menu svg { width: 1.1rem; height: 1.1rem; }
+  .trail { display: flex; align-items: center; gap: 0.45rem; min-width: 0; font-size: 0.92rem; color: var(--muted); }
+  .trail a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .trail .here { min-width: 0; color: var(--fg); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .layout { display: block; }
+  .rails {
+    display: none; position: fixed; z-index: 2; left: 0; right: 0;
+    top: calc(env(safe-area-inset-top, 0px) + var(--bar)); max-height: 75vh; overflow-y: auto;
+    padding: 0.5rem 16px 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
+  }
+  .rails.open { display: block; overscroll-behavior: contain; }
+  .rail, #plugins-rail, #toc-rail, #plugins-rail.folded, #toc-rail.folded {
+    position: static; width: auto; max-height: none; overflow: visible; padding-block: 0.5rem;
+  }
+  .rail .fold { display: none; }
+  .rail.folded .rail-body { display: block; }
+  #plugins-rail.folded .rail-title, #toc-rail.folded .rail-title { display: flex; }
+  #plugins-rail .rail-head, #toc-rail .rail-head { padding-left: 0.75rem; margin-bottom: 0.25rem; }
+  .toc { padding-left: 0.75rem; }
+  footer { grid-column: auto; }
+}
+
+/* reading */
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 6vw, 2.6rem); margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+h2 { font-size: 1.55rem; margin: 3.25rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; line-height: 1.3; }
+h4 { font-size: 1rem; margin: 1.5rem 0 0.4rem; }
+.lead, .lead p { font-size: 1.15rem; }
+p, li { max-width: 68ch; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+h1 code, h3 code, h4 code { background: none; padding: 0; font-size: 0.95em; }
+pre {
+  position: relative; margin: 1rem 0; padding: 0.9rem 1rem;
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre:has(> .copy) {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start;
+  gap: 0.6rem; padding: 0.5rem 0.55rem 0.5rem 1rem; border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+pre:has(> .copy) > code { padding-block: 0.45rem; line-height: 1.65; }
+pre code { background: none; padding: 0; font-size: 0.85rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+blockquote { margin: 1rem 0; padding: 0.1rem 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+.copy {
+  font: 600 0.8rem/1 var(--body); color: var(--accent); cursor: pointer;
+  background: transparent; border: 0; border-radius: 0.45rem;
+}
+.copy:hover, .copy:focus-visible { background: var(--accent-soft); }
+pre > .copy {
+  display: grid; place-items: center; padding: 0; width: 2.25rem; height: 2.25rem;
+}
+.copy svg { width: 1.125rem; height: 1.125rem; }
+.copy .check-icon, .copy[data-state="copied"] .copy-icon { display: none; }
+.copy[data-state="copied"] .check-icon { display: block; }
+.copy[data-state="copied"] { background: var(--accent-soft); }
+td .copy { margin-left: 0.4rem; padding: 0.2rem 0.4rem; }
+.table { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+.results thead th { text-transform: none; }
+thead th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td, th { overflow-wrap: anywhere; }
+td code.wrap { white-space: normal; }
+ol, ul { padding-left: 1.4rem; }
+li + li { margin-top: 0.35rem; }
+ol.steps > li { margin-top: 1rem; }
+.label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 1.25rem 0 0.35rem; }
+.muted { color: var(--muted); }
+details > summary { cursor: pointer; }
+.notice { padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+
+/* a plugin's header */
+.crumbs { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.75rem; }
+.crumbs a { color: var(--muted); }
+.version { font: 0.85rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; vertical-align: middle; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.facts li { margin: 0; }
+.chip {
+  display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.2rem 0.6rem;
+}
+.headline {
+  display: grid; gap: 0.3rem; margin: 1.5rem 0 0; padding: 0.8rem 1rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--fg); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.headline:hover { border-color: var(--accent); }
+.headline .label { display: block; margin: 0; }
+.headline-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.7rem; }
+.headline-row > .muted { min-width: 4.5rem; }
+.headline-row code { background: none; padding: 0; }
+.headline-row strong { font-size: 1.3rem; color: var(--accent); min-width: 3.4ch; }
+
+/* the hardware table */
+.kv th[scope="row"] { width: 9rem; font-weight: 600; }
+
+/* secrets */
+.secret { margin: 1rem 0; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.secret p { margin: 0.25rem 0; }
+.badge {
+  display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  border-radius: 4px; padding: 0.1rem 0.4rem; border: 1px solid var(--line); color: var(--muted); vertical-align: 0.1em;
+}
+.badge.required { color: var(--bad); border-color: currentColor; }
+
+/* skills and tools */
+.part { padding-block: 0.25rem 0.75rem; border-bottom: 1px solid var(--line); }
+.part:last-child { border-bottom: 0; }
+.part h3 { margin-top: 1.25rem; }
+.meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; margin: 0.75rem 0; font-size: 0.92rem; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; min-width: 0; }
+.instructions { margin: 0.75rem 0 1rem; }
+.instructions > summary { font-weight: 600; font-size: 0.92rem; color: var(--accent); }
+.instructions .prose { margin-top: 0.5rem; padding: 0.25rem 1rem 0.5rem; border-left: 2px solid var(--line); }
+.tool { margin: 1rem 0 1.25rem; }
+.tool h4 { margin-bottom: 0.2rem; }
+
+/* the ablation: findings */
+.finding { margin: 1rem 0 1.25rem; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.finding h4 { margin: 0 0 0.2rem; font-size: 1.02rem; }
+.finding .when { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.outcome {
+  display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  border-radius: 4px; padding: 0.05rem 0.4rem; margin-left: 0.3rem; vertical-align: 0.1em;
+}
+.outcome.solved { color: var(--accent); background: var(--accent-soft); }
+.outcome.partly { color: var(--warn); background: var(--warn-soft); }
+.outcome.not-solved { color: var(--bad); border: 1px solid currentColor; }
+.outcome.not-seen { color: var(--muted); border: 1px solid var(--line); }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0 0.25rem; }
+.compare > div { min-width: 0; padding: 0.5rem 0.8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); }
+.compare > .with { border-color: var(--accent); }
+.compare .label { margin-top: 0.25rem; }
+.compare p:last-child { margin-bottom: 0.25rem; }
+.finding .record { margin: 0.5rem 0 0; font-size: 0.85rem; }
+
+/* the ablation: measured */
+.score { margin: 1rem 0; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.score-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 3.5rem; gap: 0.75rem; align-items: center; font-variant-numeric: tabular-nums; }
+.score-row + .score-row { margin-top: 0.5rem; }
+.score-row .what { font-weight: 600; overflow-wrap: anywhere; }
+.score-row .num { text-align: right; font-weight: 600; }
+.score-row svg { width: 100%; height: 0.75rem; }
+.track { fill: var(--code-bg); }
+.fill { fill: var(--accent); }
+.fill.without { fill: var(--without); }
+.delta { margin: 0.75rem 0 0; font-size: 0.95rem; }
+.up { color: var(--accent); font-weight: 600; }
+.down { color: var(--bad); font-weight: 600; }
+.cases { margin: 1.25rem 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.case-head, .case > summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 6.5rem 3.25rem; gap: 0.75rem; align-items: center;
+}
+.case-head { padding: 0.5rem 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.case { border-bottom: 1px solid var(--line); }
+.case > summary { padding: 0.65rem 0; list-style: none; }
+.case > summary::-webkit-details-marker { display: none; }
+.case-task { min-width: 0; font-size: 0.92rem; }
+.case-task::before { content: "+"; display: inline-block; width: 1.1rem; color: var(--accent); font-weight: 600; }
+.case[open] .case-task::before { content: "\2212"; }
+.case-n { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+.case-n svg { width: 3rem; height: 0.4rem; flex: none; }
+.case-d { text-align: right; font-size: 0.9rem; }
+.case-body { padding: 0 0 1rem 1.1rem; min-width: 0; }
+.answer { max-height: 22rem; overflow: auto; padding: 0.25rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.9rem; }
+.control { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.3rem; margin-left: 0.3rem; }
+@media (max-width: 40rem) {
+  .compare { grid-template-columns: minmax(0, 1fr); }
+  .case-head { display: none; }
+  .case > summary { grid-template-columns: auto auto minmax(0, 1fr); }
+  .case-task { grid-column: 1 / -1; }
+  .case-n::before { content: attr(data-arm); color: var(--muted); font-size: 0.8rem; }
+  .score-row { grid-template-columns: 6.5rem minmax(0, 1fr) 3rem; }
+}
+
+/* the home page */
+.filter { position: relative; }
+.none { color: var(--muted); }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.cards li { margin: 0; max-width: none; }
+.card { position: relative; display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.card:hover { border-color: var(--accent); }
+.card p { margin: 0; font-size: 0.92rem; }
+.card .card-facts { margin-top: auto; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.card .card-score { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .copy, .card { transition: background-color 0.15s, border-color 0.15s; }
+  .group > summary::before { transition: transform 0.15s; }
+}
+
+/* med-e1: the language, the plugins in folding groups, a card grid, the results table */
+.lang { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; padding-left: 0.75rem; font-size: 0.85rem; color: var(--muted); }
+.lang select {
+  font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0.2rem 0.4rem; cursor: pointer;
+}
+#pages { display: grid; gap: 1px; }
+.group > summary {
+  list-style: none; display: flex; align-items: center; gap: 0.5rem; padding: 0.38rem 0.75rem; border-radius: 0.75rem;
+  color: var(--fg); font-weight: 600; cursor: pointer; line-height: 1.35;
+}
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary::before {
+  content: ""; flex: none; width: 0.36rem; height: 0.36rem; border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor; transform: rotate(-45deg);
+}
+.group[open] > summary::before { transform: rotate(45deg); }
+.group > summary:hover { background: var(--hover); }
+.group > summary .count { margin-left: auto; }
+.group .pages { margin-bottom: 0.4rem; }
+.group .pages a { padding-left: 1.75rem; font-family: var(--mono); font-size: 0.85rem; }
+.cat { margin-top: 1.75rem; }
+.cat > h3 { margin: 0 0 0.75rem; font-family: var(--display); font-size: 1.2rem; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.card h4 { margin: 0; font: 600 1.02rem/1.3 var(--mono); overflow-wrap: anywhere; }
+.card h4 a { color: var(--fg); text-decoration: none; }
+.card h4 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+pre.diagram { padding-right: 1rem; font: 0.82rem/1.55 var(--mono); }
+.results td { vertical-align: middle; }
+.bar { display: inline-flex; align-items: center; gap: 0.5rem; font-variant-numeric: tabular-nums; }
+.bar svg { flex: none; width: 4.5rem; height: 0.45rem; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { font-size: 0.9rem; }
+details.instructions + details.instructions { margin-top: 0.4rem; }
+.glance td:first-child { width: 23%; color: var(--muted); font-weight: 500; }
+@media (max-width: 40rem) { .bar svg { display: none; } }
+/* Shared navigation and reading layout */
+.more-sections { display: none; background: none; color: var(--accent); border: none; cursor: pointer; font: 600 0.88rem var(--body); padding: 0.7rem 0.6rem; }
+.more-sections::before { content: "+ "; }
+.more-sections[aria-expanded="true"]::before { content: "− "; }
+.sr, .skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus { position: fixed; top: 8px; left: 8px; z-index: 4; background: var(--surface); padding: 0.5rem 1rem; }
+main { overflow-wrap: anywhere; }
+main:focus, main [tabindex="-1"]:focus { outline: none; }
+main h2 { margin-top: 2.5rem; font: 680 1.45rem/1.35 var(--body); }
+main p, main li { max-width: none; }
+main p { line-height: 1.68; }
+.brand { display: inline-flex; gap: 0.55rem; align-items: center; font: 700 1.15rem/1.25 var(--body); }
+.brand::before {
+  content: ""; width: 1.65rem; height: 1.65rem; border-radius: 0.5rem;
+  background: linear-gradient(var(--surface) 0 0) center / 56% 15% no-repeat,
+              linear-gradient(var(--surface) 0 0) center / 15% 56% no-repeat, var(--accent);
+}
+.lang { margin-block: 1.2rem; }
+.lang select, td .copy { min-height: 2.1rem; padding-inline: 0.65rem; }
+.nav-head { display: flex; justify-content: space-between; padding-right: 0.75rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.toc { border-left: 1px solid var(--line); }
+.toc a { padding: 0.32rem 0.8rem; margin-left: -1px; border-left: 2px solid transparent; overflow-wrap: anywhere; }
+.toc ol a { padding-left: 1.55rem; }
+.toc > li > a { font-weight: 600; }
+.toc a[aria-current] { border-color: var(--accent); color: var(--accent); }
+.toc a:hover { background: var(--hover); }
+.group .pages a { font-size: 0.81rem; }
+.rail button:focus-visible, .rail a:focus-visible, .rail summary:focus-visible { outline-offset: -2px; }
+.rail .fold { margin-inline: 2px; }
+.rail.folded .fold { margin: 0; }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 1rem; padding: 1.55rem 1.8rem;
+  background: linear-gradient(110deg, var(--accent-soft), var(--surface)); border: 1px solid var(--line);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.22;
+  background-image: radial-gradient(var(--accent) 0.9px, transparent 1px); background-size: 13px 13px;
+  mask-image: linear-gradient(105deg, transparent 56%, black);
+}
+.pulse { position: absolute; z-index: -1; width: 30%; top: 1.4rem; right: 4%; color: var(--accent); }
+.eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin: 0 0 0.35rem; }
+.hero h1 { font-size: clamp(2.4rem,5vw,3.3rem); margin: 0; letter-spacing: -0.035em; }
+.intro { font-size: 1.06rem; margin: 0.55rem 0 0; }
+.actions { display: flex; align-items: center; gap: 0.4rem 1.15rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 2.45rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.actions a:first-child { gap: 0.65rem; padding: 0.38rem 1rem; background: var(--accent); color: var(--surface); border-radius: 0.55rem; }
+.actions a:hover { text-decoration: underline; }
+#plugins { padding-top: 0; border-top: none; margin: 1.75rem 0 0.85rem; }
+.filter svg { position: absolute; left: 1rem; width: 1.25rem; top: calc(50% - 0.625rem); color: var(--muted); pointer-events: none; }
+input[type=search] {
+  width: 100%; color: var(--fg); background: var(--surface); font: inherit; border-radius: 0.65rem;
+  padding: 0.7rem 0.95rem; border: 1px solid var(--muted);
+}
+input::placeholder { color: var(--muted); opacity: 1; }
+#plugin-filter { padding-left: 3rem; }
+.kinds { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.85rem 0; }
+.kinds button, #reset {
+  font: 550 0.87rem/1.4 var(--body); cursor: pointer; color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 0.5rem; min-height: 2.35rem; padding: 0.4rem 0.8rem;
+}
+.kinds button:hover { border-color: var(--accent); }
+.kinds button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.kinds span { font-variant-numeric: tabular-nums; margin-left: 0.2rem; }
+.matches { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--muted); }
+#reset { color: var(--accent); text-decoration: underline; border: 0; }
+.cat > h3 { display: flex; align-items: center; gap: 0.6rem; font: 650 1.08rem/1.45 var(--body); }
+.cat > h3::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+.cat .count { font: 500 0.9rem var(--mono); color: var(--muted); }
+.cards > li:only-child, .cards:not(:has(> li:not([hidden]) ~ li:not([hidden]))) > li:not([hidden]) { grid-column: 1 / -1; }
+.card { border-radius: 0.8rem; box-shadow: 0 2px 3px rgb(22 45 54 / 0.035); }
+.card:hover, .card:focus-within { border-color: var(--accent); box-shadow: 0 3px 12px rgb(5 81 74 / 0.09); }
+.card h4 { padding-right: 1.25rem; }
+.card h4 a::before { content: "→"; font: 1.2rem/1 var(--body); position: absolute; top: 1rem; right: 1rem; color: var(--accent); }
+.card h4 a:hover { color: var(--accent); }
+.card .topic { display: block; font: 650 1.08rem/1.35 var(--body); }
+.topic + .plugin-id { font-size: 0.84rem; color: var(--accent); font-weight: 500; }
+.card .version { float: right; margin: 0.12rem 0 0 0.65rem; font-size: 0.76rem; }
+.card .card-facts { border-top: 1px solid var(--line); padding-top: 0.6rem; }
+.crumbs + h1 { font: 700 clamp(1.7rem,4vw,2.4rem)/1.2 var(--body); letter-spacing: -0.03em; }
+.lead p { margin: 0.5rem 0; font-size: 1.08rem; }
+.access { border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 0.6rem 0.6rem 0; }
+.access { margin: 1rem 0 0; font-size: 0.94rem; padding: 0.8rem 1rem; }
+.access a { font-weight: 650; }
+.glance thead { display: none; }
+.glance .table { border: 1px solid var(--line); border-radius: 0.7rem; background: var(--surface); }
+.glance td { padding: 0.6rem 0.85rem; }
+.glance tr:last-child td { border-bottom: 0; }
+.instructions { border: 1px solid var(--line); border-radius: 0.65rem; background: var(--surface); margin-block: 0.45rem; }
+.instructions summary { padding: 0.75rem 1rem; }
+.instructions .prose { padding-inline: 1rem; border: none; }
+.instructions[open] summary { border-bottom: 1px solid var(--line); }
+.params th:nth-child(2) { width: 15%; }
+.params th:nth-child(3) { width: 15%; }
+.params th:first-child { width: 18%; }
+.params td:last-child { padding-right: 0; }
+@media (max-width: 55.99rem) {
+  main { padding-top: 1rem; }
+  .menu { width: 2.65rem; height: 2.65rem; }
+  .rails a, .group > summary { padding-block: 0.65rem; }
+  .rails.open { display: flex; flex-direction: column; }
+  .rails .rail { flex-shrink: 0; align-self: stretch; }
+  .rails #toc-rail { border-bottom: 1px solid var(--line); }
+  .rails #toc-rail .rail-head { display: none; }
+  .toc { padding: 0; border: 0; display: flex; flex-wrap: wrap; column-gap: 0.25rem; }
+  #toc-rail:not(.expanded) .toc ol { display: none; }
+  #toc-rail.expanded .toc { display: block; }
+  .toc ol a { padding-inline-start: 1.5rem; }
+  #toc-rail:has(ol ol) .more-sections { display: block; }
+  .toc a { padding-inline: 0.6rem; }
+  .lang { margin: 0.5rem 0; }
+  .lang select { min-height: 2.6rem; }
+  #plugins-rail .rail-head { display: none; }
+  #plugin-filter, #formula-filter, main a, summary, .copy { scroll-margin-block: calc(var(--bar) + 1rem); }
+}
+@media (max-width: 40rem) {
+  .hero { padding: 1.05rem; }
+  .hero .pulse { top: 1.8rem; width: 34%; }
+  .intro { font-size: 1rem; }
+  .actions { margin-top: 0.75rem; gap: 0 0.8rem; }
+  .actions a { font-size: 0.86rem; min-height: 2.65rem; }
+  .actions a:first-child { padding-inline: 0.75rem; }
+  .kinds { gap: 0.3rem; }
+  .matches { font-size: 0.83rem; }
+  .kinds button { padding: 0.35rem 0.4rem; flex: auto; font-size: 0.82rem; min-height: 2.75rem; }
+  .kinds span { display: block; margin: 0; }
+  .cat { margin-top: 1.2rem; }
+  .glance td { padding: 0.55rem 0.6rem; }
+  .glance td:first-child { width: 26%; }
+  .params, .params tbody { display: block; }
+  .param-scroll { scroll-margin-top: calc(var(--bar) + 1rem); }
+  .params thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .params tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; border-top: 1px solid var(--line); padding-block: 0.9rem; }
+  .params td { border: 0; padding: 0; min-width: 0; }
+  .params td:first-child code { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .params td:nth-child(3) { color: var(--muted); font-size: 0.86rem; }
+  .params td:nth-child(3)::before { content: attr(data-label) " · "; }
+  .params td:last-child { flex-basis: 100%; }
+  .results { font-size: 0.82rem; }
+  .results :is(th,td) { padding-right: 0.4rem; }
+  .results th.num { white-space: normal; }
+  .results td.num span { display: block; }
+  .results td.num { white-space: normal; }
+  .results td.num .muted { white-space: nowrap; }
+  .results td:first-child { width: 28%; }
+  .results .bar { white-space: nowrap; }
+  td .copy { min-height: 2.35rem; }
+  pre:has(> .copy) { padding: 0.35rem 0.35rem 0.35rem 0.8rem; gap: 0.3rem; }
+  pre:has(> .copy) > code { font-size: 0.8125rem; padding-block: 0.7rem; }
+  pre > .copy { width: 2.75rem; height: 2.75rem; }
+}
+.data-options { border: 1px solid var(--line); background: var(--surface); padding: 1rem; border-radius: 0.75rem; }
+.data-options label { display: block; padding-block: 0.4rem; cursor: pointer; }
+.data-options select { display: block; max-width: 100%; margin-top: 0.5rem; padding: 0.6rem; font: inherit; background: var(--bg); color: var(--fg); border: 1px solid var(--muted); border-radius: 0.5rem; }
+.data-options input { width: 1rem; height: 1rem; accent-color: var(--accent); vertical-align: middle; }
+.extra summary { color: var(--accent); cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
+.plugin-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; margin-block: 0.6rem; font: 0.86rem/1.65 var(--mono); }
+.flow th { width: 28%; }
+.flow th { font-size: 0.86rem; }
+.access p { margin: 0.4rem 0; }
+.access a + a { margin-left: 0.6rem; }
+.extra { margin: 0.75rem 0; }
+@media (max-width: 40rem) {
+  .flow, .flow tbody, .flow tr, .flow th, .flow td { display: block; width: auto; }
+  .flow th { border: 0; padding-bottom: 0; }
+}
+
+/* Contribution guide */
+.guide { container-type: inline-size; }
+.guide .hero { padding-right: 26%; }
+.guide .hero h1 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.guide .intro { font-size: 1rem; text-wrap: pretty; }
+.guide-art { position: absolute; width: 21%; right: 3%; top: 50%; transform: translateY(-50%); color: var(--accent); }
+.guide h2 { margin-bottom: .45rem; }
+.guide #start { margin-top: 1.8rem; padding: 0; border: 0; }
+.guide-hint { margin: 0 0 1rem; color: var(--muted); font-size: .96rem; }
+.guide-hint a, .guide-submit a { font-weight: 600; }
+.guide p, .guide dd, .guide li { text-wrap: pretty; }
+.guide :is(p, li) code { display: inline-block; max-width: 100%; }
+.guide-example.guide-browser { margin-top: -.5rem; }
+.guide-box, .guide-checks { border: 1px solid var(--line); background: var(--surface); border-radius: .9rem; }
+.guide-options {
+  display: flex; padding: .35rem; margin: 0; border: 0; min-width: 0;
+  gap: .3rem; background: var(--code-bg); border-radius: .85rem .85rem 0 0;
+}
+.guide-options label {
+  flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: .5rem; min-width: 0;
+  color: var(--muted); font-size: .9rem; font-weight: 600; cursor: pointer; line-height: 1.35;
+  border-radius: .55rem; min-height: 2.8rem; padding: .5rem .3rem; text-align: center;
+}
+.guide-timeline .guide-options label { flex-basis: auto; }
+.guide-options label:hover { background: var(--surface); color: var(--accent); }
+.guide-options label:has(:checked), .guide-button { color: var(--surface); background: var(--accent); }
+.guide-options label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guide-options input {
+  appearance: none; flex: none; width: .9rem; height: .9rem; margin: 0; cursor: pointer; outline: none;
+  border: 1.5px solid currentColor; border-radius: 50%; color: inherit;
+}
+.guide-options input:checked { background: radial-gradient(circle, currentColor 38%, transparent 42%); }
+.guide-body { padding: 1.15rem 1.35rem 1.25rem; }
+.guide-fields { display: grid; grid-template-columns: minmax(6rem, 22%) minmax(0, 1fr); gap: .75rem 1.15rem; margin: 0; }
+.guide-fields dt { font-weight: 650; }
+.guide-fields dd { margin: 0; }
+.guide-example { margin-top: 1rem; }
+.guide-example summary { width: fit-content; color: var(--accent); font-size: .94rem; font-weight: 600; cursor: pointer; padding: .4rem 0; }
+.guide-example summary:hover { text-decoration: underline; text-underline-offset: .15em; }
+.guide-example blockquote { margin: .4rem 0 0; padding: .85rem 1rem; background: var(--bg); border-color: var(--accent); white-space: pre-line; font-size: .95rem; color: var(--fg); }
+.guide-safe { margin: .9rem 0; border-top: 1px solid var(--line); padding-top: .9rem; font-size: .9rem; color: var(--muted); }
+.guide-submit, .guide-files { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; font-size: .9rem; color: var(--muted); }
+.guide-button { display: inline-flex; gap: .7rem; justify-content: center; align-items: center; padding: .58rem 1.05rem; text-decoration: none; border-radius: .58rem; min-height: 2.75rem; }
+.guide-button:hover { text-decoration: underline; box-shadow: 0 0 0 3px var(--accent-soft); }
+.guide-submit > span { flex: 1 1 12rem; }
+.guide-timeline { margin-top: 1.45rem; counter-reset: step; }
+.guide-timeline > section { position: relative; padding: 0 0 2.1rem 2.85rem; display: flow-root; }
+.guide-timeline > section:not(:last-child)::before {
+  content: ""; position: absolute; top: 2.3rem; bottom: .45rem; left: .95rem; border-left: 1px solid var(--line);
+}
+.guide-timeline h3 { margin: 0 0 .9rem; font-size: 1.16rem; line-height: 1.4; padding-block: .14rem; }
+.guide-timeline h3::before {
+  counter-increment: step; content: counter(step); position: absolute; top: 0; left: 0; width: 1.95rem; height: 1.95rem;
+  display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 650 .97rem/1 var(--body);
+}
+.guide-timeline p { margin: .8rem 0; }
+.guide-timeline pre { margin: .8rem 0; }
+.guide-timeline section > :last-child { margin-bottom: 0; }
+.guide-timeline .guide-body p:first-child { margin-top: 0; }
+.guide-timeline .guide-purpose { font-weight: 650; color: var(--accent); }
+.guide-new { border-top: 1px solid var(--line); padding-top: .5rem; }
+.guide-new a { font: .9rem var(--mono); }
+.guide-work { padding-left: 1.2rem; margin: 0; }
+.guide-work li { padding-left: .2rem; margin: 0; }
+.guide-work li + li { margin-top: .65rem; }
+.guide-work li::marker { color: var(--accent); }
+.guide-files { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--line); }
+.guide-test { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: .7rem 1rem; }
+.guide-checks { min-width: 0; margin: 1rem 0; padding: 0 1.1rem; }
+.guide-progress { display: flex; align-items: center; gap: .8rem; font-size: .92rem; color: var(--accent); padding: .95rem 0; }
+.guide-progress progress {
+  appearance: none; flex: 1; height: .45rem; width: auto; min-width: 2rem; border: 0;
+  background: var(--code-bg); border-radius: 1rem; overflow: hidden; accent-color: var(--accent);
+}
+.guide-progress progress::-webkit-progress-bar { background: var(--code-bg); }
+.guide-progress progress::-webkit-progress-value { background: var(--accent); }
+.guide-progress progress::-moz-progress-bar { background: var(--accent); }
+.guide-progress output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.guide-checks label { display: flex; align-items: flex-start; gap: .8rem; border-top: 1px solid var(--line); padding: .75rem 0; cursor: pointer; }
+.guide-checks input { flex: none; width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; accent-color: var(--accent); }
+.guide-checks input:checked + span { color: var(--muted); }
+@container (max-width: 38rem) {
+  .guide .hero { padding: 1.1rem; }
+  .guide .hero h1 { font-size: 1.8rem; padding-right: 4.1rem; }
+  .guide-art { top: .65rem; transform: none; width: 4rem; }
+  .guide-fields { grid-template-columns: 1fr; gap: .16rem; }
+  .guide-fields dt:not(:first-child) { margin-top: .6rem; }
+  .guide-body { padding: 1rem; }
+  .guide-options { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .guide-timeline .guide-options { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .guide-options label { font-size: .87rem; gap: .35rem; }
+  .guide-box > .guide-options:has(input[name="issue"]) label { flex-direction: column; text-wrap: balance; }
+  .guide-button { width: 100%; }
+  .guide-timeline > section { padding: 0 0 1.5rem; }
+  .guide-timeline > section::before { display: none; }
+  .guide-timeline h3 { padding-left: 2.5rem; }
+  .guide-submit { text-align: center; justify-content: center; }
+}
+@media (max-width: 40rem) { .guide .crumbs { display: none; } }
+@media (forced-colors: active) { .guide-options input { appearance: auto; } }
+.guide-timeline p a { display: inline-block; }
+.guide-people { display: inline-block; font-size: .9rem; font-weight: 650; margin-top: .6rem; }
+.guide-timeline .guide-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.guide-pr .guide-fields { padding: .95rem 1rem; border-radius: .6rem; background: var(--accent-soft); font-size: .95rem; }
+.guide-branches {
+  display: grid; gap: .75rem; align-items: center; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
+  margin: 1.1rem 0; color: var(--accent);
+}
+.guide-branches div {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; border: 1px solid var(--line);
+  padding: .85rem 1rem; border-radius: .8rem; background: var(--surface);
+}
+.guide-branches strong { font-size: .85rem; }
+.guide-branches code { color: var(--fg); padding: 0; background: none; }
+.guide-branches span { font: 600 .85rem/1.6 var(--mono); background: var(--accent-soft); padding: .1rem .5rem; border-radius: .3rem; }
+.guide-branches svg { width: 100%; }
+.guide-timeline > section:last-child { padding-bottom: 0; }
+.guide-bib p { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; margin-bottom: .5rem; }
+.guide-bib a { font-size: .9rem; }
+.guide-bib pre { margin-top: .4rem; }
+.guide-bib pre > code { white-space: pre; overflow-x: auto; min-width: 0; scrollbar-color: var(--muted) var(--code-bg); }
+.guide-bib pre > code:focus-visible { outline-offset: -2px; }
+@container (max-width: 38rem) {
+  .guide-timeline .guide-kinds { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .guide-branches { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+  .guide-branches svg { justify-self: center; width: 1.5rem; height: 1.5rem; transform: rotate(90deg); }
+  .guide-branches div { padding: .75rem 1rem; gap: .25rem; }
+}
+/* Guided setup */
+main { counter-reset: stage; }
+.plugin-hero { padding: 1.25rem 0 0.25rem; }
+.plugin-hero .lead p { margin: 0.4rem 0; }
+.stage { display:flex; align-items:center; gap:0.75rem; margin-top:2rem; }
+.stage::before { counter-increment:stage; content:counter(stage,decimal-leading-zero); font:600 0.95rem/1 var(--mono); color:var(--accent); background:var(--accent-soft); padding:0.5rem; border-radius:0.55rem; }
+.data-options strong { display:block; font-size:0.92rem; }
+.data-options label { font-size:0.94rem; }
+.data-options label + strong { margin-top:0.65rem; }
+.data-options select { width:100%; }
+.files a:hover { text-decoration:underline; }
+#download-size { color:var(--muted); font-variant-numeric:tabular-nums; }
+.files { display:grid; gap:0.5rem; list-style:none; padding:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+.files li { display:flex; align-items:center; gap:0.6rem; padding:0.72rem 0.9rem; border:1px solid var(--line); background:var(--surface); border-radius:0.55rem; font-size:0.85rem; }
+.files a { flex:1; text-decoration:none; font:600 0.9rem/1.5 var(--mono); }
+.files li>span { color:var(--muted); white-space:nowrap; }
+.quickstarts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:0.7rem; margin-top:1rem; }
+.quickstarts a { background:var(--surface); border:1px solid var(--line); padding:0.9rem; border-radius:0.75rem; display:flex; flex-direction:column; text-decoration:none; color:var(--fg); }
+.quickstarts a:hover { border-color:var(--accent); }
+.quickstarts span { font:0.8rem/1.5 var(--mono); margin-top:0.4rem; color:var(--accent); }
+.quickstarts strong { font-size:.96rem; }
+.quickstarts strong::after { content:" ↗"; color:var(--accent); }
+.bundle { border:1px solid var(--line); background:var(--surface); padding:0.9rem 1rem; border-radius:0.6rem; margin:.6rem 0; }
+.blob-link { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem; padding:.85rem 1rem; border:1px solid var(--line); background:var(--surface); border-radius:0.65rem; text-decoration:none; }
+.blob-link:hover { border-color:var(--accent); }
+.blob-link small { display:block; font-size:.82rem; color:var(--muted); }
+.blob-link strong { font-size:.94rem; }
+.blob-link span { font-size:.9rem; font-weight:600; }
+/* The long blob path can use the space beneath the copy button. */
+#blob-command > code { grid-area: 1 / 1 / 2 / -1; }
+#blob-command > .copy { grid-area: 1 / 2; justify-self: end; }
+.hf-command, .hf-file { display: inline-block; max-width: 100%; vertical-align: top; text-wrap: balance; }
+.hf-command { max-width: calc(100% - 3rem); }
+.hf-command span { display: inline-block; white-space: pre-wrap; max-width: 100%; }
+@media (max-width: 40rem) { .hf-command span { display: inline; } }
+.hf-file { word-break: break-all; color: var(--muted); }
+#plugin-install .note :is(code,a) { white-space:nowrap; }
+.profile-picker { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; font-size:.92rem; font-weight:600; }
+.profile-picker input { padding:.45rem .65rem; background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:.45rem; font: 1rem var(--mono); width:12rem; max-width:100%; }
+#profile-note { display:block; margin-top:.4rem; }
+.profile-picker:has([aria-invalid=true]) + datalist + #profile-note { color:var(--bad); }
+#install-command[hidden] { display:none; }
+#downloads:empty {display:none;}
+#downloads + .mcp-setup {margin-top:1.25rem;}
+/* GUIDE_STYLES */
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="topbar">
+<button class="menu" id="menu" type="button" aria-controls="rails" aria-expanded="false" aria-label="Plugins and contents" data-i18n-label="menuLabel"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/></svg></button>
+<nav class="trail" aria-label="Breadcrumb" data-i18n-label="breadcrumb"><a data-brand href="#">Plugins</a><span aria-hidden="true">›</span><span class="here" id="here"></span></nav>
+</header>
+<div class="layout">
+<div class="rails" id="rails">
+<nav class="rail" id="plugins-rail" aria-label="Plugins" data-i18n-label="plugins">
+<div class="rail-head"><a class="rail-title brand" data-brand href="#">Plugins</a><button class="fold" type="button" aria-controls="plugins-body" aria-expanded="true"><span class="chev" aria-hidden="true"></span></button></div>
+<div class="rail-body" id="plugins-body">
+<label class="lang"><span data-i18n="language">Language</span><select id="lang"><option value="en">English</option><option value="zh-Hans">简体中文</option></select></label>
+<ul class="pages" id="home-pages"></ul>
+<p class="nav-head"><span data-i18n="plugins">Plugins</span> <span class="count" id="plugin-count"></span></p>
+<div id="pages"></div>
+<p class="side-foot" id="side-foot"></p>
+</div>
+</nav>
+<nav class="rail" id="toc-rail" aria-label="On this page" data-i18n-label="onThisPage">
+<div class="rail-head"><button class="fold" type="button" aria-controls="toc-body" aria-expanded="true"><span class="chev" aria-hidden="true"></span></button><span class="rail-title"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.75 3.75h12.5M2.75 9h5.5M2.75 14.25h12.5"/></svg><span data-i18n="onThisPage">On this page</span></span></div>
+<div class="rail-body" id="toc-body">
+<button type="button" class="more-sections" aria-controls="toc" aria-expanded="false" data-i18n="allSections">All sections</button>
+<ol class="toc" id="toc"></ol>
+</div>
+</nav>
+</div>
+<main id="main" tabindex="-1"><p class="muted" data-i18n="loading">Loading…</p></main>
+<footer id="footer"></footer>
+</div>
+
+<!-- The views. Vue's template syntax -- v-for, v-if / v-else, v-html,
+     :attribute, {{ }} -- with a path in each, never an expression: the
+     script below works out every value (no eval, so any page policy
+     allows it). `t` holds the page's words in the language chosen; text
+     about a plugin comes from its files. -->
+
+<template id="t-pages"><li v-for="x in pages"><a :href="x.href" :aria-current="x.current">{{ x.name }}</a></li></template>
+
+<template id="t-groups"><details class="group" v-for="g in groups" :open="g.open"><summary>{{ g.title }} <span class="count">{{ g.count }}</span></summary><ul class="pages"><li v-for="x in g.pages"><a :href="x.href" :aria-current="x.current">{{ x.name }}</a></li></ul></details></template>
+
+<template id="t-home">
+<header class="hero">
+<svg class="pulse" viewBox="0 0 230 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 46h36q6 0 10-6t10 0q4 6 10 6h12l7 10 10-48 12 63 9-25h20c13 0 12-15 26-15s14 15 27 15h28"/><circle cx="221" cy="46" r="4" fill="currentColor"/></svg>
+<p class="eyebrow">{{ t.market }}</p>
+<h1>{{ site.name }}</h1>
+<p class="intro" v-html="home.lead"></p>
+</header>
+<nav class="quickstarts" :aria-label="t.tryIt">
+<a href="#medical-calculator.navigator"><strong>{{ t.quickCalc }}</strong><span>medical-calculator</span></a>
+<a href="#search-medical-references"><strong>{{ t.quickSearch }}</strong><span>search-medical-references</span></a>
+<a href="#uptodate"><strong>{{ t.quickMcp }}</strong><span>uptodate</span></a>
+<a href="#ehr-clinical-note"><strong>{{ t.quickSkill }}</strong><span>ehr-clinical-note</span></a>
+</nav>
+
+<h2 id="plugins">{{ t.pluginsTitle }}</h2>
+<div class="filter">
+<label class="sr" for="plugin-filter">{{ t.filterPlaceholder }}</label>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="plugin-filter" type="search" :placeholder="t.filterPlaceholder" autocomplete="off">
+</div>
+<div class="kinds" role="group" :aria-label="t.filter">
+<button type="button" v-for="k in home.kinds" :data-kind="k.id" :aria-pressed="k.pressed">{{ k.title }} <span>{{ k.count }}</span></button>
+</div>
+<div class="matches"><span role="status" id="matches">{{ t.introLink }}</span><button hidden type="button" id="reset">{{ t.reset }}</button></div>
+<p id="plugin-none" class="none" hidden>{{ t.none }}</p>
+<section class="cat" v-for="g in home.groups">
+<h3 :id="g.id">{{ g.title }} <span class="count">{{ g.count }}</span></h3>
+<ul class="cards">
+<li v-for="c in g.cards"><article class="card">
+<h4><a :href="c.href"><span class="topic" v-if="c.topic">{{ c.topic }}</span><span class="plugin-id" lang="en">{{ c.name }}</span></a></h4>
+<p :lang="c.lang">{{ c.description }}</p>
+<p class="card-facts">{{ c.facts }} <span class="version" v-if="c.version">v{{ c.version }}</span></p>
+</article></li>
+</ul>
+</section>
+
+<h2 id="how">{{ t.howTitle }}</h2>
+<p>{{ t.howIntro }}</p>
+<ul>
+<li v-html="home.howTools"></li>
+<li v-html="home.howSources"></li>
+<li v-html="t.howSkills"></li>
+</ul>
+
+<h2 id="install">{{ t.prereqs }}</h2>
+<p>{{ t.installOne }} <a href="#medical-calculator.install">medical-calculator ↗</a></p>
+<template v-if="home.marketUrl">
+<p v-html="t.installMarket"></p>
+<pre id="market-index"><code>{{ home.marketUrl }}</code></pre>
+<p>{{ t.enableMarket }}</p>
+</template>
+<p v-else>{{ home.setupNote }}</p>
+<details class="extra bundle"><summary>{{ t.setupTools }}</summary>
+<p>{{ t.installNeed }}</p>
+<pre><code>npm install -g @deepseek-ai/dsh@0.3.0-rc.4
+dsh web</code></pre>
+<p>{{ t.setupData }}</p>
+<pre><code>python3 -m pip install -U huggingface_hub
+hf auth login</code></pre>
+</details>
+<details class="extra bundle"><summary>{{ t.installAll }}</summary>
+<p>{{ home.setupNote }} {{ t.profileHelp }}</p>
+<pre id="prepare"><code>{{ home.prepare }}</code></pre>
+<p v-html="home.installFirst"></p>
+<pre><code>{{ home.allCommand }}</code></pre>
+<p><a href="#uptodate.install">UpToDate MCP ↗</a> · <a href="#aacom-glossary.dependencies">AACOM ↗</a></p>
+<pre><code>{{ home.start }}</code></pre>
+</details>
+<h2 id="data">{{ t.dataTitle }}</h2>
+<p v-html="home.data"></p>
+<p><a :href="home.dataset">Hugging Face · {{ site.dataset }}/blobs ↗</a> · {{ t.findBlobs }}</p>
+<div class="table"><table><thead><tr><th>{{ t.colVariable }}</th><th>{{ t.colPurpose }}</th></tr></thead><tbody>
+<tr v-for="r in home.vars"><td><code>{{ r.name }}</code></td><td>{{ r.text }}</td></tr>
+</tbody></table></div>
+<p v-html="t.dataMore"></p>
+<h2 id="privacy">{{ t.privacy }}</h2>
+<p class="access">{{ t.guard }}</p>
+<p>{{ t.routeInfo }}</p>
+<table class="flow"><tbody>
+<tr v-for="r in home.flow"><th scope="row"><a v-for="x in r.links" :href="x.href">{{ x.name }} </a></th><td>{{ r.text }}</td></tr>
+</tbody></table>
+<p>{{ t.packFlow }}</p>
+<p>{{ t.logs }}</p>
+
+<template v-if="home.results">
+<h2 id="results">{{ t.resultsTitle }}</h2>
+<p v-html="home.results.intro"></p>
+<p><a href="https://arxiv.org/abs/2612.35112">arXiv:2612.35112</a> · <a href="https://arxiv.org/pdf/2612.35112">PDF</a> · <a :href="home.results.citation">BibTeX</a></p>
+<p class="notice">{{ t.limitations }} <a v-if="!site.offline" href="site.json" download>{{ t.snapshot }}</a></p>
+<details class="extra" v-if="home.results.settings"><summary>{{ t.settings }}</summary>
+<table class="flow"><tbody><tr v-for="r in home.results.settings"><th scope="row">{{ r.model }}</th><td lang="en">{{ r.parameters }}</td></tr></tbody></table>
+</details>
+<p class="muted note">{{ t.caveats }}</p>
+<template v-for="b in home.results.benchmarks">
+<h3 :id="b.id">{{ b.title }}</h3>
+<p class="muted">{{ b.facts }} {{ b.declines }}</p>
+<div class="table"><table class="results"><thead><tr><th>{{ t.colModel }}</th><th>{{ t.colBare }}</th><th>{{ t.colMed }}</th><th class="num">{{ t.colDiff }}</th></tr></thead><tbody>
+<tr v-for="r in b.rows"><td>{{ r.model }}</td>
+<td><span class="bar"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill without" :width="r.bareWidth" height="6" rx="3"/></svg>{{ r.bare }}</span></td>
+<td><span class="bar"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" :width="r.medWidth" height="6" rx="3"/></svg>{{ r.med }}</span></td>
+<td class="num"><span :class="r.cls">{{ r.diff }}</span> <span class="muted">({{ r.se }})</span></td></tr>
+</tbody></table></div>
+</template>
+<p class="muted" v-for="n in home.results.notes">{{ n }}</p>
+</template>
+
+<h2 id="contribute" data-page="contribute">{{ t.contributeTitle }}</h2>
+<p>{{ t.contribute }} <a href="#contribute">{{ t.contributeTitle }} →</a></p>
+<p v-if="site.citations"><a href="#contribute.citation">{{ t.citeProject }} ↗</a></p>
+
+</template>
+
+<template id="t-contribute">
+<article class="guide">
+<nav class="crumbs" :aria-label="t.breadcrumb"><a href="#">{{ site.name }}</a> / {{ t.contributeTitle }}</nav>
+<header class="hero">
+<svg class="guide-art" viewBox="0 0 174 124" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g transform="rotate(8 98 62)"><rect x="65" y="12" width="79" height="99" rx="9" fill="var(--accent-soft)"/></g>
+<rect x="45" y="14" width="79" height="98" rx="9" fill="var(--surface)"/>
+<rect x="66" y="8" width="37" height="13" rx="5" fill="var(--accent-soft)"/>
+<path d="M75 41h19m-9.5-9.5v19" stroke-width="6"/>
+<path d="M61 65h46M61 78h28M61 91h19" opacity=".65"/>
+<circle cx="127" cy="89" r="26" fill="var(--accent)"/>
+<g stroke="var(--surface)"><circle cx="119" cy="77" r="3"/><circle cx="119" cy="101" r="3"/><circle cx="136" cy="80" r="3"/><path d="M119 80v18m0-5c0-7 17 1 17-10"/></g>
+<path d="M22 39v12m-6-6h12m121-19v10m-5-5h10M29 81v7m-3.5-3.5h7"/>
+</svg>
+<h1>{{ g.title }}</h1>
+<p class="intro">{{ g.lead }}</p>
+<a class="guide-people" :href="urls.people">{{ g.people }} ↗</a>
+</header>
+
+<h2 id="start">{{ g.start }}</h2>
+<p class="guide-hint"><a :href="urls.search">{{ g.search }} ↗</a> {{ g.reply }}</p>
+<div class="guide-box">
+<fieldset class="guide-options">
+<legend class="sr">{{ g.chooseIssue }}</legend>
+<label v-for="item in issues" :id="item.id">
+<input type="radio" name="issue" :value="item.id" :checked="item.selected" :aria-controls="item.panel">
+<span>{{ item.title }}</span>
+</label>
+</fieldset>
+<section v-for="item in issues" class="guide-body" :id="item.panel" :aria-labelledby="item.id" :hidden="!item.selected">
+<dl class="guide-fields">
+<template v-for="row in item.fields">
+<dt>{{ row.0 }}</dt><dd>{{ row.1 }}</dd>
+</template>
+</dl>
+<details class="guide-example">
+<summary>{{ item.exampleTitle }}</summary>
+<blockquote>{{ item.example }}</blockquote>
+</details>
+<p class="guide-safe">{{ g.safe }}</p>
+<div class="guide-submit">
+<a class="guide-button" :href="item.href">{{ item.action }} <span aria-hidden="true">↗</span></a>
+<span>{{ g.send }}</span>
+</div>
+</section>
+</div>
+
+<h2 id="structure">{{ g.structure }}</h2>
+<p class="guide-hint" v-html="g.prIntro"></p>
+<details class="guide-example guide-browser">
+<summary>{{ g.browser }}</summary>
+<p><a :href="urls.plugins">{{ g.plugins }} ↗</a> <span v-html="g.web"></span></p>
+</details>
+<div class="guide-timeline">
+<section>
+<h3 id="fork">{{ g.fork }}</h3>
+<div class="guide-box">
+<fieldset class="guide-options">
+<legend class="sr">{{ g.chooseCheckout }}</legend>
+<label v-for="item in checkout" :id="item.id">
+<input type="radio" name="checkout" :value="item.id" :checked="item.selected" :aria-controls="item.panel">
+<span>{{ item.title }}</span>
+</label>
+</fieldset>
+<div class="guide-body">
+<section v-for="item in checkout" :id="item.panel" :aria-labelledby="item.id" :hidden="!item.selected">
+<p><a v-if="item.first" :href="urls.fork">{{ g.forkLink }} ↗</a> <span v-html="item.how"></span></p>
+<pre v-if="item.first"><code>git clone https://github.com/YOUR-USERNAME/med-e1.git
+cd med-e1
+git remote add upstream {{ site.repo }}.git</code></pre>
+<details v-else class="guide-example">
+<summary>{{ g.missingRemote }}</summary>
+<pre><code>git remote add upstream {{ site.repo }}.git</code></pre>
+</details>
+</section>
+</div>
+</div>
+<p v-html="g.branch"></p>
+<pre><code>git fetch upstream main
+git switch --no-track -c improve-med-e1 upstream/main</code></pre>
+</section>
+
+<section>
+<h3 id="edit">{{ g.edit }}</h3>
+<div class="guide-box">
+<fieldset class="guide-options guide-kinds">
+<legend class="sr">{{ g.chooseChange }}</legend>
+<label v-for="item in changes" :id="item.id">
+<input type="radio" name="change" :value="item.id" :checked="item.selected" :aria-controls="item.panel">
+<span>{{ item.title }}</span>
+</label>
+</fieldset>
+<div class="guide-body">
+<section v-for="item in changes" :id="item.panel" :aria-labelledby="item.id" :hidden="!item.selected">
+<p class="guide-purpose">{{ item.intro }}</p>
+<ul class="guide-work"><li v-for="step in item.steps" v-html="step"></li></ul>
+<div class="guide-files">
+<strong>{{ item.example }}</strong>
+<a v-for="file in item.files" :href="file.href">{{ file.name }} ↗</a>
+</div>
+</section>
+<details class="guide-example guide-new" data-for="add-source tool skill" open>
+<summary>{{ g.shared }}</summary>
+<p v-html="g.layout"></p>
+<p v-html="g.register"></p>
+<a :href="urls.catalog">catalog.json ↗</a>
+</details>
+</div>
+</div>
+</section>
+
+<section>
+<h3 id="local">{{ g.local }}</h3>
+<p><span v-html="g.commit"></span> <code v-for="item in changes" :data-change="item.id" :hidden="!item.selected">git add {{ item.stage }}</code>{{ stop }} <span v-html="g.diff"></span></p>
+<pre><code>git diff --cached --check &amp;&amp;
+  git commit</code></pre>
+<div data-for="engine">
+<p>{{ g.demo }} <a :href="urls.engine">{{ g.engine }} ↗</a></p>
+<pre><code>/usr/bin/python3 engine/tests/unit_test.py -v -k a_run_from</code></pre>
+</div>
+<div data-for="add-source tool skill">
+<p><a :href="urls.setup">{{ g.setup }} ↗</a> <span v-html="g.profile"></span></p>
+<pre><code>./install.sh --profile med-e1-dev
+dsh --profile med-e1-dev</code></pre>
+</div>
+<template v-for="item in changes"><p v-if="item.test" class="guide-test" :data-change="item.id" :hidden="!item.selected" v-html="item.test"></p></template>
+<details class="guide-example guide-route" data-for="bug add-source tool">
+<summary>{{ g.standalone }}</summary>
+<p v-html="g.direct"></p>
+<pre><code>python3 plugins/medref/server/standalone.py . \
+  --request /calculate '{
+    "formula": "curb65",
+    "inputs": {
+      "age_years": 72, "confusion": 0,
+      "respiratory_rate": 32,
+      "systolic_bp": 112, "diastolic_bp": 68
+    }
+  }'</code></pre>
+<p v-html="g.expected"></p>
+<p v-html="g.log"></p>
+</details>
+<details class="guide-example guide-preview" data-for="site bug add-source tool skill">
+<summary>{{ g.preview }}</summary>
+<p v-html="g.build"></p>
+<pre><code>out=$(mktemp -d)
+python3 -I market/build.py HEAD "$out"
+python3 -m http.server 8001 --bind 127.0.0.1 --directory "$out"</code></pre>
+<p v-html="g.visit"></p>
+</details>
+</section>
+
+<section>
+<h3 id="checklist">{{ g.checklist }}</h3>
+<p>{{ g.before }} <a :href="urls.template">{{ g.template }} ↗</a></p>
+<details class="guide-example guide-pr">
+<summary>{{ g.samplePR }}</summary>
+<dl v-for="item in changes" class="guide-fields" :data-change="item.id" :hidden="!item.selected">
+<template v-for="field in item.fields">
+<dt>{{ field.title }}</dt><dd>{{ field.body }}</dd>
+</template>
+</dl>
+</details>
+<fieldset class="guide-checks">
+<legend class="sr">{{ g.checklist }}</legend>
+<div class="guide-progress">
+<strong>{{ g.review }}</strong>
+<progress :max="checks.length" value="0" :aria-label="g.review"></progress>
+<output aria-live="polite"></output>
+</div>
+<label v-for="(item, i) in checks"><input type="checkbox" :value="i" :checked="item.checked"><span>{{ item.text }}</span></label>
+</fieldset>
+<pre><code>git push -u origin improve-med-e1</code></pre>
+<p v-html="g.compare"></p>
+<div class="guide-branches">
+<div><strong>{{ g.base }}</strong><code>uni-medical/med-e1</code><span>main</span></div>
+<svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M29 10H3m8-8-8 8 8 8"/></svg>
+<div><strong>{{ g.head }}</strong><code>YOUR-USERNAME/med-e1</code><span>improve-med-e1</span></div>
+</div>
+<p v-html="g.submit"></p>
+<div class="guide-submit">
+<a class="guide-button" :href="urls.compare">{{ g.open }} <span aria-hidden="true">↗</span></a>
+<a :href="urls.document">{{ g.document }} ↗</a>
+</div>
+</section>
+
+<section>
+<h3 id="review">{{ g.respond }}</h3>
+<p v-html="g.replyReview"></p>
+</section>
+
+<section>
+<h3 id="merged">{{ g.merged }}</h3>
+<p v-html="g.afterMerge"></p>
+</section>
+</div>
+
+<template v-if="site.citations">
+<h2 id="citation">{{ g.cite }}</h2>
+<p class="guide-hint">{{ g.whenToCite }}</p>
+<div class="guide-bib">
+<p><strong id="cite-paper">{{ g.paper }}</strong><a href="https://arxiv.org/abs/2612.35112">arXiv:2612.35112 ↗</a></p>
+<pre><code lang="en" tabindex="0" aria-labelledby="cite-paper">{{ site.citations.paper }}</code></pre>
+<p><strong id="cite-software">{{ g.software }}</strong><a :href="site.repo">uni-medical/med-e1 ↗</a></p>
+<pre><code lang="en" tabindex="0" aria-labelledby="cite-software">{{ site.citations.software }}</code></pre>
+</div>
+</template>
+</article>
+</template>
+
+<template id="t-plugin">
+<nav class="crumbs"><a href="#">{{ site.name }}</a> / <a :href="v.categoryHref">{{ v.category }}</a> / {{ p.id }}</nav>
+<header class="plugin-hero">
+<h2 class="sr" id="overview">{{ t.overviewTitle }}</h2>
+<p class="eyebrow">{{ v.category }} · v{{ p.version }}</p>
+<h1 lang="en">{{ p.id }}</h1>
+<p class="notice" role="alert" v-if="v.missing">{{ t.missing }}</p>
+<div class="lead" v-html="v.lead"></div>
+<ul class="facts"><li class="chip" v-for="f in v.facts">{{ f }}</li></ul>
+</header>
+
+<h2 id="install" class="stage">{{ t.installTitle }}</h2>
+<section aria-labelledby="install" id="plugin-install">
+<template v-if="v.blob">
+<p v-if="v.mcp" class="note">{{ t.localImage }}</p>
+<details v-if="v.checkoutImage" class="extra"><summary>{{ t.checkoutImage }}</summary>
+<pre><code>{{ v.checkoutImage }}</code></pre></details>
+<a class="blob-link" :href="v.blob.url">
+<div><small>Hugging Face · {{ site.dataset }}</small><strong>{{ p.id }} · {{ v.blob.type }} · {{ v.blob.size }}</strong></div>
+<span>{{ t.download }} ↗</span>
+</a>
+<p>{{ t.saveBlob }} <code>{{ v.blob.directory }}</code>{{ t.keepName }}</p>
+<p class="note">{{ t.useCli }} <code>hf auth login</code>{{ t.cliRoot }}</p>
+<pre id="blob-command"><code><span class="hf-command"><span v-for="word in v.blob.words">{{ word }}</span></span>
+<span class="hf-file">  {{ v.blob.path }}</span></code></pre>
+</template>
+<p v-else>{{ t.noBlobs }}</p>
+<details class="extra" open>
+<summary>{{ t.enable }} · {{ p.id }}</summary>
+<p class="note">{{ v.installNote }} <a href="#.install">{{ t.setupLink }} ↗</a></p>
+<label class="profile-picker">{{ t.profileName }}
+<input id="install-profile" list="dsh-profiles" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="profile-note" type="text">
+</label>
+<datalist id="dsh-profiles"><option value="web"></option><option value="tui"></option><option value="headless"></option></datalist>
+<small class="note" id="profile-note">{{ t.profileNote }}</small>
+<pre id="install-command"></pre>
+</details>
+</section>
+
+<h2 id="dependencies" class="stage">{{ t.dependencies }}</h2>
+<div v-html="v.dependencies"></div>
+<div class="data-options" v-if="v.hasOptions">
+<label v-if="v.choices">{{ t.chooseSource }}
+<select id="index-source"><option v-for="o in v.choices" :value="o.id" :selected="o.selected">{{ o.id }} · {{ o.title }}</option></select></label>
+<template v-if="v.optional">
+<strong>{{ t.optional }}</strong>
+<label v-for="o in v.optional"><input type="checkbox" :value="o.id" :checked="o.checked"> {{ o.id }} · {{ o.reason }}</label>
+</template>
+</div>
+<div id="downloads" aria-live="polite"></div>
+<template v-if="v.glossary">
+<p>{{ t.pdf }}</p>
+<pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install pypdf cryptography fonttools
+export MEDREF_PYTHON="$PWD/.venv/bin/python"
+export MEDREF_RAW="$PWD/raw"
+mkdir -p "$MEDREF_RAW/aacom-osteopathic-glossary"</code></pre>
+</template>
+<div v-if="v.needsMcp" class="mcp-setup">
+<p><strong>UpToDate MCP</strong> · {{ t.imageSetup }}</p>
+<pre><code>export UPTODATE_MCP_URL=http://127.0.0.1:8000/mcp</code></pre>
+<p v-if="!v.mcp"><a href="#uptodate.install">{{ t.getImage }} ↗</a></p>
+<details v-if="v.mcp" class="extra" open><summary>{{ t.startDocker }}</summary>
+<p>{{ t.imageAuth }}</p>
+<pre id="image-command"><code>{{ v.imageCommand }}</code></pre>
+<p class="note">{{ t.stopDocker }} <code>docker stop med-e1-utd</code></p>
+</details>
+<p>{{ t.testMcp }}</p>
+<pre><code>{{ v.mcpProbe }}</code></pre>
+</div>
+<p class="note" v-if="v.live">{{ v.live }}</p>
+
+<div v-html="v.guide"></div>
+<p class="note" v-if="v.caution">{{ v.caution }}</p>
+<h2 id="reference" class="stage">{{ t.reference }}</h2>
+<div v-html="v.interfaces"></div>
+<div class="plugin-links"><a :href="p.readme">{{ t.readme }} ↗</a></div>
+<div class="glance" v-if="v.glance" v-html="v.glance"></div>
+<details class="extra" v-if="v.sources"><summary>{{ t.readers }} ({{ v.nSources }})</summary>
+<div class="plugin-links"><a v-for="x in v.sources" :href="x.href">{{ x.name }}</a></div>
+</details>
+<details class="extra"><summary>{{ t.privacy }}</summary>
+<p class="note" v-for="line in v.flow">{{ line }}</p>
+<a href="#.privacy">{{ t.privacy }} ↗</a>
+</details>
+<template v-for="s in v.sections">
+<h3 :id="s.id">{{ s.title }}</h3>
+<div v-if="s.html" :lang="s.lang" v-html="s.html"></div>
+<template v-if="s.formulas">
+<label class="sr" for="formula-filter">{{ t.formulaFilter }}</label>
+<input id="formula-filter" type="search" :placeholder="t.formulaFilter" autocomplete="off">
+<p class="muted note" id="formula-count" role="status"></p>
+</template>
+<template v-if="s.tools">
+<section class="part" v-for="x in s.tools">
+<h3 :id="x.id"><code>{{ x.name }}</code></h3>
+<template v-if="x.example"><p class="label">{{ t.example }}</p><pre><code>{{ x.example }}</code></pre></template>
+<div lang="en" v-html="x.description"></div>
+<div class="table param-scroll" v-if="x.params"><table class="params"><thead><tr><th>{{ t.colParam }}</th><th>{{ t.colType }}</th><th>{{ t.colRequired }}</th><th>{{ t.colMeaning }}</th></tr></thead><tbody>
+<tr v-for="r in x.params"><td><code>{{ r.name }}</code></td><td><code class="wrap">{{ r.type }}</code></td><td :data-label="t.colRequired">{{ r.required }}</td><td lang="en" v-html="r.description"></td></tr>
+</tbody></table></div>
+<p class="muted" v-else>{{ t.noParams }}</p>
+</section>
+</template>
+<template v-if="s.items">
+<details class="instructions" lang="en" v-for="x in s.items" :data-formula="x.formula"><summary>{{ x.title }}</summary><div class="prose" v-html="x.html"></div></details>
+</template>
+</template>
+<div v-html="v.stories"></div>
+</template>
+
+<template id="t-copy-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g class="copy-icon"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16a2.5 2.5 0 0 1-2-2.45V5.5A2.5 2.5 0 0 1 5.5 3h8.05A2.5 2.5 0 0 1 16 5"/></g>
+<path class="check-icon" d="m4 12 5 5L20 6"/>
+</svg>
+</template>
+
+<template id="t-downloads">
+<template v-if="packs">
+<p><strong>{{ t.downloads }}</strong> · <span id="download-size">{{ size }}</span></p>
+<p>{{ t.autoFetch }}</p>
+<ul class="files">
+<li v-for="pack in packs"><a :href="pack.url">{{ pack.id }} <span>↗</span></a><span>{{ pack.size }}</span></li>
+</ul>
+<p>{{ t.cli }}</p>
+<pre><code>{{ command }}</code></pre>
+<details class="extra"><summary>{{ t.manualTitle }}</summary><p>{{ t.manual }}</p></details>
+</template>
+</template>
+
+<template id="t-error">
+<h1>{{ title }}</h1>
+<div class="notice" v-html="message"></div>
+</template>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- the template engine: Vue's syntax, a path in each binding ----------------
+
+  function truthy(value) { return Array.isArray(value) ? value.length > 0 : Boolean(value); }
+
+  function lookup(scope, path) {
+    var negate = false;
+    path = path.trim();
+    while (path.charAt(0) === "!") { negate = !negate; path = path.slice(1).trim(); }
+    var value = scope;
+    path.split(".").forEach(function (key) { value = value == null ? undefined : value[key]; });
+    return negate ? !truthy(value) : value;
+  }
+
+  function interpolate(text, scope) {
+    return text.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, function (_, path) {
+      var value = lookup(scope, path);
+      return value == null || value === false ? "" : String(value);
+    });
+  }
+
+  function render(root, scope) {
+    Array.prototype.slice.call(root.childNodes).forEach(function (node) {
+      if (node.parentNode !== root) { return; }  // a v-else its v-if removed
+      if (node.nodeType === 3) {
+        if (node.data.indexOf("{{") >= 0) { node.data = interpolate(node.data, scope); }
+      } else if (node.nodeType === 1) {
+        element(node, scope);
+      }
+    });
+  }
+
+  function element(el, scope) {
+    var loop = el.getAttribute("v-for");
+    if (loop !== null) {
+      el.removeAttribute("v-for");
+      var m = /^\s*(?:\(\s*(\w+)\s*,\s*(\w+)\s*\)|(\w+))\s+in\s+(\S+)\s*$/.exec(loop);
+      if (!m) { throw new Error('v-for="' + loop + '"'); }
+      var list = lookup(scope, m[4]) || [];
+      for (var i = 0; i < list.length; i++) {
+        var inner = Object.create(scope);
+        inner[m[1] || m[3]] = list[i];
+        if (m[2]) { inner[m[2]] = i; }
+        var copy = el.cloneNode(true);
+        el.parentNode.insertBefore(copy, el);
+        element(copy, inner);
+      }
+      el.parentNode.removeChild(el);
+      return;
+    }
+    if (el.hasAttribute("v-if")) {
+      var ok = truthy(lookup(scope, el.getAttribute("v-if")));
+      el.removeAttribute("v-if");
+      var other = el.nextElementSibling;
+      if (other && other.hasAttribute("v-else")) {
+        if (ok) { other.parentNode.removeChild(other); } else { other.removeAttribute("v-else"); }
+      }
+      if (!ok) { el.parentNode.removeChild(el); return; }
+    }
+    if (el.localName === "template") {
+      var content = el.content.cloneNode(true);
+      render(content, scope);
+      el.parentNode.replaceChild(content, el);
+      return;
+    }
+    Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+      if (attr.name.charAt(0) === ":") {
+        el.removeAttribute(attr.name);
+        var value = lookup(scope, attr.value);
+        var name = attr.name.slice(1);
+        if (value == null || value === false) { return; }
+        if (name === "class") {
+          String(value).split(/\s+/).filter(Boolean).forEach(function (c) { el.classList.add(c); });
+        } else {
+          el.setAttribute(name, value === true ? "" : String(value));
+        }
+      } else if (attr.value.indexOf("{{") >= 0) {
+        el.setAttribute(attr.name, interpolate(attr.value, scope));
+      }
+    });
+    var html = el.getAttribute("v-html");
+    if (html !== null) {
+      el.removeAttribute("v-html");
+      el.innerHTML = lookup(scope, html) || "";  // trusted page strings or HTML produced by the renderer
+      return;
+    }
+    render(el, scope);
+  }
+
+  function view(id, scope) {
+    var fragment = document.getElementById(id).content.cloneNode(true);
+    render(fragment, scope);
+    return fragment;
+  }
+
+  // ---- markdown: what READMEs, skills, findings and answers use ----------------
+
+  function esc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function unesc(text) {
+    return text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  }
+
+  var FENCE = /^(\s*)(`{3,}|~{3,})([\w+-]*).*$/;
+  var HEADING = /^(#{1,6})\s+(.*?)\s*#*\s*$/;
+  var ITEM = /^([-*+]|\d+[.)])\s+(.*)$/;
+  var TABLE_SEP = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+  var RULE = /^ {0,3}([-*_])( *\1){2,} *$/;
+  var QUOTE = /^ {0,3}> ?(.*)$/;
+  var EXPLICIT_ID = /\s*\{#([\w-]+)\}$/;
+
+  function slug(text) {
+    return text.replace(/<[^>]+>/g, "").toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, "").replace(/ /g, "-");
+  }
+
+  function anchor(url, label, link) {
+    var href = link(url);
+    return href ? '<a href="' + esc(href) + '">' + label + "</a>" : label;
+  }
+
+  function inline(text, link) {
+    var codes = [];
+    text = text.replace(/(`+)(.+?)\1/g, function (_, ticks, code) {
+      codes.push("<code>" + esc(code.trim()) + "</code>");
+      return "\u0000" + (codes.length - 1) + "\u0000";
+    });
+    text = esc(text);
+    text = text.replace(/&lt;((?:https?|mailto):[^\s&]+)&gt;/g, function (_, url) { return anchor(unesc(url), url, link); });
+    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) { return anchor(unesc(url), label, link); });
+    text = text.replace(/\*\*(\S(?:.*?\S)?)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[^\w*])\*(\S(?:.*?\S)?)\*(?![\w*])/g, "$1<em>$2</em>");
+    return text.replace(/\u0000(\d+)\u0000/g, function (_, i) { return codes[Number(i)]; });
+  }
+
+  function indentOf(line) { return line.length - line.replace(/^ +/, "").length; }
+  function startsBlock(line) {
+    return FENCE.test(line) || HEADING.test(line) || ITEM.test(line) || line.charAt(0) === "|" || RULE.test(line) || QUOTE.test(line);
+  }
+  function cells(row) {
+    row = row.trim();
+    if (row.charAt(0) === "|") { row = row.slice(1); }
+    if (row.slice(-1) === "|" && row.slice(-2) !== "\\|") { row = row.slice(0, -1); }
+    return row.split(/(?<!\\)\|/).map(function (c) { return c.trim().replace(/\\\|/g, "|"); });
+  }
+  function headingId(doc, text) {
+    var m = EXPLICIT_ID.exec(text);
+    if (m) { return [text.slice(0, m.index), doc.prefix + m[1]]; }
+    var base = doc.prefix + slug(text);
+    var n = doc.ids[base] || 0;
+    doc.ids[base] = n + 1;
+    return [text, n === 0 ? base : base + "-" + n];
+  }
+
+  function blocks(lines, doc) {
+    var out = [], i = 0, link = doc.link, m;
+    while (i < lines.length) {
+      var line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      if ((m = FENCE.exec(line))) {
+        var fence = m[2], lang = m[3], indent = m[1].length, body = [];
+        i++;
+        while (i < lines.length) {
+          var s = lines[i].trim();
+          if (s.length >= fence.length && s.split("").every(function (c) { return c === fence.charAt(0); })) { break; }
+          body.push(lines[i].slice(Math.min(indentOf(lines[i]), indent)));
+          i++;
+        }
+        i++;
+        out.push("<pre><code" + (lang ? ' class="language-' + esc(lang) + '"' : "") + ">" + esc(body.join("\n")) + "</code></pre>");
+        continue;
+      }
+      if ((m = HEADING.exec(line))) {
+        var level = Math.min(m[1].length + doc.shift, 6);
+        var head = headingId(doc, m[2]);
+        out.push("<h" + level + ' id="' + esc(head[1]) + '">' + inline(head[0], link) + "</h" + level + ">");
+        i++;
+        continue;
+      }
+      if (RULE.test(line)) { out.push("<hr>"); i++; continue; }
+      if (QUOTE.test(line)) {
+        var quoted = [];
+        while (i < lines.length && (m = QUOTE.exec(lines[i]))) { quoted.push(m[1]); i++; }
+        out.push("<blockquote>" + blocks(quoted, doc).join("") + "</blockquote>");
+        continue;
+      }
+      if (line.trim().charAt(0) === "|" && i + 1 < lines.length && TABLE_SEP.test(lines[i + 1].trim())) {
+        var headRow = cells(line), rows = [];
+        i += 2;
+        while (i < lines.length && lines[i].trim().charAt(0) === "|") { rows.push(cells(lines[i])); i++; }
+        out.push('<div class="table"><table><thead><tr>' + headRow.map(function (c) { return "<th>" + inline(c, link) + "</th>"; }).join("") +
+          "</tr></thead><tbody>" + rows.map(function (r) {
+            return "<tr>" + r.map(function (c) { return "<td>" + inline(c, link) + "</td>"; }).join("") + "</tr>";
+          }).join("") + "</tbody></table></div>");
+        continue;
+      }
+      if ((m = ITEM.exec(line))) {
+        var ordered = /\d/.test(m[1].charAt(0));
+        var start = ordered ? parseInt(m[1], 10) : 1;
+        var items = [];
+        while (i < lines.length && (m = ITEM.exec(lines[i])) && /\d/.test(m[1].charAt(0)) === ordered) {
+          var width = m[1].length + 1, item = [m[2]];
+          i++;
+          while (i < lines.length) {
+            var next = lines[i];
+            if (!next.trim()) {
+              var j = i;
+              while (j < lines.length && !lines[j].trim()) { j++; }
+              if (j < lines.length && indentOf(lines[j]) >= width) {
+                for (var k = i; k < j; k++) { item.push(""); }
+                i = j;
+                continue;
+              }
+              break;
+            }
+            if (indentOf(next) >= width) { item.push(next.slice(width)); }
+            else if (startsBlock(next)) { break; }
+            else { item.push(next.trim()); }  // a lazy continuation line
+            i++;
+          }
+          items.push(item);
+          var after = i;
+          while (after < lines.length && !lines[after].trim()) { after++; }
+          if (after < lines.length && (m = ITEM.exec(lines[after])) && /\d/.test(m[1].charAt(0)) === ordered) { i = after; continue; }
+          break;
+        }
+        var tag = ordered ? "ol" : "ul";
+        out.push("<" + tag + (ordered && start !== 1 ? ' start="' + start + '"' : "") + ">" + items.map(function (it) {
+          var nested = it.indexOf("") >= 0 || it.slice(1).some(startsBlock);
+          return "<li>" + (nested ? blocks(it, doc).join("") : inline(it.map(function (x) { return x.trim(); }).join(" "), link)) + "</li>";
+        }).join("") + "</" + tag + ">");
+        continue;
+      }
+      var para = [];
+      while (i < lines.length && lines[i].trim() && !(para.length && startsBlock(lines[i]))) { para.push(lines[i].trim()); i++; }
+      out.push("<p>" + inline(para.join(" "), link) + "</p>");
+    }
+    return out;
+  }
+
+  // Markdown from a file in folder `base` of the repo, as HTML: its headings
+  // moved down `shift` levels and their ids prefixed with `prefix`.
+  function markdown(text, base, shift, prefix) {
+    var doc = { link: linker(base), shift: shift || 0, prefix: prefix || "", ids: {} };
+    text = String(text || "").replace(/<!--[\s\S]*?-->\n?/g, "").replace(/\t/g, "    ");
+    return blocks(text.split(/\r?\n/), doc).join("\n");
+  }
+  function inlineMarkdown(text, base) { return inline(String(text || ""), linker(base)); }
+
+  // A link in a file of folder `base`: a plugin's folder opens its page,
+  // another file of the repo its page on GitHub; only web and mail links
+  // leave it.
+  function linker(base) {
+    return function (target) {
+      if (/^(https?:|mailto:)/i.test(target)) { return target; }
+      if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.slice(0, 2) === "//") { return null; }
+      if (target.charAt(0) === "#") { return "#" + state.route + "." + target.slice(1); }
+      var hash = target.indexOf("#");
+      var path = hash < 0 ? target : target.slice(0, hash);
+      var part = hash < 0 ? "" : target.slice(hash + 1);
+      var full = normalize(path.charAt(0) === "/" ? path : (base ? base + "/" : "") + path) || base || "";
+      if (Object.prototype.hasOwnProperty.call(state.names, full)) { return "#" + state.names[full] + (part ? "." + part : ""); }
+      return github(full) + (part ? "#" + part : "");
+    };
+  }
+  function normalize(path) {
+    var out = [];
+    path.split("/").forEach(function (seg) {
+      if (!seg || seg === ".") { return; }
+      if (seg === "..") { out.pop(); } else { out.push(seg); }
+    });
+    return out.join("/");
+  }
+  function dirname(path) { return path.split("/").slice(0, -1).join("/"); }
+  function github(path) {
+    if (state.site && state.site.offline) { return path; }
+    var web = state.site && state.site.repo;
+    return web ? web + "/blob/" + state.site.commit + "/" + path.split("/").map(encodeURIComponent).join("/") : path;
+  }
+
+  // ---- the repo's files: frontmatter and sections ----------------------------------
+
+  function frontmatter(text) {
+    text = text || "";
+    if (text.slice(0, 3) !== "---") { return { meta: {}, body: text }; }
+    var end = text.indexOf("\n---", 3);
+    if (end < 0) { return { meta: {}, body: text }; }
+    var meta = {}, key = null;
+    text.slice(3, end).split("\n").forEach(function (line) {
+      var m = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
+      if (m && !/^\s/.test(line)) {
+        key = m[1];
+        var value = m[2].trim();
+        meta[key] = [">", "|", ">-", "|-", ">+", "|+"].indexOf(value) >= 0 ? "" : value;
+      } else if (key && line.trim()) {
+        meta[key] = (meta[key] + " " + line.trim()).trim();
+      }
+    });
+    Object.keys(meta).forEach(function (k) {
+      var v = meta[k];
+      if (v.length >= 2 && v.charAt(0) === v.slice(-1) && (v.charAt(0) === '"' || v.charAt(0) === "'")) {
+        meta[k] = v.charAt(0) === '"' ? v.slice(1, -1).replace(/\\"/g, '"') : v.slice(1, -1).replace(/''/g, "'");
+      }
+    });
+    return { meta: meta, body: text.slice(end + 4).replace(/^\n+/, "") };
+  }
+
+  // The `## ` sections of a markdown body, outside code fences: the text
+  // before the first (title null), then each one's.
+  function sections(body) {
+    var chunks = [], title = null, lines = [], fence = null;
+    String(body || "").replace(/<!--[\s\S]*?-->/g, "").split("\n").forEach(function (line) {
+      var f = /^\s*(`{3,}|~{3,})/.exec(line);
+      if (f) { fence = fence && f[1].indexOf(fence) === 0 ? null : (fence || f[1]); }
+      var h = fence ? null : /^## +(.+?)\s*#*\s*$/.exec(line);
+      if (h) {
+        chunks.push({ title: title, text: lines.join("\n").trim() });
+        title = h[1].trim();
+        lines = [];
+      } else {
+        lines.push(line);
+      }
+    });
+    chunks.push({ title: title, text: lines.join("\n").trim() });
+    return chunks;
+  }
+
+  // ---- loading -----------------------------------------------------------------
+
+  var embedded = document.getElementById("offline-files");
+  var state = { site: null, route: null, names: {}, token: 0,
+    cache: embedded ? JSON.parse(embedded.textContent) : {}, lang: "en" };
+
+  function load(path) {
+    if (!(path in state.cache)) {
+      var url = path.split("/").map(encodeURIComponent).join("/");
+      // Guided examples and their captures must come from the same version of the site.
+      var options = path === "site.json" ? { cache: "no-cache" } : {};
+      state.cache[path] = fetch(url, options).then(function (r) { return r.ok ? r.text() : null; }, function () { return null; });
+    }
+    return Promise.resolve(state.cache[path]);
+  }
+  function loadJSON(path) {
+    return load(path).then(function (text) {
+      if (text == null) { return null; }
+      try { return JSON.parse(text); } catch (e) { return null; }
+    });
+  }
+
+  // ---- words -------------------------------------------------------------------------
+
+  function count(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  function and(words) { return words.length <= 1 ? (words[0] || "") : words.slice(0, -1).join(", ") + " & " + words[words.length - 1]; }
+  function oneLine(text) { return String(text || "").split(/\s+/).filter(Boolean).join(" "); }
+  function firstSentence(text) { text = oneLine(text); var m = /^(.+?[.!?])(\s|$)/.exec(text); return m ? m[1] : text; }
+  function bare(title) { return oneLine(title).replace(/\s*\((optional|required)\)\s*$/i, ""); }
+  function size(n) { return n < 1024 ? n + " bytes" : n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+  function pct(value) { return value == null ? "–" : Math.round(value * 100) + "%"; }
+  function width(value) { return (Math.max(0, Math.min(1, value || 0)) * 100).toFixed(1); }
+  function points(delta) {
+    if (delta == null) { return { text: "–", cls: "muted" }; }
+    var n = Math.round(delta * 100);
+    return { text: n > 0 ? "+" + n : String(n), cls: n > 0 ? "up" : n < 0 ? "down" : "muted" };
+  }
+
+  var WORDS = {
+   "en": {
+    "language": "Language",
+    "plugins": "Plugins",
+    "onThisPage": "On this page",
+    "overview": "Overview",
+    "menuLabel": "Plugins and contents",
+    "breadcrumb": "Breadcrumb",
+    "loading": "Loading…",
+    "copy": "Copy",
+    "copied": "Copied",
+    "selected": "Selected",
+    "foldPlugins": "Fold the plugins",
+    "showPlugins": "Show the plugins",
+    "foldToc": "Fold this page's sections",
+    "showToc": "Show this page's sections",
+    "sourceLink": "Source on GitHub",
+    "footer": "Shown from the files of {repo} at {commit}.",
+    "errShow": "Something went wrong showing this page",
+    "errServer": "This page needs its web server",
+    "errServerMessage": "It shows the plugins from their own files, so a browser must fetch them: on GitHub Pages it works as it is. In a checkout of the <code>gh-pages</code> branch, run <code>python3 -m http.server</code> in it and open <code>http://localhost:8000</code>.",
+    "lead": "Pick a task to get the required plugins, matching files and a working example for DeepSeek Harness (dsh).",
+    "nPlugins": [
+     "{n} plugin",
+     "{n} plugins"
+    ],
+    "nSources": [
+     "{n} source",
+     "{n} sources"
+    ],
+    "nTools": [
+     "{n} tool",
+     "{n} tools"
+    ],
+    "nSkills": [
+     "{n} clinical skill",
+     "{n} clinical skills"
+    ],
+    "howTitle": "How it works",
+    "howIntro": "A dsh profile determines which plugins a session can use. Install each plugin and its dependencies in the same profile.",
+    "howTools": "<strong>Tools.</strong> Each tool plugin registers one tool with <a href='#medref'>medref</a>, the Python service that runs searches and handles requests.",
+    "howSources": "<strong>Sources.</strong> medref combines {documents} documents from {indexSources} sources in a full-text index. Other sources provide lookup databases, online queries or local files. The separate <a href='#uptodate'>UpToDate</a> connector adds six MCP tools.",
+    "howSkills": "<strong>Clinical skills.</strong> When a task matches, dsh loads a workflow and reads its instructions step by step. Install the tools it names separately.",
+    "pluginsTitle": "Plugin catalogue",
+    "filter": "Filter",
+    "filterPlaceholder": "Search by name, topic or formula",
+    "none": "No plugin matches.",
+    "installTitle": "Install",
+    "installNeed": "Use Git and Node.js 24. The medref service requires Python 3.10+ with SQLite FTS5. Install dsh if you need it, then configure a model.",
+    "installAll": "Install all 89 plugins",
+    "installOne": "Pick one plugin and check its Dependencies. Use the market below or copy the terminal command on the plugin’s Install page. Try the calculator with medref to get started without a data pack.",
+    "installMarket": "In <strong>dsh web</strong>, open <strong>Plugins</strong>. Under Experimental plugins, turn on <strong>Custom plugin indexes</strong>. In dsh 0.2, use <strong>More → Custom plugin markets</strong>. In <strong>Discover → Add index source</strong>, paste this URL and select <strong>Add</strong>.",
+    "installFirst": "The {size} SQLite packs require access to the private dataset. Use hf auth login or set HF_TOKEN first. Follow the separate MCP and glossary setup below before starting this profile.",
+    "dataTitle": "Data",
+    "data": "The private Hugging Face dataset holds {packs} SQLite packs ({packSize}). Give dsh a read token in HF_TOKEN so medref can fetch missing packs. For manual downloads use ~/.dsh/med-e1/blobs/ by default. The UpToDate Docker image is separate.",
+    "colVariable": "Variable",
+    "colPurpose": "What it is for",
+    "var_HF_TOKEN": "Access token for the med-e1 dataset",
+    "var_NCBI_API_KEY": "optional: a higher rate limit for PubMed",
+    "var_OPENFDA_API_KEY": "optional: a higher rate limit for openFDA",
+    "var_UPTODATE_MCP_URL": "where your UpToDate server answers",
+    "var_MEDREF_URL": "use a medref service that already runs elsewhere",
+    "dataMore": "Every setting of the service is on the <a href='#medref'>medref</a> page.",
+    "resultsTitle": "Benchmarks",
+    "resultsIntro": "From the paper, <em>{paper}</em>: each model ran every task of each benchmark once with the bare harness (no med-e1 plugin) and once with all of med-e1. Scores are on a scale from 0 to 100; the difference is the mean of the per-task differences, in points, with its standard error.",
+    "benchFacts": "{tasks} tasks: {about}.",
+    "colModel": "Model",
+    "colBare": "dsh only",
+    "colMed": "With med-e1",
+    "colDiff": "Difference (SE)",
+    "se": "SE {se}",
+    "ehrNote": "The EHR benchmark (record tasks, reported in the paper's appendix) was run with {model} only: {bare} with the bare harness, {med} with med-e1, {diff} (SE {se}) over {tasks} tasks.",
+    "contributeTitle": "Contributing",
+    "contribute": "Thank you for helping improve med-e1. Share feedback or make a change.",
+    "citeProject": "BibTeX for the paper and software",
+    "listSep": ", ",
+    "cardNeeds": "Related plugins: {names}",
+    "nSteps": [
+     "{n} step",
+     "{n} steps"
+    ],
+    "nParams": [
+     "{n} parameter",
+     "{n} parameters"
+    ],
+    "nDocuments": [
+     "{n} document",
+     "{n} documents"
+    ],
+    "lookupDb": "lookup database",
+    "liveService": "live service",
+    "mcpServer": "MCP server",
+    "readAtRun": "read at run time",
+    "pack": "{size} pack",
+    "kindTool": "tool",
+    "kindSkill": "clinical skill",
+    "kindService": "service",
+    "cordisService": "Cordis service medref",
+    "langNote": "",
+    "toolsIntro": "The tool's definition, as a session receives it: its description and its parameters.",
+    "definitionsTitle": "What the model sees",
+    "definitionsIntro": "The definitions the server gives a session, as it receives them.",
+    "formulasTitle": "Formulas",
+    "formulasIntro": "Expand any of the {n} formulas and scores to see inputs, calculation and source.",
+    "instructionsTitle": "Instructions",
+    "instructionsIntro": "The skill as a session loads it (<code>SKILL.md</code>), and each step's file, which it opens when it reaches that step.",
+    "colParam": "Parameter",
+    "colType": "Type",
+    "colRequired": "Required",
+    "colMeaning": "Meaning",
+    "yes": "yes",
+    "no": "no",
+    "noDefault": "no (default {value})",
+    "noParams": "No parameters.",
+    "leadTool": "The {tool} tool of <a href='#'>med-e1</a>: {summary}",
+    "leadSkill": "A clinical skill of <a href='#'>med-e1</a>: a stepwise way of working that a session loads when its task matches. For:",
+    "leadSource": "<strong>{title}</strong>, one of the {sources} sources of <a href='#'>med-e1</a>.",
+    "skip": "Skip to content",
+    "market": "Medical plugins · Quick start",
+    "all": "All",
+    "sources": "Sources",
+    "services": "Services",
+    "tools": "Tools",
+    "skills": "Skills",
+    "reset": "Clear filters",
+    "matches": "{n} of {total} plugins",
+    "formulaFilter": "Search formula names or IDs, e.g. eGFR",
+    "formulaMatches": "{n} of {total} formulas",
+    "findBlobs": "Open a plugin’s Install section for its file and download command.",
+    "downloads": "Data for related plugins",
+    "noBlobs": "This plugin has no Hugging Face file of its own.",
+    "download": "Download",
+    "imageSetup": "Use the address below for local Docker. For an existing server, replace it with that server’s MCP endpoint and skip the Docker step.",
+    "imageAuth": "After downloading the image, start Docker and run this from the repository root. Port 8000 must be free.",
+    "autoFetch": "The packs below require access to the private dataset. Set HF_TOKEN when starting dsh to let medref fetch them, or download them manually.",
+    "manual": "Keep each hash filename and verify its SHA-256. Save SQLite files under ~/.dsh/med-e1/blobs/ by default, $DSH_HOME/med-e1/blobs/ with a custom DSH_HOME, or $MEDREF_DATA/blobs/ when MEDREF_DATA is set. Restart Harness after adding files.",
+    "cli": "Sign in with hf auth login, then run this command in Bash.",
+    "online": "Queries use an external service. Check what will be sent before using patient information.",
+    "clinical": "Review the cited evidence and local guidance before using outputs in patient care.",
+    "limitations": "Scores vary by model and task. These benchmarks do not establish clinical safety or the effect of any single plugin.",
+    "snapshot": "Site data (JSON)",
+    "missing": "Some files could not be loaded. Reload to retry.",
+    "summary": {
+     "clinical-decision": "Work through the next test, treatment, observation, admission or referral for a patient.",
+     "ehr-clinical-note": "Draft clinical notes, assessments, orders or plans from a chart review.",
+     "mental-health-support-reply": "Draft replies to questions about emotional distress, mental health, coping or risk of harm.",
+     "patient-clinical-question-reply": "Draft replies to clinical questions from patients or clinicians."
+    },
+    "readme": "View original README",
+    "allSections": "All sections",
+    "introLink": "Choose a plugin to see its downloads, setup and example.",
+    "chooseSource": "Which source do you want to search?",
+    "readers": "Compatible sources",
+    "optional": "Optional sources",
+    "opt_pubmed": "For PubMed, PMC and Bookshelf identifiers",
+    "opt_mdcalc": "For scores outside the built-in formulas",
+    "privacy": "Data flow and privacy",
+    "guard": "Keep patient identifiers out of tool arguments. Check model providers and external servers separately.",
+    "routeInfo": "The nine tool plugins send JSON arguments to medref. The default client uses 127.0.0.1 but the Python HTTP service listens on 0.0.0.0. Restrict port access. With MEDREF_URL set, requests go to that address instead.",
+    "localFlow": "After setup, medref handles index queries, formula inputs, lab codes and variant filters on the service host.",
+    "litFlow": "Search terms, filters and record IDs may go to eutils.ncbi.nlm.nih.gov. Fallback queries or PMC IDs may go to www.ebi.ac.uk.",
+    "docFlow": "medref reads indexed documents locally. External IDs may go to eutils.ncbi.nlm.nih.gov, www.ncbi.nlm.nih.gov or www.ebi.ac.uk. Bookshelf chapter URLs with NBK IDs may go to archive.org and web.archive.org.",
+    "drugFlow": "Label fallback and enforcement queries may send drug or product names and search parameters to api.fda.gov.",
+    "glossaryFlow": "Terms stay on medref. If the local file is absent, a fixed resource address may go to web.archive.org.",
+    "mcpFlow": "Tool arguments go to UPTODATE_MCP_URL, defaulting to http://127.0.0.1:8000/mcp. Check that server’s policies.",
+    "packFlow": "HF_ENDPOINT (default huggingface.co) may receive the dataset name, pack ID and configured token. NCBI and openFDA may receive their respective API keys.",
+    "logs": "Local startup events and errors go to $MEDREF_DATA/run/medref.log (default ~/.dsh/med-e1/run/medref.log). HTTP request lines and status go to stderr. The Bookshelf cache defaults to /tmp/medref-chapters.",
+    "settings": "Reported model settings",
+    "caveats": "Positive differences favour med-e1. Negative differences favour the baseline. Rounding can affect subtraction. SE is the standard error of the paired difference. Unlisted parameters are unspecified. These aggregates cannot reproduce individual runs. Record the release commit and source versions for comparisons. Live responses can change.",
+    "declines": "Lower scores with med-e1 on {n} of {total} models.",
+    "retry": "Could not load this formula. Close and reopen to retry.",
+    "example": "Example input",
+    "guide": {
+     "lead": "Thanks for checking a reference, fixing a bug or sharing a new plugin. Start with an issue for feedback or a pull request for an edit.",
+     "start": "Open a GitHub issue",
+     "search": "Search existing issues",
+     "reply": "If someone has reported it, add your example to that discussion.",
+     "chooseIssue": "What would you like to share?",
+     "issues": {
+      "problem": {
+       "title": "Report a problem",
+       "fields": [
+        [
+         "Where",
+         "Give the plugin ID or page link, language and version if known."
+        ],
+        [
+         "What happened",
+         "List the steps, what you expected and what you saw instead."
+        ],
+        [
+         "Suggested fix",
+         "For unclear wording, quote the phrase and suggest a replacement. Link a public reference if useful."
+        ]
+       ],
+       "exampleTitle": "See a sample report",
+       "example": "Fictional example · MedlinePlus, Chinese install page\nI clicked Copy next to the download command and pasted it into a text editor. I expected the full command, but only the first line appeared. Please include the file path on the second line.",
+       "action": "Open the problem template"
+      },
+      "source": {
+       "title": "Suggest a source",
+       "fields": [
+        [
+         "Source",
+         "Give the title, public URL and edition or release date."
+        ],
+        [
+         "Intended use",
+         "Give one question this source could answer. Name a tool that could use it, if you know one."
+        ],
+        [
+         "Terms",
+         "Link the publisher’s terms or note any unknowns. Maintainers prepare and upload the pack."
+        ]
+       ],
+       "exampleTitle": "See a sample proposal",
+       "example": "Fictional example · Example Hospital Formulary, 2026 edition\nhttps://example.org/formulary\nCould search_medical_references find which formulations the hospital lists for a drug? The site is readable online. I couldn’t find terms covering offline copies.",
+       "action": "Open the source template"
+      },
+      "access": {
+       "title": "Ask about access",
+       "fields": [
+        [
+         "Existing source",
+         "Name the plugin ID and the version or data pack you need."
+        ],
+        [
+         "Intended use",
+         "Describe the task and where you plan to run the plugin."
+        ],
+        [
+         "Question",
+         "Which setup step or condition needs clarification? Opening an issue does not grant access."
+        ]
+       ],
+       "exampleTitle": "See a sample question",
+       "example": "Fictional example · uptodate\nOur team has an institutional MCP server for a teaching lab. Can we point the plugin at that server? Which configuration steps should we follow?",
+       "action": "Open the access template"
+      }
+     },
+     "safe": "Issues are public. Use fictional cases. Omit patient data, credentials and restricted files.",
+     "send": "Sign in, fill in the template and submit on GitHub.",
+     "structure": "Send a pull request",
+     "prIntro": "A <strong>pull request (PR)</strong> asks the maintainers to review your changes for inclusion in <code>main</code>. Keep each PR focused on one change.",
+     "fork": "Start from the latest code",
+     "forkLink": "Fork med-e1 on GitHub",
+     "edit": "Make one change",
+     "chooseChange": "Which files will you edit?",
+     "layout": "For a new plugin, copy a similar directory in <code>plugins/</code>. Use the same hyphenated ID for the directory, <code>@med-e1/&lt;id&gt;</code> in <code>package.json</code> and the entry in <code>cordis.patch.yml</code>.",
+     "register": "Update <code>locale/en.json</code> and <code>README.md</code>. Add the ID, kind, category, path, title and summary to <code>catalog.json</code>. The ID <code>contribute</code> is reserved.",
+     "changes": {
+      "site": {
+       "title": "Docs",
+       "steps": [
+        "For an installation or usage fix, edit the plugin’s <code>README.md</code>. Include a command and its expected result when possible.",
+        "For website copy, update <code>en</code> and <code>zh-Hans</code> in the <code>WORDS</code> table in <code>market/index.html</code>. In Simplified Chinese, add a <code>topics</code> entry for the plugin ID. For services, tools or skills, also add a <code>summary</code>.",
+        "Check the affected pages in English and Simplified Chinese. Keep tool definitions and skill instructions in English."
+       ],
+       "example": "Examples",
+       "intro": "Help readers install a plugin, run an example or understand a page.",
+       "pr": [
+        "Readers couldn’t tell where to save a MedlinePlus pack.",
+        "Added the checkout path to both versions of the install guide.",
+        "Put the pack in blobs/ and search for “asthma”. I got medlineplus:2 and checked both language versions.",
+        "Documentation only. The file location is unchanged."
+       ]
+      },
+      "bug": {
+       "title": "Bug fix",
+       "example": "medical-calculator",
+       "intro": "Start with the smallest example that shows the problem.",
+       "steps": [
+        "Record the plugin, revision, input and expected output. Use a fictional case and remove credentials from logs.",
+        "Reproduce the problem before editing. Follow the input from the plugin’s <code>index.js</code> to the Python route if needed.",
+        "Fix the cause and add a regression check. Repeat the original case and a nearby case that already worked."
+       ],
+       "test": "For a route change, compare the response before and after the fix. The calculator example below shows how to check the output without a model.",
+       "pr": [
+        "The download button copied only the first line of a two-line command.",
+        "Included the file path in the copied text and added a regression check.",
+        "Click Copy on the MedlinePlus install page and paste into a text editor. Both lines appeared. A one-line command still copied correctly.",
+        "The download URL and filename stay the same."
+       ]
+      },
+      "add-source": {
+       "title": "Source plugin",
+       "steps": [
+        "Record the version, terms and tools that read the source in <code>source.json</code>. Keep the README’s <em>Needs</em> and <em>Reached through</em> rows in sync.",
+        "Register the source with <code>ctx.medref.registerSource(...)</code> in <code>index.js</code>. Follow MedlinePlus for a local pack or PubMed for an online service.",
+        "For SQLite, match the pack size and SHA-256 in both files. Coordinate uploads with the maintainers and keep the data out of Git."
+       ],
+       "test": "Run a lookup against the source, then read the returned record. Check its ID and title against the source. Save a verified example in <code>market/examples.json</code>.",
+       "example": "MedlinePlus · PubMed",
+       "intro": "Connect a reference collection to the tools that search or read it.",
+       "pr": [
+        "A query about asthma needs a source readers can verify.",
+        "Registered the MedlinePlus topic pack and documented its edition, terms and SHA-256.",
+        "Search the pack for “asthma” and open the first record. I verified the title Asthma and ID medlineplus:2.",
+        "Uses medref and the 6.7 MB pack. No data files are included in the PR."
+       ]
+      },
+      "tool": {
+       "title": "Tool",
+       "steps": [
+        "In <code>plugin.json</code>, list dependencies under <code>needs</code> and define the tool’s name, description and parameters under <code>definitions</code>.",
+        "In <code>index.js</code>, register the tool with <code>ctx.tools.register</code> and <code>defineTool</code>. Register its Python module with <code>ctx.medref.registerFragment</code>.",
+        "Add the route to <code>ROUTE_HANDLERS</code> under <code>server/</code>. Call that route through <code>ctx.medref.client</code>."
+       ],
+       "test": "Try a valid input and one with a missing field. Check the reply the agent receives. Record the request and a short verified response in <code>market/examples.json</code>.",
+       "example": "pubmed-search",
+       "intro": "Add an action an agent can call, such as a PubMed search.",
+       "pr": [
+        "A missing input can make a calculator result ambiguous.",
+        "Show the missing input and a possible score range in the response.",
+        "Run the CURB-65 example without a urea result. I received possible_score_range [2, 3] and urea_mmol_l in missing_inputs.",
+        "The existing score field remains available."
+       ]
+      },
+      "skill": {
+       "title": "Clinical skill",
+       "steps": [
+        "Create <code>skills/&lt;name&gt;/SKILL.md</code> with <code>name</code> and <code>description</code> in the YAML header. Say when to use the skill.",
+        "List the steps in order, with one file per step. Keep the instructions in English.",
+        "Mount <code>skills/</code> in <code>index.js</code>. List the skill in <code>plugin.json</code> under <code>skills</code> and the tools it calls under <code>uses</code>."
+       ],
+       "test": "Start a new chat with a fictional case. Check that the skill loads, follows the steps in order and can call the tools listed under <code>uses</code>.",
+       "example": "clinical-decision",
+       "intro": "Teach the agent when and how to combine tools for a task.",
+       "pr": [
+        "An agent sometimes selected a reference before identifying the question.",
+        "Added a step that identifies the decision before searching.",
+        "I used a fictional case and checked that the skill identified the question before calling the search tool.",
+        "No additional tools or credentials are required."
+       ]
+      },
+      "engine": {
+       "title": "Engine",
+       "example": "engine",
+       "intro": "Keep a change to the evolution engine tied to one observable behavior.",
+       "steps": [
+        "Identify the affected stage in <code>engine/ae/</code> and describe the behavior you expect.",
+        "Add or update a focused case in <code>engine/tests/unit_test.py</code>. Use the small local demo when it covers the change.",
+        "Keep run directories, private inputs and <code>models.yml</code> out of Git."
+       ],
+       "test": "The demo should finish with <code>OK</code>. For changes outside its coverage, report the relevant test you ran or describe what still needs a dedicated host.",
+       "pr": [
+        "A restarted run could repeat completed work.",
+        "Added a regression test for resuming a completed run.",
+        "I ran the two-cycle demo and repeated the completed run. It reused the saved result and the test finished with OK.",
+        "No changes to saved runs or configuration."
+       ]
+      }
+     },
+     "local": "Commit and verify",
+     "commit": "Check <code>git status --short</code>. Use <code>git add</code> on the paths you changed. To stage just the example file, run",
+     "profile": "if needed. From the repository root, link all local plugins to a separate profile. Start a session with a configured model.",
+     "standalone": "Test a medref route without a model",
+     "direct": "With Python 3.10+ and SQLite FTS5, try this built-in calculator request. It needs no data pack. The standalone service skips missing packs.",
+     "expected": "Check for <code>results.possible_score_range</code> equal to <code>[2, 3]</code>. To test your own route, replace <code>/calculate</code> and its JSON input.",
+     "preview": "Preview the website in both languages",
+     "build": "Run this from the repository root with Python 3.10+. The builder reads the committed files at <code>HEAD</code>. Commit any follow-up edits before rebuilding.",
+     "visit": "Open <code>http://127.0.0.1:8001/</code> and visit the page you changed. Switch languages, follow the links and try the example. Press <code>Ctrl+C</code> to stop the server.",
+     "checklist": "Open the pull request",
+     "before": "Describe the change, how you verified it and any steps users need to take.",
+     "review": "PR checklist",
+     "checks": [
+      "I explained the problem and who the change affects.",
+      "I updated the relevant documentation, examples or migration steps.",
+      "I included the test steps, the observed result and anything I could not verify.",
+      "I removed patient data, credentials and private files from the diff and attachments."
+     ],
+     "compare": "Push to your fork. On the comparison page, choose <strong>compare across forks</strong> and check the direction of your PR.",
+     "open": "Compare branches on GitHub",
+     "document": "Full contributor guide",
+     "browser": "Fixing a typo? Edit directly on GitHub",
+     "plugins": "Find the plugin",
+     "web": "and open its <code>README.md</code>. Select the pencil icon and follow GitHub’s fork prompt if needed. Propose the edit, review the diff and open a PR. You can skip the terminal steps below.",
+     "setup": "Install DeepSeek Harness",
+     "log": "Under dsh, <a href=\"#medref\">medref</a> writes service events to <code>$MEDREF_DATA/run/medref.log</code>. The default path is <code>~/.dsh/med-e1/run/medref.log</code>.",
+     "samplePR": "See a sample PR for this change",
+     "diff": "Check <code>git diff --cached</code>, then enter a short commit message in your editor.",
+     "shared": "Setting up a new plugin",
+     "engine": "Engine tests",
+     "title": "Contribute to med-e1",
+     "people": "Meet the contributors",
+     "chooseCheckout": "Have you cloned a fork before?",
+     "checkout": {
+      "first": {
+       "title": "First PR",
+       "first": true,
+       "how": "Sign in and create a copy under your account. Replace <code>YOUR-USERNAME</code> with your GitHub username."
+      },
+      "returning": {
+       "title": "Existing fork",
+       "how": "Run <code>git remote -v</code> in your checkout. Check that <code>origin</code> points to your fork and <code>upstream</code> to <code>uni-medical/med-e1</code>."
+      }
+     },
+     "missingRemote": "Add the upstream remote if it’s missing",
+     "branch": "With a clean working tree, fetch the latest <code>main</code> and create a branch. Use a fresh name for each PR. This guide uses <code>improve-med-e1</code>.",
+     "demo": "On Linux with Git, Python 3.10+ and PyYAML, run the two-cycle demo from the repository root. It needs no model or cluster.",
+     "template": "View the PR template",
+     "prFields": [
+      "Why",
+      "What changed",
+      "How to verify",
+      "Compatibility"
+     ],
+     "base": "Base · project",
+     "head": "Head · your fork",
+     "submit": "Check the diff and choose <strong>Create pull request</strong>. Give it a short title, fill in the template, link any related issue and submit.",
+     "respond": "Respond to review",
+     "replyReview": "Commit follow-up edits on the <strong>same branch</strong>, run the relevant checks again and use <code>git push</code>. The open PR updates automatically. Reply in the review thread with your result or a question.",
+     "merged": "After the merge",
+     "afterMerge": "Maintainers merge accepted PRs. When GitHub marks yours <strong>Merged</strong>, you can delete the feature branch on your fork. Start your next change from a fresh <code>upstream/main</code>.",
+     "cite": "Cite med-e1",
+     "whenToCite": "Cite the paper when discussing the method or results. Cite the software when using the plugins or engine.",
+     "paper": "Paper",
+     "software": "Software"
+    },
+    "quickCalc": "Score CURB-65",
+    "quickSearch": "Search a reference",
+    "quickMcp": "Start UpToDate",
+    "quickSkill": "Draft a chart note",
+    "prereqs": "Install in DeepSeek Harness",
+    "setupNote": "Use Bash to check out this version and prepare a separate profile. Keep the directory after linking.",
+    "tryIt": "Examples",
+    "reference": "Tools & Skills",
+    "manualTitle": "Browser downloads and automatic fetching",
+    "startDocker": "Start the downloaded image with Docker",
+    "stopDocker": "Wait a few seconds before testing. To stop the local server, run",
+    "testMcp": "Check the local endpoint. The response lists six tools including utd_search and utd_read.",
+    "pdf": "Install the PDF reader below. Put the AACOM 2017 glossary PDF inside raw/aacom-osteopathic-glossary/. If absent, the reader tries the Internet Archive.",
+    "invoke": "Call {tool} with {args}. Report the tool name, identifiers and a short summary. If the call fails, show the error.",
+    "task_clinical-decision": "Fictional teaching case. An adult has a new cough. What information should we gather before deciding on the next step?",
+    "task_ehr-clinical-note": "Draft a short SOAP note for a fictional visit. The chart lists three days of cough and a temperature of 37 °C. Leave unrecorded findings unknown.",
+    "task_mental-health-support-reply": "Draft a supportive reply to a fictional student who says they are anxious about exams and cannot focus.",
+    "task_patient-clinical-question-reply": "Draft a plain-language reply to a fictional patient asking what an HbA1c test measures.",
+    "europeHint": "Europe PMC is the fallback when the PubMed request fails. A successful PubMed query will not exercise that fallback.",
+    "profileHelp": "The full installation uses a headless profile named med-e1. Use a different name throughout if you already use that name for another app.",
+    "utdIntro": "Search and read UpToDate topics, check drug information and run calculators through six MCP tools.",
+    "leads": {
+     "uptodate": "Search and read UpToDate topics, check drug information and run calculators through six MCP tools."
+    },
+    "offlineNote": "Extract the med-e1 archive and run the plugin commands from its root. Keep the directory after linking the plugins.",
+    "enableMarket": "In Discover, search by plugin name, click Install and confirm. Choose Enable now, then start a new chat. Install missing dependencies in the same profile.",
+    "setupTools": "Set up dsh or the Hugging Face CLI",
+    "setupData": "For manual downloads, sign in with an account that can access the private dataset.",
+    "setupLink": "Setup guide",
+    "checkoutImage": "Get the server files before downloading the Docker image",
+    "profileName": "Your dsh profile",
+    "profileNote": "Use the same profile for the plugin and its dependencies.",
+    "invalidProfile": "Enter a valid dsh profile name, without slashes.",
+    "installDirect": "Run in a terminal to add only this plugin. Restart the profile and open a new chat.",
+    "fromRoot": "Run from the root of the extracted med-e1 checkout and keep that directory.",
+    "related": "For this dsh example, install any missing plugins separately in the same profile.",
+    "downloadSize": "SQLite × {packs} · {size}",
+    "saveBlob": "Use an account with access to the private dataset. Keep the original filename. The default directory is",
+    "keepName": ".",
+    "useCli": "Or use the Hugging Face CLI after signing in with",
+    "cliRoot": ".",
+    "enable": "Install in dsh",
+    "localImage": "Download this image for a local MCP server. Skip it if you already have a server.",
+    "getImage": "Download and run the UpToDate image locally",
+    "overviewTitle": "Overview",
+    "dependencies": "Dependencies"
+   },
+   "zh-Hans": {
+    "language": "语言",
+    "plugins": "插件",
+    "onThisPage": "本页内容",
+    "overview": "总览",
+    "menuLabel": "插件与目录",
+    "breadcrumb": "路径",
+    "loading": "加载中…",
+    "copy": "复制",
+    "copied": "已复制",
+    "selected": "已选中",
+    "foldPlugins": "收起插件列表",
+    "showPlugins": "展开插件列表",
+    "foldToc": "收起本页目录",
+    "showToc": "展开本页目录",
+    "sourceLink": "GitHub 上的源代码",
+    "footer": "内容取自 {repo} 在 {commit} 的文件。",
+    "errShow": "显示本页时出错",
+    "errServer": "本页需要通过网页服务器打开",
+    "errServerMessage": "本页从插件自己的文件里读取内容，需要浏览器去获取这些文件：放在 GitHub Pages 上可以直接使用。在 <code>gh-pages</code> 分支的本地副本里运行 <code>python3 -m http.server</code>，再打开 <code>http://localhost:8000</code>。",
+    "lead": "选一个任务，查看需要安装的插件、配套数据和可直接运行的 DeepSeek Harness（dsh）示例。",
+    "nPlugins": "{n} 个插件",
+    "nSources": "{n} 个来源",
+    "nTools": "{n} 个工具",
+    "nSkills": "{n} 个临床技能",
+    "howTitle": "工作原理",
+    "howIntro": "dsh 配置（profile）决定了会话可用的插件。请将插件及其依赖安装到同一配置中。",
+    "howTools": "<strong>工具</strong>　每个工具插件向 <a href='#medref'>medref</a> 注册一个工具。该服务用 Python 运行，负责检索和处理请求。",
+    "howSources": "<strong>来源</strong>　medref 将 {indexSources} 个来源的 {documents} 篇文档合并为全文索引，也支持查询数据库、在线服务和本地文件。独立的 <a href='#uptodate'>UpToDate</a> 插件另提供 6 个 MCP 工具。",
+    "howSkills": "<strong>临床技能</strong>　dsh 根据任务加载相应的工作流程，逐步读取说明。流程中用到的工具需要另行安装。",
+    "pluginsTitle": "插件目录",
+    "filter": "筛选",
+    "filterPlaceholder": "按名称、主题或公式搜索",
+    "none": "没有匹配的插件。",
+    "installTitle": "安装插件",
+    "installNeed": "请准备 Git 和 Node.js 24。medref 服务需要 Python 3.10+，其中 SQLite 需支持 FTS5。尚未安装 dsh 时再执行以下命令，启动后配置模型。",
+    "installAll": "一次安装全部 89 个插件",
+    "installOne": "先选一个插件，查看它的「依赖」。可通过插件市场安装，也可以复制该插件安装区的终端命令。初次使用可试试计算器，它只需 medref 服务，无需数据包。",
+    "installMarket": "在 <strong>dsh web</strong> 侧栏打开「插件」，在「实验性插件」下启用「自定义插件索引」。dsh 0.2 版在「更多 → 自定义插件市场」里启用。进入「发现 → 添加索引源」，粘贴以下地址，点击「添加」。",
+    "installFirst": "下载 {size} SQLite 数据包需要有权访问私有数据集。请先运行 hf auth login 或设置 HF_TOKEN。启动该配置前，还需要完成下方的 MCP 和术语表设置。",
+    "dataTitle": "数据",
+    "data": "私有 Hugging Face 数据集中有 {packs} 个 SQLite 数据包（{packSize}）。在 dsh 启动环境里设置有读取权限的 HF_TOKEN，medref 即可下载缺少的数据包。手动下载时默认放到 ~/.dsh/med-e1/blobs/。UpToDate 的 Docker 镜像单独提供。",
+    "colVariable": "变量",
+    "colPurpose": "用途",
+    "var_HF_TOKEN": "med-e1 数据集访问令牌",
+    "var_NCBI_API_KEY": "可选：提高 PubMed 的请求频率上限",
+    "var_OPENFDA_API_KEY": "可选：提高 openFDA 的请求频率上限",
+    "var_UPTODATE_MCP_URL": "你的 UpToDate 服务器地址",
+    "var_MEDREF_URL": "改用已在别处运行的 medref 服务",
+    "dataMore": "服务的全部设置见 <a href='#medref'>medref</a> 页面。",
+    "resultsTitle": "评测结果",
+    "resultsIntro": "论文 <em>{paper}</em> 对每个模型的每项任务分别评测两次，一次仅用 dsh，一次安装全部 med-e1 插件。得分范围为 0 至 100 分。差值为逐项得分差的均值，括号内为标准误。",
+    "benchFacts": "共 {tasks} 题：{about}。",
+    "colModel": "模型",
+    "colBare": "仅用 dsh",
+    "colMed": "使用 med-e1",
+    "colDiff": "差值（标准误）",
+    "se": "标准误 {se}",
+    "ehrNote": "电子病历（EHR）评测仅测试了 {model}（论文附录，共 {tasks} 项任务）。仅用 dsh 得 {bare} 分，使用 med-e1 得 {med} 分，差值 {diff} 分（标准误 {se}）。",
+    "contributeTitle": "贡献指南",
+    "contribute": "感谢你帮助改进 med-e1。欢迎反馈问题、推荐资料或提交改动。",
+    "citeProject": "论文和软件项目的 BibTeX 引用",
+    "listSep": "、",
+    "cardNeeds": "相关插件 {names}",
+    "nSteps": "{n} 个步骤",
+    "nParams": "{n} 个参数",
+    "nDocuments": "{n} 篇文档",
+    "lookupDb": "查询数据库",
+    "liveService": "在线服务",
+    "mcpServer": "MCP 服务器",
+    "readAtRun": "运行时读取",
+    "pack": "数据包 {size}",
+    "kindTool": "工具",
+    "kindSkill": "临床技能",
+    "kindService": "服务",
+    "cordisService": "Cordis 服务 medref",
+    "langNote": "工具定义与技能正文保留模型读取的英文原文。",
+    "toolsIntro": "模型收到的英文说明和参数如下。",
+    "definitionsTitle": "工具定义",
+    "definitionsIntro": "服务器提供给会话的工具定义，也就是会话实际收到的内容。",
+    "formulasTitle": "公式",
+    "formulasIntro": "共 {n} 个公式和评分。展开可查看输入参数、计算方法和出处。",
+    "instructionsTitle": "技能原文",
+    "instructionsIntro": "以下为模型加载的 <code>SKILL.md</code> 正文。展开各步骤可查看相应文件的原文。",
+    "colParam": "参数",
+    "colType": "类型",
+    "colRequired": "必填",
+    "colMeaning": "含义",
+    "yes": "是",
+    "no": "否",
+    "noDefault": "否（默认 {value}）",
+    "noParams": "没有参数。",
+    "leadTool": "<a href='#'>med-e1</a> 的 {tool} 工具：{summary}",
+    "leadSkill": "此临床技能按任务加载，分步骤指导模型完成工作。",
+    "leadSource": "<strong>{title}</strong>：<a href='#'>med-e1</a> 的 {sources} 个来源之一。",
+    "cat": {
+     "service": "服务",
+     "tool": "工具",
+     "skill": "临床技能",
+     "textbook": "教科书与参考书",
+     "guideline": "临床实践指南",
+     "standard": "临床标准、政策与伦理",
+     "review": "系统综述",
+     "drug": "药物信息",
+     "terminology": "术语、本体与编码体系",
+     "calculator": "计算器与评分",
+     "consumer": "大众健康信息",
+     "variant": "基因组变异数据库",
+     "literature": "生物医学文献（在线）",
+     "point_of_care": "床旁临床参考"
+    },
+    "summary": {
+     "medref": "为工具提供全文检索和数据查询服务。",
+     "search-medical-references": "检索已安装医学参考来源的离线全文索引。",
+     "get-reference": "逐节阅读检索到的文档或一条 PubMed 记录。",
+     "drug-profile": "汇总药品基本信息、说明书和药物专论，优先展示用药安全信息。",
+     "drug-recall": "查询美国 FDA 的产品执法记录，包括召回、撤市及安全警示。",
+     "medical-calculator": "计算 42 种临床公式或评分，附计算方法和出处。",
+     "loinc-lookup": "把检验项目对应到 LOINC 编码，或由编码查到术语。",
+     "pubmed-search": "在线检索生物医学文献：先查 PubMed，再查 Europe PMC；需要时打开全文。",
+     "clinvar-lookup": "查询胚系变异或基因的 ClinVar 分类。",
+     "osteopathic-terminology": "查阅 AACOM 整骨医学术语表（Glossary of Osteopathic Terminology）。",
+     "clinical-decision": "根据病历或病例，按步骤评估下一步检查、治疗、观察、住院或转诊方案。",
+     "ehr-clinical-note": "根据电子病历（FHIR/EHR）整理临床记录、评估、医嘱或诊疗计划。",
+     "mental-health-support-reply": "起草有关情绪困扰、人际关系、心理健康症状、应对方法或伤害风险的回复。",
+     "patient-clinical-question-reply": "就症状、检查、诊断、用药和治疗等问题起草给患者或临床医生的回复。"
+    },
+    "about": {
+     "mcq": "选择题（Text 子集，每题十个选项），按正确率计分",
+     "clinchat": "对话，每条评分细则由语言模型评判",
+     "mhchat": "对话，每条评分细则由语言模型评判"
+    },
+    "section": {
+     "What the model sees": "工具定义",
+     "Install": "安装",
+     "Data": "数据",
+     "When a session uses it": "会话何时使用它",
+     "Steps": "步骤",
+     "Tools": "工具",
+     "Setup": "准备工作",
+     "How it works": "工作原理",
+     "Configuration": "配置",
+     "Without dsh": "不用 dsh 运行"
+    },
+    "glance": {
+     "Kind": "类别",
+     "Type": "类型",
+     "Tool": "工具",
+     "Tools": "工具",
+     "Needs": "依赖",
+     "Code": "代码",
+     "Skill": "技能",
+     "Steps": "步骤",
+     "Uses": "用到",
+     "Version": "版本",
+     "Holds": "内容",
+     "Document kinds": "文档类型",
+     "Reached through": "访问方式",
+     "Source": "出处",
+     "Cordis service": "Cordis 服务",
+     "Used by": "使用方"
+    },
+    "kind": {
+     "service": "服务",
+     "tool": "工具",
+     "skill": "技能",
+     "clinical skill": "临床技能"
+    },
+    "leads": {
+     "medref": "为工具提供全文检索和数据查询服务。",
+     "uptodate": "通过 6 个 MCP 工具检索与阅读 UpToDate 主题、查询药物资料和使用计算器。"
+    },
+    "skip": "跳到正文",
+    "market": "医学插件使用指南",
+    "all": "全部",
+    "sources": "来源",
+    "services": "服务",
+    "tools": "工具",
+    "skills": "临床技能",
+    "reset": "清除筛选",
+    "matches": "找到 {n} / {total} 个插件",
+    "formulaFilter": "按公式名称或编号搜索，如 eGFR",
+    "formulaMatches": "找到 {n} / {total} 个公式",
+    "findBlobs": "在插件页的「安装插件」中查看对应文件和下载命令。",
+    "downloads": "关联插件的数据文件",
+    "noBlobs": "此插件没有独立的 Hugging Face 文件。",
+    "download": "下载",
+    "imageSetup": "本地 Docker 使用下方地址。已有服务时请替换为对应的 MCP 地址，跳过 Docker 部署。",
+    "imageAuth": "下载镜像后，启动 Docker，在仓库根目录执行下方命令。请确保 8000 端口空闲。",
+    "autoFetch": "下列数据包需要私有数据集的访问权限。启动 dsh 时设置 HF_TOKEN，medref 即可自动下载，也可以手动下载。",
+    "manual": "保留文件名并校验 SHA-256。SQLite 文件默认放在 ~/.dsh/med-e1/blobs/，自定义 DSH_HOME 后则放在 $DSH_HOME/med-e1/blobs/。设置了 MEDREF_DATA 时以 $MEDREF_DATA/blobs/ 为准。放入文件后重启 Harness。",
+    "cli": "使用 hf auth login 登录，然后在 Bash 中运行以下命令。",
+    "online": "查询会访问外部服务。涉及患者信息时，请先核对发送内容。",
+    "clinical": "临床使用前，请核对原始证据和本地诊疗指南。",
+    "limitations": "得分随模型和任务而异。评测无法证明临床安全性，也无法单独衡量某个插件的效果。",
+    "snapshot": "本站数据（JSON）",
+    "missing": "部分文件加载失败，请重新加载页面。",
+    "topics": {
+     "harrison": "哈里森内科学",
+     "pubmed": "生物医学文献检索",
+     "europepmc": "欧洲生物医学文献",
+     "cochrane": "循证医学与系统综述",
+     "ada": "糖尿病与内分泌",
+     "kdigo": "肾脏病",
+     "nccn": "肿瘤学",
+     "esc": "欧洲心脏病学",
+     "acc": "心血管病",
+     "aha": "心脏病与卒中",
+     "braunwald": "心脏病学",
+     "aap": "儿科",
+     "acog": "妇产科",
+     "idsa": "感染病",
+     "aan": "神经病学",
+     "ats-chest": "呼吸系统疾病",
+     "dsm5": "精神障碍诊断",
+     "loinc": "检验项目编码",
+     "mdcalc": "临床评分与诊断标准",
+     "dailymed": "药品说明书",
+     "drugbank": "药物数据库",
+     "clinvar": "基因变异",
+     "uptodate": "床旁临床参考",
+     "medref": "医学参考服务",
+     "search-medical-references": "离线全文检索",
+     "get-reference": "阅读参考文献",
+     "drug-profile": "药品资料",
+     "drug-recall": "药品召回",
+     "medical-calculator": "临床计算器",
+     "loinc-lookup": "检验编码查询",
+     "pubmed-search": "在线文献检索",
+     "clinvar-lookup": "变异分类查询",
+     "osteopathic-terminology": "整骨医学术语",
+     "clinical-decision": "临床决策",
+     "ehr-clinical-note": "电子病历书写",
+     "mental-health-support-reply": "心理健康支持",
+     "patient-clinical-question-reply": "临床问题答复",
+     "aacom-glossary": "整骨医学术语表",
+     "aad": "皮肤科",
+     "aao-hns": "耳鼻咽喉头颈外科",
+     "aao-ppp": "眼科",
+     "aaos": "骨科",
+     "acep": "急诊医学",
+     "acg": "消化病与肝病",
+     "acgme": "住院医师培训",
+     "acr": "风湿病学",
+     "acr-ac": "影像检查适宜性",
+     "adams": "神经病学原理",
+     "ama-ethics": "医学伦理",
+     "apa": "精神科",
+     "ash": "血液学",
+     "aspen": "肠外与肠内营养",
+     "astro": "放射肿瘤学",
+     "aua": "泌尿外科",
+     "campbell-ortho": "骨科手术",
+     "campbell-walsh": "泌尿外科学",
+     "cdc-mec": "避孕方法适用标准",
+     "cdc-sti": "性传播感染",
+     "cdc-tb": "结核病",
+     "criteria": "临床标准与定义",
+     "endocrine": "内分泌学",
+     "ese": "低钠血症",
+     "foundations-omt": "整骨医学基础",
+     "fsmb": "医疗监管政策",
+     "goodman": "治疗学的药理学基础",
+     "gordis": "流行病学",
+     "guyton": "医学生理学",
+     "hpo": "人类表型本体",
+     "icd10": "疾病分类与诊断编码",
+     "jawetz": "医学微生物学",
+     "joint-commission": "患者安全目标与警示",
+     "katzung": "基础与临床药理学",
+     "langman": "医学胚胎学",
+     "medlineplus": "公众健康专题",
+     "merck": "默沙东诊疗手册",
+     "moore": "临床解剖学",
+     "neligan": "整形外科学",
+     "nelson": "儿科学",
+     "ods": "膳食补充剂",
+     "openfda": "药品标签与召回",
+     "orphanet": "罕见病",
+     "pathologyoutlines": "病理学参考",
+     "robbins": "疾病的病理学基础",
+     "rxnorm": "药物标准术语",
+     "savarese": "整骨手法治疗",
+     "statpearls": "临床医学综述",
+     "uspstf": "预防服务建议",
+     "williams-gyn": "妇科学",
+     "williams-hem": "血液学"
+    },
+    "readme": "查看 README 原文",
+    "allSections": "全部章节",
+    "introLink": "选择插件，查看数据下载、安装步骤和示例。",
+    "chooseSource": "选择要检索的来源",
+    "readers": "可访问的来源",
+    "optional": "可选来源",
+    "opt_pubmed": "用于读取 PubMed、PMC 和 Bookshelf 记录",
+    "opt_mdcalc": "用于查询内置公式之外的评分标准",
+    "privacy": "数据流向与隐私",
+    "guard": "请勿将可识别患者身份的信息写入工具参数。请另行核实模型提供方及外部服务器的处理政策。",
+    "routeInfo": "9 个工具插件将 JSON 参数交给 medref。客户端默认连接 127.0.0.1，Python 服务监听 0.0.0.0，请限制端口访问。设置 MEDREF_URL 后，请求发往该地址。",
+    "localFlow": "配置完成后，索引检索、公式计算、检验编码和变异筛选在 medref 所在主机上处理。",
+    "litFlow": "检索词、筛选条件和记录 ID 可能发往 eutils.ncbi.nlm.nih.gov。备用查询或 PMC ID 可能发往 www.ebi.ac.uk。",
+    "docFlow": "索引文档在服务端本地读取。外部记录 ID 可能发往 eutils.ncbi.nlm.nih.gov、www.ncbi.nlm.nih.gov 或 www.ebi.ac.uk。含 NBK 编号的章节网址可能发往 archive.org 和 web.archive.org。",
+    "drugFlow": "查询备用药品标签或执法记录时，药品或产品名及检索参数可能发往 api.fda.gov。",
+    "glossaryFlow": "术语在 medref 上检索。缺少本地文件时，可能向 web.archive.org 发送固定资源地址。",
+    "mcpFlow": "工具参数发往 UPTODATE_MCP_URL，默认地址为 http://127.0.0.1:8000/mcp。请核对该服务器的政策。",
+    "packFlow": "HF_ENDPOINT（默认 huggingface.co）可能收到数据集名、数据包标识和已配置的令牌。NCBI 和 openFDA 可能分别收到对应的 API 密钥。",
+    "logs": "本地启动事件及错误写入 $MEDREF_DATA/run/medref.log（默认 ~/.dsh/med-e1/run/medref.log）。HTTP 请求行和状态写入标准错误流。Bookshelf 章节默认缓存在 /tmp/medref-chapters。",
+    "settings": "已报告的模型参数",
+    "caveats": "正差值表示使用 med-e1 得分更高，负值表示基线更高。因四舍五入，分差可能与表内得分直接相减略有不同。标准误对应配对差值的均值。未列参数未知。仅凭汇总数据无法复现单次运行，比较时请记录提交和来源版本。在线响应可能变化。",
+    "declines": "共 {total} 个模型，其中 {n} 个使用 med-e1 后得分下降。",
+    "retry": "公式加载失败，请收起后重新展开。",
+    "example": "输入示例",
+    "guide": {
+     "lead": "感谢你帮助改进 med-e1。反馈问题、推荐资料可以提 Issue。修改文档或代码，可以提交 Pull Request。",
+     "start": "提交 GitHub Issue",
+     "search": "先搜索已有的 Issue",
+     "reply": "如果有人提过同样的问题，直接在原帖补充你的例子即可。",
+     "chooseIssue": "你想反馈什么？",
+     "issues": {
+      "problem": {
+       "title": "报告问题",
+       "fields": [
+        [
+         "问题位置",
+         "写明插件 ID 或页面链接、界面语言。如有版本号，也请附上。"
+        ],
+        [
+         "复现步骤",
+         "按顺序描述操作，对比你预期的结果和实际看到的结果。"
+        ],
+        [
+         "修改建议",
+         "如果是文案问题，贴出原句和建议改法。需要时附上公开参考资料。"
+        ]
+       ],
+       "exampleTitle": "查看问题反馈示例",
+       "example": "虚构示例 · MedlinePlus 中文安装页\n我点击下载命令旁的复制按钮，将内容粘贴到文本编辑器里。预期能复制完整命令，实际只有第一行。希望复制时能包含第二行的文件路径。",
+       "action": "打开问题反馈模板"
+      },
+      "source": {
+       "title": "推荐新来源",
+       "fields": [
+        [
+         "资料来源",
+         "附上资料名称、公开链接、版本号或发布日期。"
+        ],
+        [
+         "使用场景",
+         "举一个能用这份资料回答的问题。如果知道适用的工具，也请写明。"
+        ],
+        [
+         "使用条款",
+         "附上条款链接或说明疑问。数据包由维护者准备和上传。"
+        ]
+       ],
+       "exampleTitle": "查看来源推荐示例",
+       "example": "虚构示例 · 示例医院用药目录，2026 年版\nhttps://example.org/formulary\n希望用 search_medical_references 查询院内收录了某种药物的哪些剂型。网页可以在线阅读，暂未找到有关离线副本的说明。",
+       "action": "打开来源推荐模板"
+      },
+      "access": {
+       "title": "咨询访问条件",
+       "fields": [
+        [
+         "已有来源",
+         "写明插件 ID 和需要使用的版本或数据包。"
+        ],
+        [
+         "使用场景",
+         "描述要完成的任务，以及准备在哪种环境中运行插件。"
+        ],
+        [
+         "具体问题",
+         "指出哪一步配置或哪项访问条件需要说明。提交 Issue 不会自动获得访问权限。"
+        ]
+       ],
+       "exampleTitle": "查看咨询示例",
+       "example": "虚构示例 · uptodate\n我们单位已有供教学实验使用的 MCP 服务。能否让插件连接这台服务器？需要完成哪些配置？",
+       "action": "打开访问咨询模板"
+      }
+     },
+     "safe": "Issue 公开可见。请使用虚构案例，移除患者信息、访问凭证和受限文件。",
+     "send": "登录 GitHub，按模板填写并提交。",
+     "structure": "提交 Pull Request",
+     "prIntro": "提交 <strong>Pull Request（PR）</strong>，就是请维护者审阅你的改动，并将它合并到 <code>main</code> 分支。每个 PR 聚焦一项改动。",
+     "fork": "从最新代码创建分支",
+     "forkLink": "登录 GitHub 并 Fork med-e1",
+     "edit": "选择一项改动",
+     "chooseChange": "你想改哪一类文件？",
+     "layout": "新增插件时，先在 <code>plugins/</code> 下复制一个同类插件目录。用小写字母和连字符命名，目录名、<code>package.json</code> 中的 <code>@med-e1/&lt;id&gt;</code> 和 <code>cordis.patch.yml</code> 中的 ID 要一致。",
+     "register": "更新 <code>locale/en.json</code> 和 <code>README.md</code>，在 <code>catalog.json</code> 登记 ID、类型、分类、路径、标题和简介。<code>contribute</code> 是保留 ID。",
+     "changes": {
+      "site": {
+       "title": "文档与翻译",
+       "steps": [
+        "修改安装或使用说明时，编辑对应插件的 <code>README.md</code>。最好给出一条命令和预期输出。",
+        "修改网站文案时，同步更新 <code>market/index.html</code> 中 <code>WORDS</code> 的 <code>en</code> 和 <code>zh-Hans</code>。简体中文的 <code>topics</code> 按插件 ID 填写主题词，服务、工具和技能还要在 <code>summary</code> 中填写简介。",
+        "对照检查受影响页面的英文版和简体中文版。工具定义和技能指令保留英文。"
+       ],
+       "example": "示例文件",
+       "intro": "改进安装步骤、使用示例或页面译文。",
+       "pr": [
+        "读者不清楚 MedlinePlus 数据包应该保存在哪里。",
+        "在中英文安装指南中补充了从仓库运行时的数据包路径。",
+        "把数据包放入 blobs/ 后检索“asthma”，第一条结果是 medlineplus:2。中英文页面均已检查。",
+        "仅更新文档，文件路径保持不变。"
+       ]
+      },
+      "bug": {
+       "title": "修复 Bug",
+       "example": "medical-calculator",
+       "intro": "先找到能稳定复现问题的最小示例。",
+       "steps": [
+        "记录插件、版本、输入和预期输出。使用虚构案例，移除日志里的访问凭证。",
+        "修改前先复现问题。必要时从插件的 <code>index.js</code> 追踪到对应的 Python 接口。",
+        "修复后补上回归检查，重试原始输入，再试一个原来正常的相近案例。"
+       ],
+       "test": "修改接口时，对比修复前后的输出。下方的计算器示例展示了如何跳过模型直接验证接口。",
+       "pr": [
+        "下载命令有两行，点击复制时只得到第一行。",
+        "把文件路径一并加入复制内容，并补充回归检查。",
+        "在 MedlinePlus 安装页点击复制并粘贴到文本编辑器，确认两行都在。单行命令也能正常复制。",
+        "下载地址和文件名保持不变。"
+       ]
+      },
+      "add-source": {
+       "title": "来源插件",
+       "steps": [
+        "在 <code>source.json</code> 中记录版本、使用条款和读取该来源的工具，同步更新 README 中的 <em>Needs</em> 与 <em>Reached through</em>。",
+        "在 <code>index.js</code> 中调用 <code>ctx.medref.registerSource(...)</code> 注册来源。本地数据包可参考 MedlinePlus，在线服务可参考 PubMed。",
+        "若使用 SQLite，核对两个文件中的数据包大小和 SHA-256。请联系维护者安排上传，不要把数据包提交到 Git。"
+       ],
+       "test": "针对该来源检索一次，再读取返回的记录，核对 ID 和标题。把验证过的示例写入 <code>market/examples.json</code>。",
+       "example": "MedlinePlus · PubMed",
+       "intro": "让现有工具可以检索或读取一份新的参考资料。",
+       "pr": [
+        "检索哮喘资料时，需要能核对原文的参考来源。",
+        "注册 MedlinePlus 主题数据包，补充版本、使用条款和 SHA-256。",
+        "检索“asthma”并打开第一条记录，核对标题为 Asthma，ID 为 medlineplus:2。",
+        "依赖 medref 和 6.7 MB 的数据包。PR 中未包含数据文件。"
+       ]
+      },
+      "tool": {
+       "title": "工具",
+       "steps": [
+        "在 <code>plugin.json</code> 的 <code>needs</code> 中列出依赖，在 <code>definitions</code> 中定义工具名、说明和参数。",
+        "在 <code>index.js</code> 中用 <code>ctx.tools.register</code> 和 <code>defineTool</code> 注册工具，用 <code>ctx.medref.registerFragment</code> 注册 Python 模块。",
+        "在 <code>server/</code> 下的 Python 文件中把路由加入 <code>ROUTE_HANDLERS</code>，通过 <code>ctx.medref.client</code> 调用该路由。"
+       ],
+       "test": "分别试一次完整输入和缺少字段的输入，检查智能体实际收到的回复。在 <code>market/examples.json</code> 中记录请求和核实过的响应摘要。",
+       "example": "pubmed-search",
+       "intro": "让智能体能执行一项具体操作，例如检索 PubMed。",
+       "pr": [
+        "计算器缺少输入时，用户容易误读结果。",
+        "在返回值中列出缺少的输入项和可能的分数范围。",
+        "运行未提供尿素检测结果的 CURB-65 示例。possible_score_range 返回 [2, 3]，missing_inputs 包含 urea_mmol_l。",
+        "原有分数字段仍可使用。"
+       ]
+      },
+      "skill": {
+       "title": "临床技能",
+       "steps": [
+        "创建 <code>skills/&lt;name&gt;/SKILL.md</code>，在 YAML 文件头中填写 <code>name</code> 和 <code>description</code>，明确技能适用的场景。",
+        "按顺序列出执行步骤，每一步单独写成一个文件，指令使用英文。",
+        "在 <code>index.js</code> 中挂载 <code>skills/</code>，在 <code>plugin.json</code> 的 <code>skills</code> 中登记技能，并在 <code>uses</code> 中列出所需工具。"
+       ],
+       "test": "用虚构病例开启新会话，检查技能能否加载、按顺序执行，并调用 <code>uses</code> 中列出的工具。",
+       "example": "clinical-decision",
+       "intro": "告诉智能体在什么场景下、按什么顺序组合使用工具。",
+       "pr": [
+        "智能体有时还没有明确问题，就开始选择参考资料。",
+        "在检索前加入一步，先明确需要做出的决定。",
+        "用虚构病例执行技能，确认智能体先明确问题，再调用检索工具。",
+        "无需新增工具或凭证。"
+       ]
+      },
+      "engine": {
+       "title": "演化引擎",
+       "example": "engine",
+       "intro": "说明引擎的哪个行为会改变，以及怎样验证。",
+       "steps": [
+        "在 <code>engine/ae/</code> 中定位受影响的阶段，说明预期行为。",
+        "在 <code>engine/tests/unit_test.py</code> 中新增或更新对应测试。如果本地示例覆盖了本次改动，可以先用它验证。",
+        "运行目录、私有输入和 <code>models.yml</code> 只保留在本地。"
+       ],
+       "test": "示例应以 <code>OK</code> 结束。如果示例没有覆盖本次改动，请补充对应测试的结果，或说明哪些验证仍需要专用环境。",
+       "pr": [
+        "重新启动任务可能重复已经完成的工作。",
+        "为已完成任务的恢复流程添加回归测试。",
+        "运行两轮演化示例后，再次启动已完成的任务。确认复用了保存的结果，测试以 OK 结束。",
+        "已有运行记录和配置不需要迁移。"
+       ]
+      }
+     },
+     "local": "提交到本地并验证",
+     "commit": "先用 <code>git status --short</code> 查看改动，再用 <code>git add</code> 暂存改过的文件。例如，只暂存示例文件时可用",
+     "profile": "后，在仓库根目录运行以下命令，把当前仓库的全部插件链接到独立配置。使用配置好的模型开启会话。",
+     "standalone": "不调用模型，直接测试 medref 接口",
+     "direct": "使用支持 SQLite FTS5 的 Python 3.10 或更新版本。这条内置计算器请求无需数据包，独立服务会跳过缺少的数据包。",
+     "expected": "检查 <code>results.possible_score_range</code> 是否为 <code>[2, 3]</code>。测试自己的接口时，替换 <code>/calculate</code> 和 JSON 输入。",
+     "preview": "本地预览中英文页面",
+     "build": "使用 Python 3.10 或更新版本，在仓库根目录执行以下命令。构建脚本读取 <code>HEAD</code> 中已提交的文件，再次修改后请先提交，再重新构建。",
+     "visit": "打开 <code>http://127.0.0.1:8001/</code>，进入改过的页面。切换中英文，逐个检查链接并试用示例。按 <code>Ctrl+C</code> 停止服务。",
+     "checklist": "发起 Pull Request",
+     "before": "写明改动原因、验证结果，以及用户需要做的调整。",
+     "review": "提交检查",
+     "checks": [
+      "说明原来的问题和改动会影响谁。",
+      "按需更新文档、示例或迁移步骤。",
+      "写明测试步骤、实际结果，以及未能验证的部分。",
+      "确认改动和附件中没有患者信息、访问凭证或私有文件。"
+     ],
+     "compare": "把分支推送到个人副本。在 GitHub 的比较页面选择 <strong>compare across forks</strong>，确认改动从你的分支合并到主仓库。",
+     "open": "在 GitHub 比较分支",
+     "document": "完整贡献指南",
+     "browser": "只改一个错别字？可以直接在 GitHub 上编辑",
+     "plugins": "找到对应插件",
+     "web": "，打开 <code>README.md</code>，点击铅笔图标编辑。按 GitHub 提示创建副本、提交修改，检查差异后发起 PR。这种方式可以跳过下方的终端操作。",
+     "setup": "准备好 DeepSeek Harness",
+     "log": "在 dsh 中，<a href=\"#medref\">medref</a> 会将服务日志写入 <code>$MEDREF_DATA/run/medref.log</code>，默认路径为 <code>~/.dsh/med-e1/run/medref.log</code>。",
+     "samplePR": "查看这类改动的 PR 示例",
+     "diff": "用 <code>git diff --cached</code> 核对内容，运行下方命令后，在编辑器里写一句提交说明并保存退出。",
+     "shared": "新增插件的通用步骤",
+     "engine": "引擎测试说明",
+     "title": "参与 med-e1",
+     "people": "查看项目贡献者",
+     "chooseCheckout": "是否已经克隆过个人仓库？",
+     "checkout": {
+      "first": {
+       "title": "第一次贡献",
+       "first": true,
+       "how": "在个人账号下创建仓库副本。把下方的 <code>YOUR-USERNAME</code> 换成你的 GitHub 用户名。"
+      },
+      "returning": {
+       "title": "已有本地仓库",
+       "how": "进入本地仓库，运行 <code>git remote -v</code>。确认 <code>origin</code> 指向你的个人副本，<code>upstream</code> 指向 <code>uni-medical/med-e1</code>。"
+      }
+     },
+     "missingRemote": "缺少 upstream 时，运行这条命令",
+     "branch": "保存好本地改动，确认工作区干净后，拉取主仓库最新的 <code>main</code> 并创建分支。每次贡献请用新分支，这里以 <code>improve-med-e1</code> 为例。",
+     "demo": "在安装了 Git、Python 3.10 或更新版本和 PyYAML 的 Linux 环境中，从仓库根目录运行两轮演化示例。无需模型或集群。",
+     "template": "查看 PR 模板",
+     "prFields": [
+      "改动原因",
+      "具体修改",
+      "验证方法与结果",
+      "兼容性"
+     ],
+     "base": "目标 · 主仓库",
+     "head": "来源 · 个人副本",
+     "submit": "核对差异，点击 <strong>Create pull request</strong>。写一个简短的标题，按模板填写说明，关联相关 Issue 后提交。",
+     "respond": "回应评审意见",
+     "replyReview": "在<strong>同一分支</strong>上修改并提交，重新运行相关检查，再用 <code>git push</code> 推送。原 PR 会自动更新。请在评审对话中回复验证结果或需要进一步讨论的问题。",
+     "merged": "合并后整理分支",
+     "afterMerge": "维护者负责合并通过评审的 PR。GitHub 显示 <strong>Merged</strong> 后，可以删除个人副本中的本次开发分支。下次贡献时，再从最新的 <code>upstream/main</code> 创建分支。",
+     "cite": "引用 med-e1",
+     "whenToCite": "讨论研究方法或评测结果时，请引用论文。使用插件或演化引擎时，可以引用软件项目。",
+     "paper": "论文",
+     "software": "软件项目"
+    },
+    "quickCalc": "试算 CURB-65",
+    "quickSearch": "查阅医学资料",
+    "quickMcp": "启动 UpToDate",
+    "quickSkill": "起草病历",
+    "prereqs": "在 DeepSeek Harness 中安装",
+    "setupNote": "在 Bash 中下载当前版本并准备独立配置。链接本地插件后请保留仓库目录。",
+    "tryIt": "交互示例",
+    "reference": "工具与技能",
+    "manualTitle": "浏览器下载和自动下载",
+    "startDocker": "用 Docker 启动已下载的镜像",
+    "stopDocker": "启动后等待几秒再测试。停止本地服务可运行",
+    "testMcp": "验证本地服务。响应中应列出 6 个工具，包括 utd_search 和 utd_read。",
+    "pdf": "安装下方 PDF 解析依赖。将 2017 版 AACOM 术语表 PDF 放入 raw/aacom-osteopathic-glossary/。未找到本地文件时，工具会尝试从 Internet Archive 获取。",
+    "invoke": "调用 {tool}，参数为 {args}。列出工具名、返回的标识符和简短摘要。如果调用失败，请显示错误。",
+    "task_clinical-decision": "虚构教学案例。一名成人近期出现咳嗽。决定下一步前还需了解什么？",
+    "task_ehr-clinical-note": "为虚构就诊记录起草 SOAP 病历。已记录咳嗽三天、体温 37 °C，其余信息未知。",
+    "task_mental-health-support-reply": "一名虚构的学生说自己担心考试，无法集中注意力。请起草一段支持性的回复。",
+    "task_patient-clinical-question-reply": "一位虚构患者问糖化血红蛋白检查测量的是什么。请用通俗语言起草回复。",
+    "europeHint": "Europe PMC 在 PubMed 请求失败时接替检索。PubMed 正常响应时不会触发备用检索。",
+    "profileHelp": "全量安装使用名为 med-e1 的 headless 配置。如果这个名称已经用于其他应用，请在全量安装命令中统一指定另一个名称。",
+    "utdIntro": "通过 6 个 MCP 工具检索与阅读 UpToDate 主题、查询药物资料和使用计算器。",
+    "offlineNote": "解压 med-e1 代码包，在仓库根目录执行插件页的命令。链接插件后请保留此目录。",
+    "enableMarket": "在「发现」中搜索插件名，点击「安装」并确认。安装后点击「立即启用」，再新建对话。请把缺少的依赖也装到同一个配置里。",
+    "setupTools": "安装 dsh 或 Hugging Face 命令行工具",
+    "setupData": "如需手动下载数据包，请使用有权访问私有数据集的账号登录。",
+    "setupLink": "安装指南",
+    "checkoutImage": "下载 Docker 镜像前，先获取服务端文件",
+    "profileName": "dsh 配置名",
+    "profileNote": "填写你平时启动的配置名，依赖也装到同一个配置中。",
+    "invalidProfile": "请填写有效的 dsh 配置名，不能包含斜杠或反斜杠。",
+    "installDirect": "在终端运行命令，只安装此插件。重启该配置后新建对话。",
+    "fromRoot": "请在解压后的 med-e1 仓库根目录执行，安装后保留该目录。",
+    "related": "运行此 dsh 示例前，请在同一配置中单独安装下列尚未安装的插件。",
+    "downloadSize": "{packs} 个 SQLite 文件 · {size}",
+    "saveBlob": "使用有权访问私有数据集的账号下载，保留原始文件名。默认保存到",
+    "keepName": "。",
+    "useCli": "用命令行下载时，请先运行",
+    "cliRoot": "。",
+    "enable": "安装到 dsh",
+    "localImage": "本地部署 MCP 服务时下载此镜像。已有服务可跳过。",
+    "getImage": "下载并在本地运行 UpToDate 镜像",
+    "overviewTitle": "概述",
+    "dependencies": "依赖"
+   }
+  };
+
+  // ---- the language: the page's own words in English and Simplified Chinese ----------------
+  // WORDS (above) holds them. A plugin's files are shown as they are: its README, its tools' definitions and its
+  // skill are what a model reads, in English.
+
+  function tr(key, vars) {
+    var table = WORDS[state.lang] || WORDS.en;
+    var text = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : WORDS.en[key];
+    if (text == null) { return key; }
+    if (Array.isArray(text)) { text = text[vars && vars.one ? 0 : 1]; }
+    return String(text).replace(/\{(\w+)\}/g, function (all, name) { return vars && vars[name] != null ? vars[name] : all; });
+  }
+  function nOf(key, n) { return tr(key, { n: num(n), one: n === 1 }); }
+  function trMap(map, key, fallback) {
+    var table = (WORDS[state.lang] || {})[map] || {};
+    return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : fallback;
+  }
+  // The strings of the language chosen, for the views ({{ t.name }}).
+  function words() {
+    var out = {};
+    Object.keys(WORDS.en).forEach(function (k) { if (typeof WORDS.en[k] === "string") { out[k] = tr(k); } });
+    return out;
+  }
+  // The language: the address's ?lang=, then the reader's last choice, then the browser's languages.
+  function firstLang() {
+    var asked = null;
+    try { asked = new URLSearchParams(location.search).get("lang"); } catch (e) { asked = null; }
+    if (/^zh/i.test(asked || "")) { return "zh-Hans"; }
+    if (asked && Object.prototype.hasOwnProperty.call(WORDS, asked)) { return asked; }
+    try { asked = localStorage.getItem("lang"); } catch (e) { asked = null; }
+    if (/^zh/i.test(asked || "")) { return "zh-Hans"; }
+    if (asked && Object.prototype.hasOwnProperty.call(WORDS, asked)) { return asked; }
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < prefs.length; i++) {
+      var l = String(prefs[i]).toLowerCase();
+      if (/^zh/.test(l)) { return "zh-Hans"; }
+      if (/^en/.test(l)) { return "en"; }
+    }
+    return "en";
+  }
+
+  // ---- the home page ----------------------------------------------------------------
+
+  function num(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function signed(x) { return (x > 0 ? "+" : "") + x.toFixed(2); }
+  // Sizes in decimal units, as the READMEs give them.
+  function mb(n) { return !n ? "0 B" : n >= 1e9 ? (n / 1e9).toFixed(1) + " GB" : (n / 1e6).toFixed(1) + " MB"; }
+  function byId(id) { return state.site.plugins.filter(function (x) { return x.id === id; })[0]; }
+  function catTitle(id) {
+    var g = state.site.categories.filter(function (x) { return x.id === id; })[0];
+    return trMap("cat", id, g ? g.title : id);
+  }
+
+  // What a card or a page says about a source: its documents, or how it is reached; its pack's size.
+  function sourceFacts(p) {
+    var s = p.source || {}, out = [];
+    if (s.counts) { out.push(nOf("nDocuments", s.counts.documents)); }
+    else if (s.pack) { out.push(tr("lookupDb")); }
+    else if (/^live/i.test(s.version || "")) { out.push(tr("liveService")); }
+    else if (p.tools.length) { out.push(tr("mcpServer")); }
+    else { out.push(tr("readAtRun")); }
+    if (p.service_image) { out.push("Docker · " + (p.service_image.size / 1e9).toFixed(2) + " GB"); }
+    if (s.pack) { out.push(tr("pack", { size: mb(s.pack.size) })); }
+    return out;
+  }
+
+  function searchText(text) {
+    return text.toLowerCase().replace(/[-_]/g, "");
+  }
+
+  function card(p) {
+    var facts = [], summary = trMap("summary", p.id, null);
+    var topic = trMap("topics", p.id, "");
+    var keywords = [p.title, p.description, summary, catTitle(p.category), p.category, p.kind,
+                    WORDS["zh-Hans"].topics[p.id]];
+    (p.formulas || []).forEach(function (f) { keywords.push(f.name, f.title); });
+    var needs = p.needs.map(function (n) { return n.split(" ")[0]; }).filter(function (n) { return byId(n); });
+    if (p.kind === "tool") {
+      facts.push(nOf("nParams", p.tools.reduce(function (n, t) { return n + t.params.length; }, 0)));
+      if (needs.length) { facts.push(tr("cardNeeds", { names: needs.join(tr("listSep")) })); }
+    } else if (p.kind === "skill") {
+      facts.push(nOf("nSteps", ((p.skills || [])[0] || { steps: [] }).steps.length));
+    } else if (p.kind === "service") {
+      facts.push(tr("cordisService"), "Python 3.10+");
+    } else {
+      facts = sourceFacts(p);
+      if (p.tools.length) { facts.push(nOf("nTools", p.tools.length)); }
+      if (p.source) { keywords.push(p.source.holds, p.source.type_title, p.source.version, state.site.examples.index[p.id]?.query); }
+    }
+    p.tools.forEach(function (t) { keywords.push(t.name); });
+    return {
+      name: p.id, href: "#" + p.id, version: p.version,
+      topic: topic, lang: p.kind === "source" || !summary ? "en" : state.lang,
+      description: p.kind === "source" ? (p.id === "uptodate" ? tr("utdIntro") : p.title) : summary || p.description,
+      facts: facts.join(" · "), kind: p.kind,
+      search: searchText(keywords.concat([p.id, p.version, facts.join(" ")]).join(" ")),
+    };
+  }
+
+  function resultsView(r) {
+    return {
+      intro: tr("resultsIntro", { paper: esc(r.source) }),
+      citation: state.site.citations ? "#contribute.citation" : state.site.repo + (state.lang === "en" ? "#citation" : "/blob/main/README_cn.md#引用"),
+      settings: r.settings,
+      benchmarks: r.benchmarks.map(function (b) {
+        return {
+          id: "results-" + b.id, title: b.title,
+          facts: tr("benchFacts", { tasks: num(b.tasks), about: trMap("about", b.id, b.about) }),
+          declines: tr("declines", { n: b.rows.filter(function (row) { return row.diff < 0; }).length, total: b.rows.length }),
+          rows: b.rows.map(function (x) {
+            return {
+              model: x.model, bare: x.bare.toFixed(2), med: x.med_e1.toFixed(2),
+              diff: signed(x.diff), se: tr("se", { se: x.se.toFixed(2) }),
+              cls: x.diff > 0 ? "up" : x.diff < 0 ? "down" : "muted",
+              bareWidth: Math.max(0, Math.min(100, x.bare)).toFixed(1), medWidth: Math.max(0, Math.min(100, x.med_e1)).toFixed(1),
+            };
+          }),
+        };
+      }),
+      notes: (r.ehr || []).map(function (e) {
+        return tr("ehrNote", { model: e.model, bare: e.bare.toFixed(2), med: e.med_e1.toFixed(2), diff: signed(e.diff),
+                               se: e.se.toFixed(2), tasks: num(e.tasks) });
+      }),
+    };
+  }
+
+  var VARS = ["HF_TOKEN", "NCBI_API_KEY", "OPENFDA_API_KEY", "UPTODATE_MCP_URL", "MEDREF_URL"];
+
+  function pluginLinks(ids) {
+    return ids.map(function (id) { return { name: id, href: "#" + id }; });
+  }
+
+  var flows = [
+    { ids: ["search-medical-references", "medical-calculator", "loinc-lookup", "clinvar-lookup"], key: "localFlow" },
+    { ids: ["pubmed-search"], key: "litFlow" },
+    { ids: ["get-reference"], key: "docFlow" },
+    { ids: ["drug-profile", "drug-recall"], key: "drugFlow" },
+    { ids: ["osteopathic-terminology"], key: "glossaryFlow" },
+    { ids: ["uptodate"], key: "mcpFlow" }
+  ];
+
+  function home() {
+    var site = state.site, c = site.counts;
+    return Promise.resolve({
+      site: site, t: words(),
+      home: {
+        lead: tr("lead"),
+        setupNote: tr(site.offline ? "offlineNote" : "setupNote"),
+        prepare: [checkout(), profileSetup()].filter(Boolean).join(" &&\n"),
+        allCommand: "./install.sh && python3 market/download.py",
+        start: "dsh --profile med-e1 '" + curb65Prompt() + "'",
+        installFirst: tr("installFirst", { size: mb(c.pack_bytes) }),
+        kinds: ["", "service", "tool", "skill", "source"].map(function (kind) {
+          return { id: kind, title: tr(kind ? kind + "s" : "all"), pressed: String(!kind),
+                   count: kind ? site.plugins.filter(function (p) { return p.kind === kind; }).length : site.plugins.length };
+        }),
+        howTools: tr("howTools"),
+        howSources: tr("howSources", { indexSources: num(c.index_sources), documents: num(c.documents) }),
+        groups: site.categories.map(function (g) {
+          var items = site.plugins.filter(function (p) { return p.category === g.id; });
+          return { id: "cat-" + g.id, title: catTitle(g.id), count: items.length, cards: items.map(card) };
+        }),
+        flow: flows.map(function (f) { return { links: pluginLinks(f.ids), text: tr(f.key) }; }),
+        marketUrl: site.offline ? "" : new URL(site.market, location.href).href,
+        data: tr("data", { packs: num(c.packs), packSize: mb(c.pack_bytes) }),
+        dataset: datasetUrl() + "/tree/main/blobs",
+        vars: VARS.map(function (name) { return { name: name, text: tr("var_" + name) }; }),
+        results: site.results ? resultsView(site.results) : null,
+      },
+    });
+  }
+
+  // ---- a plugin's page ---------------------------------------------------------------
+
+  // A README: its lead (the first paragraph under the title), the rest of that part (a table at a glance), and
+  // its `## ` sections.
+  function readmeOf(text) {
+    var parts = sections(frontmatter(text || "").body);
+    var head = parts[0].text.replace(/^#(?!#) .*\n?/, "").trim();
+    var paras = head.split(/\n\s*\n/);
+    return { lead: paras[0] || "", glance: paras.slice(1).join("\n\n"), sections: parts.slice(1) };
+  }
+
+  // The lead in the language chosen: a README's own in English; else one made from the plugin's summary.
+  function leadOf(p, readme, md) {
+    var own = trMap("leads", p.id, null), summary = trMap("summary", p.id, null);
+    if (own) { return "<p>" + own + "</p>"; }
+    if (state.lang !== "en" && p.kind === "tool" && summary && p.tools.length) {
+      return "<p>" + tr("leadTool", { tool: "<code>" + esc(p.tools[0].name) + "</code>", summary: esc(summary) }) + "</p>";
+    }
+    if (state.lang !== "en" && p.kind === "skill" && summary) {
+      return "<p>" + tr("leadSkill") + "</p><p>" + esc(summary) + "</p>";
+    }
+    if (state.lang !== "en" && p.kind === "source") {
+      return "<p>" + tr("leadSource", { title: esc(p.title), sources: num(state.site.counts.sources) }) + "</p>";
+    }
+    return readme.lead ? md(readme.lead) : "<p>" + inlineMarkdown(p.description, p.path) + "</p>";
+  }
+
+  // The table at a glance: its labels in the language chosen, and a value that is a category or a kind.
+  function glanceOf(html) {
+    if (state.lang === "en") { return html; }
+    return html.replace(/<tr><td>([^<]+)<\/td><td>([\s\S]*?)<\/td><\/tr>/g, function (all, label, value) {
+      var g = state.site.categories.filter(function (x) { return esc(x.title) === value; })[0];
+      var shown = g ? esc(catTitle(g.id)) : esc(trMap("kind", value, "")) || value;
+      var named = trMap("glance", unesc(label), null);
+      return "<tr><td>" + (named ? esc(named) : label) + "</td><td>" + shown + "</td></tr>";
+    });
+  }
+
+  var examples = {
+    search_medical_references: { query: "asthma", limit: 3 },
+    get_reference: { id: "medlineplus:2", max_chars: 1200 },
+    drug_profile: { name: "metformin" },
+    drug_recall: { name: "metformin", limit: 3 },
+    osteopathic_terminology: { query: "sacral torsion", limit: 3 },
+    loinc_lookup: { query: "4548-4" },
+    clinvar_lookup: { gene: "BRCA1", limit: 2 },
+    get medical_calculator() { return state.site.examples.captures["medical-calculator"].args; },
+    pubmed_search: { query: "asthma", max_results: 3 },
+    mcp__utd__utd_search: { query: "asthma", limit: 3 },
+    mcp__utd__utd_read: { topic_id: "9621", section: "outline" },
+    mcp__utd__utd_drug: { drug: "metformin", sections: ["indications"] },
+    mcp__utd__utd_renal_dose: { drug: "metformin", patient: { crcl_ml_min: 60 } },
+    mcp__utd__utd_check_interactions: { drugs: ["aspirin", "ibuprofen"] },
+    mcp__utd__utd_calculator: { action: "search", query: "CURB-65" }
+  };
+
+  function toolsView(p, list) {
+    return list.map(function (t) {
+      var id = "tool-" + t.name;
+      return {
+        id: id, name: t.name, example: examples[t.name] && JSON.stringify(examples[t.name], null, 2), description: markdown(t.description, p.path, 3, id + "-"),
+        params: t.params.map(function (r) {
+          return {
+            name: r.name, type: r.type,
+            required: r.required ? tr("yes") : r.default != null ? tr("noDefault", { value: JSON.stringify(r.default) }) : tr("no"),
+            description: inlineMarkdown(oneLine(r.description), p.path),
+          };
+        }),
+      };
+    });
+  }
+
+  function titleOf(text, fallback) {
+    var m = /^#\s+(.+?)\s*$/m.exec(text || "");
+    return m ? m[1] : fallback;
+  }
+
+  /* GUIDE_LOGIC */
+
+  function plugin(p) {
+    var base = p.path, md = function (text) { return markdown(text, base); };
+    var loads = [load(p.readme)];
+    (p.skills || []).forEach(function (s) { loads.push(load(s.path)); s.steps.forEach(function (f) { loads.push(load(f)); }); });
+    return Promise.all(loads).then(function (got) {
+      var readme = readmeOf(got[0]), i = 1, out = [], skill = [];
+      (p.skills || []).forEach(function (s) {
+        var body = frontmatter(got[i++] || "").body.replace(/^#(?!#) .*\n?/, "");
+        var items = s.steps.map(function (f) {
+          var text = got[i++] || "", name = f.split("/").pop(), key = slug(name.replace(/\.md$/, ""));
+          return { title: name + ": " + titleOf(text, name),
+                   html: markdown(text.replace(/^#\s+.+$/m, "").trim(), dirname(f), 3, "step-" + key + "-") };
+        });
+        skill.push({ id: "instructions", title: tr("instructionsTitle"), items: items,
+                     html: "<p>" + tr("instructionsIntro") + "</p>" + '<div lang="en">' + markdown(body, dirname(s.path), 2, "skill-") + "</div>" });
+      });
+      var formulas = (p.formulas || []).map(function (f) {
+        return { title: f.title || f.name, formula: f.name };
+      });
+      readme.sections.forEach(function (s) {
+        var key = s.title.toLowerCase(), id = slug(s.title), title = trMap("section", s.title, s.title);
+        // The site replaces the static README instructions with the selected data packs.
+        if (["data", "license", "install"].includes(key) || (p.service_image && key === "setup")) { return; }
+        if (key === "what the model sees" && p.tools.length) {
+          out.push({ id: id, title: title, tools: toolsView(p, p.tools), html: "<p>" + tr("toolsIntro") + "</p>" });
+          if (formulas.length) {
+            out.push({ id: "formulas", formulas: true, title: tr("formulasTitle"), items: formulas,
+                       html: "<p>" + tr("formulasIntro", { n: num(formulas.length) }) + "</p>" });
+          }
+          return;
+        }
+        out.push({ id: id, title: title, html: md(s.text), lang: "en" });
+        if (key === "steps" && skill.length) { out = out.concat(skill); skill = []; }
+        if (key === "tools" && p.kind === "source" && p.tools.length) {
+          out.push({ id: "definitions", title: tr("definitionsTitle"), tools: toolsView(p, p.tools),
+                     html: "<p>" + tr("definitionsIntro") + "</p>" });
+        }
+      });
+      out = out.concat(skill);
+      var flow = flows.filter(function (f) {
+        return f.ids.some(function (id) { return p.install.plugins.includes(id) || p.dependencies.tools.includes(id.replace(/-/g, "_")); });
+      }).map(function (f) { return tr(f.key); });
+      if (p.kind === "service") { flow = [tr("routeInfo"), tr("packFlow"), tr("logs")]; }
+      var facts = [];
+      if (p.kind === "tool") { facts.push(tr("kindTool"), nOf("nParams", p.tools.reduce(function (n, t) { return n + t.params.length; }, 0))); }
+      else if (p.kind === "skill") { facts.push(tr("kindSkill"), nOf("nSteps", ((p.skills || [])[0] || { steps: [] }).steps.length)); }
+      else if (p.kind === "service") { facts.push(tr("kindService"), tr("cordisService"), "Python 3.10+"); }
+      else {
+        facts = sourceFacts(p);
+        if (p.tools.length) { facts.push(nOf("nTools", p.tools.length)); }
+      }
+      return {
+        site: state.site, p: p, t: words(),
+        v: {
+          dependencies: dependencyView(p), interfaces: interfaceView(p),
+          guide: resourceView(p) + credentialView(p) + usageView(p), stories: stories(p),
+          blob: pluginBlob(p),
+          checkoutImage: p.service_image ? checkout() : "",
+          installNote: tr(state.site.offline ? "fromRoot" : "installDirect"),
+          ...(p.install.external.length ? imageSetup() : {}),
+          lead: leadOf(p, readme, md),
+          missing: got.some(function (file) { return !file; }),
+          hasOptions: p.install.choose.length || p.install.optional.length,
+          mcp: !!p.service_image,
+          glossary: p.install.plugins.includes("aacom-glossary"),
+          live: p.install.plugins.includes("pubmed-search") ? tr("litFlow") :
+                p.install.plugins.includes("openfda") ? tr("drugFlow") : "",
+          choices: p.install.choose.map(function (id) {
+            return { id: id, title: trMap("topics", id, byId(id).title), selected: id === "medlineplus" };
+          }),
+          optional: p.install.optional.map(function (opt) {
+            return { id: opt.id, checked: false, reason: tr("opt_" + opt.id) };
+          }),
+          needsMcp: p.install.external.length > 0, flow: flow,
+          sources: pluginLinks(p.dependencies.sources), nSources: p.dependencies.sources.length,
+          caution: p.source && /^live/i.test(p.source.version) ? tr("online") :
+            p.kind === "skill" || p.formulas ? tr("clinical") : "",
+          glance: readme.glance ? glanceOf(md(readme.glance)) : "", facts: facts, sections: out,
+          category: catTitle(p.category), categoryHref: "#.cat-" + p.category,
+        },
+      };
+    });
+  }
+
+  function issueURL(template) {
+    return state.site.repo + "/issues/new?template=" + template + ".md";
+  }
+
+  // Keep the selected examples and checklist when readers visit a plugin or switch languages.
+  var guideChoice = { issue: "problem", checkout: "first", change: "site" }, guideChecks = [];
+
+  function contribution() {
+    var g = WORDS[state.lang].guide, repo = state.site.repo;
+    var templates = { problem: "problem", source: "new-source", access: "access" };
+    var files = {
+      site: ["market/index.html", "market/guides.js", "plugins/medlineplus/README.md"],
+      bug: ["plugins/medical-calculator/server/medical_calculator.py", "plugins/medical-calculator/index.js", "plugins/medical-calculator/README.md"],
+      engine: ["engine/tests/unit_test.py", "engine/" + (state.lang === "en" ? "README.md" : "README_cn.md")],
+      "add-source": ["plugins/medlineplus/source.json", "plugins/medlineplus/index.js", "plugins/pubmed/index.js"],
+      tool: ["plugins/pubmed-search/plugin.json", "plugins/pubmed-search/index.js", "plugins/pubmed-search/server/pubmed_search.py"],
+      skill: ["plugins/clinical-decision/skills/clinical-decision/SKILL.md", "plugins/clinical-decision/index.js", "plugins/clinical-decision/plugin.json"],
+    };
+    function options(group, items) {
+      return Object.keys(items).map(function (id) {
+        var item = Object.assign({ id: id, panel: "guide-" + id, selected: guideChoice[group] === id }, items[id]);
+        if (group === "issue") { item.href = issueURL(templates[id]); }
+        if (group === "change") {
+          item.stage = files[id][0];
+          item.fields = g.prFields.map(function (title, i) { return { title: title, body: item.pr[i] }; });
+          item.files = files[id].map(function (path) {
+            var name = path.split("/").pop();
+            if (id === "add-source") { name = path.split("/")[1] + "/" + name; }
+            return { name: name, href: github(path) };
+          });
+        }
+        return item;
+      });
+    }
+    return Promise.resolve({
+      t: words(), site: state.site, g: g, stop: state.lang === "en" ? "." : "。",
+      issues: options("issue", g.issues), checkout: options("checkout", g.checkout), changes: options("change", g.changes),
+      checks: g.checks.map(function (text, i) { return { text: text, checked: guideChecks[i] }; }),
+      urls: {
+        people: repo + "/graphs/contributors", template: github(".github/pull_request_template.md"),
+        search: repo + "/issues?q=is%3Aissue", fork: repo + "/fork", compare: repo + "/compare",
+        plugins: repo + "/tree/main/plugins", document: github("CONTRIBUTING.md"), catalog: github("catalog.json"),
+        engine: github(state.lang === "en" ? "engine/README.md" : "engine/README_cn.md") + (state.lang === "en" ? "#tests" : "#测试"),
+        setup: repo + (state.lang === "en" ? "#install" : "/blob/main/README_cn.md#安装"),
+      },
+    });
+  }
+
+  function selectGuideOption(input) {
+    var group = input.name, id = input.value;
+    guideChoice[group] = id;
+    input.checked = true;
+    input.closest("fieldset").querySelectorAll("input").forEach(function (radio) {
+      document.getElementById(radio.getAttribute("aria-controls")).hidden = !radio.checked;
+    });
+    if (group === "change") {
+      main.querySelectorAll("[data-for]").forEach(function (el) { el.hidden = !el.dataset.for.split(" ").includes(id); });
+      main.querySelectorAll("[data-change]").forEach(function (el) { el.hidden = el.dataset.change !== id; });
+      main.querySelector(".guide-preview").open = id === "site";
+      main.querySelector(".guide-route").open = id === "bug";
+    }
+    scheduleSpy();
+  }
+
+  function enhanceContribution() {
+    selectGuideOption(main.querySelector('input[name="change"]:checked'));
+    main.querySelectorAll(".guide-bib pre").forEach(function (pre) {
+      pre.querySelector(".copy").setAttribute("aria-describedby", pre.querySelector("code").getAttribute("aria-labelledby"));
+    });
+    var checks = main.querySelector(".guide-checks");
+    function progress() {
+      var count = checks.querySelectorAll("input:checked").length;
+      var bar = checks.querySelector("progress");
+      bar.value = count;
+      checks.querySelector("output").textContent = count + " / " + bar.max;
+    }
+    progress();
+    checks.addEventListener("change", function (event) {
+      guideChecks[event.target.value] = event.target.checked;
+      progress();
+    });
+    main.querySelectorAll(".guide-options").forEach(function (box) {
+      box.addEventListener("change", function (event) {
+        selectGuideOption(event.target);
+        // Share the selected path without jumping to the top of the panel on each click.
+        try { history.replaceState(null, "", "#contribute." + event.target.value); } catch (e) { /* Local file preview. */ }
+      });
+    });
+  }
+
+  // ---- the page: routes, the rails, contents, scrollspy --------------------------
+
+  var main = document.getElementById("main");
+  var rails = document.getElementById("rails");
+  var menu = document.getElementById("menu");
+  var toc = document.getElementById("toc");
+  var here = document.getElementById("here");
+  var bar = document.querySelector(".topbar");
+  var sideBySide = window.matchMedia("(min-width: 56rem)");  // narrower: the rails are the bar's menu
+  var roomy = window.matchMedia("(min-width: 72rem)");       // wide enough for both rails open
+  var rail = { plugins: document.getElementById("plugins-rail"), toc: document.getElementById("toc-rail") };
+  var links = [], targets = [], pending = false;
+
+  // Reserved page IDs must also be excluded from plugin IDs in market/build.py.
+  var RESERVED_ROUTES = ["contribute"];
+
+  function where() {
+    var hash = location.hash.slice(1);
+    try { hash = decodeURIComponent(hash); } catch (e) { return { route: "", section: "" }; }
+    var dot = hash.indexOf(".");
+    return dot < 0 ? { route: hash, section: "" } : { route: hash.slice(0, dot), section: hash.slice(dot + 1) };
+  }
+
+  function go() {
+    if (location.hash === "#.contribute") { history.replaceState(null, "", "#contribute"); }
+    var at = where();
+    if (at.section === "setup") { at.section = "dependencies"; }
+    if (at.section === "run") { at.section = "example"; }
+    var guide = RESERVED_ROUTES.includes(at.route);
+    var p = guide ? null : byId(at.route);
+    var route = guide ? at.route : p ? p.id : "";
+    // Keep bookmarks from when data downloads had their own section.
+    if (p && at.section === "data") { at.section = pluginBlob(p) ? "install" : "dependencies"; }
+    var detail = p && (at.section === "navigator" || /^compare-[1-3]$/.test(at.section) &&
+      evidenceFor(p)[Number(at.section.slice(-1)) - 1]) ? at.section : "";
+    var shown = route === state.route && detail === state.detail ? Promise.resolve(false) : (function () {
+      state.route = route;
+      state.detail = detail;
+      var token = ++state.token;
+      return (detail ? Promise.resolve() : guide ? contribution() : p ? plugin(p) : home()).then(function (scope) {
+        if (token !== state.token) { return false; }  // a later navigation won
+        if (detail) { showDetail(p, detail); }
+        else show(guide ? "t-contribute" : p ? "t-plugin" : "t-home", scope);
+        var title = detail ? main.querySelector("h1").textContent : guide ? tr("contributeTitle") : p ? p.id : "";
+        document.title = title ? title + " · " + state.site.name : state.site.name;
+        here.textContent = p ? p.id : title || tr("overview");
+        return true;
+      });
+    })();
+    return shown.then(function (changed) {
+      var target = at.section && document.getElementById(at.section);
+      if (route !== state.route || detail !== state.detail) { return; }
+      if (guide && target && target.matches(".guide-options label")) {
+        selectGuideOption(target.querySelector("input"));
+        target = target.closest(".guide-timeline > section, .guide").querySelector("h3[id], h2[id]");
+      }
+      if (target && target.closest(".cat[hidden]")) { document.getElementById("reset").click(); }
+      if (target && main.contains(target)) { jump(target); }
+      else if (changed || !at.section) {
+        window.scrollTo(0, 0);
+        if (changed && state.token > 1) { main.focus({ preventScroll: true }); }
+      }
+      spy();
+    }).catch(function (error) { fail(tr("errShow"), esc(String(error))); });
+  }
+
+  function jump(target) {
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }
+
+  function show(id, scope) {
+    main.replaceChildren(view(id, scope));
+    main.querySelectorAll("pre > code").forEach(function (code) {
+      if (!code.closest(".answer") && !code.textContent.includes("<profile>")) { addCopy(code.parentNode, code.textContent.replace(/\n$/, "")); }
+    });
+    main.querySelectorAll("td code.cmd").forEach(function (code) { addCopy(code.parentNode, code.textContent, code.nextSibling); });
+    pages();
+    contents();
+    if (scope.home) { filter(scope.home.groups); }
+    else if (scope.p) { enhancePlugin(scope.p); }
+    else if (id === "t-contribute") {
+      rail.plugins.scrollTop = 0;
+      enhanceContribution();
+    }
+  }
+
+  // The plugins, a folding group per category: the group of the page shown is open (on the overview, the
+  // service, the tools and the skills).
+  function pages() {
+    var site = state.site, current = byId(state.route);
+    var home = [
+      { name: tr("overview"), href: "#", current: state.route === "" ? "page" : null },
+      { name: tr("contributeTitle"), href: "#contribute", current: state.route === "contribute" ? "page" : null },
+    ];
+    var groups = site.categories.map(function (g) {
+      var items = site.plugins.filter(function (x) { return x.category === g.id; });
+      return {
+        title: catTitle(g.id), count: items.length,
+        open: current ? current.category === g.id : !state.route && ["service", "tool", "skill"].indexOf(g.id) >= 0,
+        pages: items.map(function (x) { return { name: x.id, href: "#" + x.id, current: x.id === state.route ? "page" : null }; }),
+      };
+    });
+    document.getElementById("home-pages").replaceChildren(view("t-pages", { pages: home }));
+    document.getElementById("pages").replaceChildren(view("t-groups", { groups: groups }));
+    document.getElementById("plugin-count").textContent = site.plugins.length;
+  }
+
+  // This page's sections and their parts, from its headings.
+  function contents() {
+    rail.toc.hidden = !!state.detail;
+    targets = [];
+    var fragment = document.createDocumentFragment(), last = null;
+    main.querySelectorAll("h2[id], h3[id]").forEach(function (h) {
+      if (h.closest(".answer, .prose, .finding")) { return; }
+      var li = document.createElement("li"), a = document.createElement("a");
+      targets.push(h);
+      a.href = h.dataset.page ? "#" + h.dataset.page : "#" + state.route + "." + h.id;
+      a.innerHTML = h.innerHTML;
+      li.appendChild(a);
+      if (h.localName === "h2" || !last) {
+        fragment.appendChild(li);
+        last = li;
+      } else {
+        var sub = last.querySelector("ol") || last.appendChild(document.createElement("ol"));
+        sub.appendChild(li);
+      }
+    });
+    rail.toc.classList.remove("expanded");
+    moreSections.setAttribute("aria-expanded", "false");
+    toc.replaceChildren(fragment);
+    links = Array.prototype.slice.call(toc.querySelectorAll("a"));
+  }
+
+  function keepVisible(link) {
+    var box = rail.toc;
+    if (box.scrollHeight <= box.clientHeight || !link.offsetParent) { return; }  // nothing to scroll, or out of sight
+    var r = link.getBoundingClientRect(), s = box.getBoundingClientRect();
+    if (r.top < s.top + 32) { box.scrollTop -= s.top + 32 - r.top; }
+    else if (r.bottom > s.bottom - 32) { box.scrollTop += r.bottom - s.bottom + 32; }
+  }
+
+  function spy() {
+    pending = false;
+    if (!links.length) { return; }
+    var top = bar.offsetHeight + 32, current = state.route === "contribute" ? 0 : -1;
+    targets.forEach(function (target, i) { if (target && !links[i].parentNode.hidden && target.getBoundingClientRect().top - top <= 0) { current = i; } });
+    var root = document.documentElement;
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+      var index = targets.indexOf(document.activeElement);
+      current = index >= 0 && targets[index].getBoundingClientRect().top >= 0 ? index : targets.length - 1;
+    }
+    links.forEach(function (link, i) {
+      if (i === current && !link.hasAttribute("aria-current")) { link.setAttribute("aria-current", "location"); }
+      if (i !== current && link.hasAttribute("aria-current")) { link.removeAttribute("aria-current"); }
+    });
+    if (current >= 0 && sideBySide.matches) { keepVisible(links[current]); }
+  }
+
+  function addCopy(host, text, before) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy";
+    var label = document.createElement("span"), timer;
+    label.setAttribute("aria-live", "polite");
+    if (host.localName === "pre") {
+      button.appendChild(document.getElementById("t-copy-icon").content.cloneNode(true));
+      label.className = "sr";
+    }
+    button.appendChild(label);
+    function status(key) {
+      label.textContent = button.title = tr(key);
+      button.dataset.state = key;
+    }
+    function done(key) {
+      status(key);
+      clearTimeout(timer);
+      timer = setTimeout(function () { status("copy"); }, 1500);
+    }
+    status("copy");
+    button.addEventListener("click", function () {
+      function select() {
+        var range = document.createRange();
+        range.selectNodeContents(host.querySelector("code") || host);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        done("selected");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done("copied"); }, select);
+      } else {
+        select();
+      }
+    });
+    if (before) { host.insertBefore(button, before); } else { host.appendChild(button); }
+  }
+
+  function datasetUrl() {
+    return "https://huggingface.co/datasets/" + state.site.dataset;
+  }
+
+  // Reuse the chosen profile on dependency pages and quote custom names for the shell.
+  var installProfile = "web";
+  function setupInstall(plugin) {
+    var input = document.getElementById("install-profile");
+    var box = document.getElementById("install-command");
+    var note = document.getElementById("profile-note");
+    var source = state.site.offline ? '"link:$PWD/' + plugin.path + '"' :
+      "'git+" + state.site.repo + ".git#" + state.site.commit + "&path:/" + plugin.path + "'";
+    function refresh() {
+      var name = input.value;
+      var valid = !!name.trim() && !/[\/\\\x00-\x1f]/.test(name) && ![".", "..", "node_modules"].includes(name);
+      input.setAttribute("aria-invalid", valid ? "false" : "true");
+      note.textContent = tr(valid ? "profileNote" : "invalidProfile");
+      box.replaceChildren();
+      box.hidden = !valid;
+      if (!valid) { return; }
+      installProfile = name;
+      var arg = /^[a-zA-Z0-9._-]+$/.test(name) ? name : "'" + name.replace(/'/g, "'\\''") + "'";
+      var code = document.createElement("code");
+      code.textContent = "dsh plugin --profile" + (name.startsWith("-") ? "=" : " ") + arg + " add \\\n  " + source;
+      box.appendChild(code);
+      addCopy(box, code.textContent);
+    }
+    input.value = installProfile;
+    input.addEventListener("input", refresh);
+    refresh();
+  }
+
+  // Use one checkout for local links, the standalone runner and the mounted MCP code.
+  function checkout() {
+    if (state.site.offline) { return ""; }
+    var dir = '"$HOME/med-e1-' + state.site.commit.slice(0, 12) + '"';
+    return [
+      'if [ ! -d ' + dir + ' ]; then',
+      '  git clone ' + state.site.repo + '.git ' + dir + ' &&',
+      '  git -C ' + dir + ' checkout --detach ' + state.site.commit,
+      'fi',
+      'cd ' + dir + ' &&',
+      '[ "$(git rev-parse HEAD)" = "' + state.site.commit + '" ]'
+    ].join("\n");
+  }
+
+  function profileSetup() {
+    return [
+      'if [ ! -d "${DSH_HOME:-$HOME/.dsh}/profiles/med-e1" ]; then',
+      '  dsh --profile med-e1 --from-default-profile headless --dump-config >/dev/null',
+      'fi'
+    ].join("\n");
+  }
+
+  function downloadPrefix(image) {
+    var dir = image ? "." : '"${MEDREF_DATA:-${DSH_HOME:-$HOME/.dsh}/med-e1}"';
+    return "hf download " + state.site.dataset + " --repo-type dataset --local-dir " + dir + " \\";
+  }
+
+  function downloadCommand(paths) {
+    return downloadPrefix() + "\n  " + paths.join(" \\\n  ");
+  }
+
+  // The Install section only reads the current plugin's own manifest.
+  function pluginBlob(plugin) {
+    var file = plugin.service_image || (plugin.source && plugin.source.pack);
+    if (!file) { return null; }
+    var path = "blobs/" + file.sha256 + (plugin.service_image ? ".tar.zst" : ".sqlite");
+    return {
+      path: path, bytes: file.size, size: mb(file.size),
+      type: plugin.service_image ? "Docker (.tar.zst)" : "SQLite",
+      url: datasetUrl() + "/resolve/main/" + path,
+      directory: plugin.service_image ? "blobs/" : "~/.dsh/med-e1/blobs/",
+      words: downloadPrefix(plugin.service_image).match(/\S+ */g)
+    };
+  }
+
+  function imageSetup() {
+    var plugin = byId("uptodate"), image = plugin.service_image;
+    var path = pluginBlob(plugin).path;
+    return {
+      imageCommand: [
+        'echo "' + image.sha256 + '  ' + path + '" | shasum -a 256 -c - &&',
+        'docker load -i ' + path + ' &&',
+        'docker run --rm -d --name med-e1-utd -p 127.0.0.1:8000:8000 \\',
+        '  --mount "type=bind,src=$PWD/plugins/uptodate/server,dst=/med-e1,readonly" \\',
+        '  uptodate-api:lean python3 /med-e1/launch.py'
+      ].join("\n"),
+      mcpProbe: [
+        'curl -fsS "$UPTODATE_MCP_URL" \\',
+        '  -H "Content-Type: application/json" \\',
+        '  -H "Accept: application/json, text/event-stream" \\',
+        '  -d \'{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\''
+      ].join("\n")
+    };
+  }
+
+  function copyBlocks(host) {
+    host.querySelectorAll("pre > code").forEach(function (code) { addCopy(code.parentNode, code.textContent); });
+  }
+
+  function showExampleDownloads(plugin, ids) {
+    var packs = [];
+    ids.forEach(function (id) {
+      var other = byId(id);
+      if (id === plugin.id || !other.source || !other.source.pack) { return; }
+      packs.push({ id: id, ...pluginBlob(other) });
+    });
+    var host = document.getElementById("downloads");
+    if (!packs.length) { host.replaceChildren(); return; }
+    var total = packs.reduce(function (sum, p) { return sum + p.bytes; }, 0);
+    host.replaceChildren(view("t-downloads", {
+      t: words(), packs: packs, command: downloadCommand(packs.map(function (pack) { return pack.path; })),
+      size: tr("downloadSize", { packs: packs.length, size: mb(total) })
+    }));
+    copyBlocks(host);
+  }
+
+  // Keep the selected sources when the reader follows a dependency or changes language.
+  var selections = new Map();
+  function dataOptions(plugin) {
+    var options = main.querySelector(".data-options");
+    var saved = selections.get(plugin.id);
+    if (options && saved) {
+      options.querySelectorAll("input").forEach(function (box) { box.checked = saved.includes(box.value); });
+      var select = options.querySelector("select");
+      if (select) { select.value = saved.find(function (id) { return plugin.install.choose.includes(id); }); }
+    }
+    function update() {
+      // Source choices affect related downloads and the recorded search.
+      var ids = new Set(plugin.install.plugins);
+      if (options) {
+        var selected = Array.from(options.querySelectorAll("select, input:checked"), function (el) { return el.value; });
+        selections.set(plugin.id, selected);
+        selected.forEach(function (id) { ids.add(id); });
+      }
+      var sources = Array.from(ids);
+      showExampleDownloads(plugin, sources);
+      renderExample(plugin);
+    }
+    if (options) { options.addEventListener("change", update); }
+    update();
+  }
+
+  // Link identifiers in the README overview without rewriting the original text.
+  function enhancePlugin(plugin) {
+    setupInstall(plugin);
+    dataOptions(plugin);
+    var table = main.querySelector(".glance table");
+    if (table) {
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        row.cells[0].setAttribute("role", "rowheader");
+      });
+      table.querySelectorAll("td code").forEach(function (code) {
+        var name = code.textContent, p = byId(name) || state.site.plugins.find(function (p) {
+          return p.tools.some(function (t) { return t.name === name; });
+        });
+        if (!p || p.id === state.route || code.closest("a")) { return; }
+        var a = document.createElement("a");
+        a.href = "#" + p.id;
+        code.replaceWith(a);
+        a.appendChild(code);
+      });
+      table.querySelectorAll("td:last-child").forEach(function (cell) {
+        if (!cell.children.length && /^https?:\/\/[^\s]+$/.test(cell.textContent)) {
+          var a = document.createElement("a");
+          a.href = a.textContent = cell.textContent;
+          cell.replaceChildren(a);
+        }
+      });
+    }
+    var input = document.getElementById("formula-filter");
+    if (!input) { return; }
+    var formulas = main.querySelectorAll("[data-formula]");
+    formulas.forEach(function (item, i) {
+      var f = plugin.formulas[i], body = item.querySelector(".prose");
+      item.addEventListener("toggle", function () {
+        if (!item.open || body.dataset.loaded || body.hasAttribute("aria-busy")) { return; }
+        body.setAttribute("aria-busy", "true");
+        body.lang = state.lang;
+        body.textContent = tr("loading");
+        load(f.path).catch(function () { return null; }).then(function (text) {
+          body.removeAttribute("aria-busy");
+          if (!text) {
+            delete state.cache[f.path];
+            body.textContent = tr("retry");
+            return;
+          }
+          if (!item.isConnected) { return; }
+          body.lang = "en";
+          body.innerHTML = markdown(text.replace(/^#\s+.+$/m, "").trim(), dirname(f.path), 3, "formula-" + f.name + "-");
+          body.dataset.loaded = "1";
+          body.querySelectorAll("pre > code").forEach(function (code) { addCopy(code.parentNode, code.textContent); });
+        });
+      });
+    });
+    input.addEventListener("input", function () {
+      var q = searchText(input.value.trim()), n = 0;
+      formulas.forEach(function (item) {
+        item.hidden = !searchText(item.dataset.formula + " " + item.firstElementChild.textContent).includes(q);
+        if (!item.hidden) { n++; }
+      });
+      document.getElementById("formula-count").textContent = q ? tr("formulaMatches", { n: n, total: formulas.length }) : "";
+    });
+  }
+
+  var selection = { kind: "", query: "" };
+  function filter(groups) {
+    var input = document.getElementById("plugin-filter"), reset = document.getElementById("reset");
+    var buttons = main.querySelectorAll(".kinds button"), status = document.getElementById("matches");
+    var categories = groups.map(function (g) {
+      var heading = document.getElementById(g.id), link = links[targets.indexOf(heading)];
+      return { section: heading.parentNode, link: link, count: heading.querySelector(".count"),
+               tocCount: link.querySelector(".count"), cards: g.cards, items: heading.parentNode.querySelectorAll(".cards > li") };
+    });
+    function update() {
+      var words = searchText(input.value).split(/\s+/).filter(Boolean), shown = 0;
+      selection.query = input.value;
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.kind === selection.kind)); });
+      categories.forEach(function (group) {
+        var n = 0;
+        group.cards.forEach(function (card, i) {
+          var match = (!selection.kind || card.kind === selection.kind) &&
+            words.every(function (word) { return card.search.includes(word); });
+          if (group.items[i].hidden === match) { group.items[i].hidden = !match; }
+          if (match) { n++; }
+        });
+        if (group.section.hidden !== !n) { group.section.hidden = group.link.parentNode.hidden = !n; }
+        if (n && group.count.textContent !== String(n)) { group.count.textContent = group.tocCount.textContent = n; }
+        shown += n;
+      });
+      reset.hidden = !selection.kind && !input.value;
+      status.textContent = reset.hidden ? tr("introLink") : tr("matches", { n: shown, total: state.site.plugins.length });
+      document.getElementById("plugin-none").hidden = shown > 0;
+      scheduleSpy();
+    }
+    input.value = selection.query;
+    input.addEventListener("input", update);
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { selection.kind = b.dataset.kind; update(); });
+    });
+    reset.addEventListener("click", function () {
+      input.value = selection.kind = "";
+      update();
+      input.focus();
+    });
+    if (selection.query || selection.kind) { update(); }
+  }
+
+  // Each rail folds to its round button. As in Claude Code's docs, a window
+  // wide enough shows both, a narrower one the plugins only (the sections
+  // folded), and a phone's menu holds both, unfolded; in the first two,
+  // each stays as the reader leaves it.
+  var OPEN = { wide: { plugins: true, toc: true }, mid: { plugins: true, toc: false } };
+  function mode() { return roomy.matches ? "wide" : sideBySide.matches ? "mid" : "menu"; }
+  function setRail(name, open) {
+    var button = rail[name].querySelector(".fold");
+    rail[name].classList.toggle("folded", !open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.title = tr((open ? "fold" : "show") + (name === "plugins" ? "Plugins" : "Toc"));
+    button.setAttribute("aria-label", button.title);
+  }
+  function applyRails() {
+    if (sideBySide.matches) { setOpen(false); }
+    // Keep visual order and keyboard order aligned in the phone menu.
+    var first = sideBySide.matches ? rail.plugins : rail.toc;
+    if (rails.firstElementChild !== first) { rails.prepend(first); }
+    Object.keys(rail).forEach(function (name) {
+      if (mode() === "menu") { setRail(name, true); return; }
+      var saved = null;
+      try { saved = localStorage.getItem("rail-" + name + "-" + mode()); } catch (e) { saved = null; }
+      setRail(name, saved === null ? OPEN[mode()][name] : saved === "1");
+    });
+  }
+  Object.keys(rail).forEach(function (name) {
+    rail[name].querySelector(".fold").addEventListener("click", function () {
+      var open = rail[name].classList.contains("folded");
+      setRail(name, open);
+      try { localStorage.setItem("rail-" + name + "-" + mode(), open ? "1" : "0"); } catch (e) { /* not kept */ }
+      spy();
+    });
+  });
+  [sideBySide, roomy].forEach(function (query) { if (query.addEventListener) { query.addEventListener("change", applyRails); } });
+  applyRails();
+
+  var moreSections = rail.toc.querySelector(".more-sections");
+  moreSections.addEventListener("click", function () {
+    var expanded = rail.toc.classList.toggle("expanded");
+    moreSections.setAttribute("aria-expanded", String(expanded));
+  });
+
+  function setOpen(open) {
+    rails.classList.toggle("open", open);
+    main.inert = document.getElementById("footer").inert = open;
+    if (open) { rails.scrollTop = 0; }
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  menu.addEventListener("click", function () { setOpen(!rails.classList.contains("open")); });
+  rails.addEventListener("click", function (event) { if (event.target.closest("a")) { setOpen(false); } });
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape" && rails.classList.contains("open")) { setOpen(false); menu.focus(); } });
+  document.addEventListener("click", function (event) {
+    // The section the address already names: no hashchange, so scroll here.
+    var a = event.target.closest('a[href^="#"]');
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) { return; }
+    if (a && a.classList.contains("skip")) { event.preventDefault(); jump(main); return; }
+    if (rails.classList.contains("open") && !event.target.closest("#rails, #menu")) { setOpen(false); }
+    if (a && a.getAttribute("href") === (location.hash || "#")) {
+      var at = where(), target = at.section && document.getElementById(at.section);
+      event.preventDefault();
+      if (target && main.contains(target)) { jump(target); }
+      else { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    }
+  });
+  function scheduleSpy() {
+    if (!pending) { pending = true; window.requestAnimationFrame(spy); }
+  }
+  window.addEventListener("scroll", scheduleSpy, { passive: true });
+  window.addEventListener("resize", spy);
+
+  function fail(title, message) {
+    main.replaceChildren(view("t-error", { title: title, message: message }));
+    toc.replaceChildren();
+    links = [];
+  }
+
+  // The words of the frame (the rails, the footer) in the language chosen.
+  function frameWords() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = tr(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-label]").forEach(function (el) { el.setAttribute("aria-label", tr(el.getAttribute("data-i18n-label"))); });
+    applyRails();
+    var site = state.site;
+    if (!site) { return; }
+    var foot = document.getElementById("side-foot");
+    foot.replaceChildren();
+    var source = document.createElement("a");
+    source.href = site.repo;
+    source.textContent = tr("sourceLink");
+    foot.appendChild(source);
+    if (site.offline) {
+      document.getElementById("footer").textContent = "med-e1 · " + tr("market");
+      return;
+    }
+    document.getElementById("footer").innerHTML = "<p>" + tr("footer", {
+      commit: '<a href="' + esc(site.repo + "/tree/" + site.commit) + '"><code>' + esc(site.commit.slice(0, 12)) + "</code></a>",
+      repo: '<a href="' + esc(site.repo) + '">' + esc(site.repo.replace(/^https:\/\//, "")) + "</a>",
+    }) + "</p>";
+  }
+
+  var picker = document.getElementById("lang");
+  state.lang = firstLang();
+  try {
+    var address = new URL(location.href);
+    if (/^zh/i.test(address.searchParams.get("lang") || "")) {
+      address.searchParams.set("lang", "zh-Hans");
+      history.replaceState(null, "", address.href);
+    }
+    if (/^zh/i.test(localStorage.getItem("lang") || "")) { localStorage.setItem("lang", "zh-Hans"); }
+  } catch (e) { /* File previews can disable local storage. */ }
+  picker.value = state.lang;
+  picker.addEventListener("change", function () {
+    if (!sideBySide.matches) { setOpen(false); menu.focus(); }
+    state.lang = picker.value in WORDS ? picker.value : "en";
+    try { localStorage.setItem("lang", state.lang); } catch (e) { /* not kept */ }
+    try {
+      var address = new URL(location.href);
+      address.searchParams.set("lang", state.lang);
+      history.replaceState(null, "", address.href);
+    } catch (e) { /* the address keeps its language */ }
+    frameWords();
+    if (state.site) { state.route = null; go(); }
+  });
+  frameWords();
+
+  loadJSON("site.json").then(function (site) {
+    if (!site) {
+      fail(tr("errServer"), tr("errServerMessage"));
+      return;
+    }
+    state.site = site;
+    site.plugins.forEach(function (x) { state.names[x.path] = x.id; state.names[x.readme] = x.id; });
+    state.names["README.md"] = "";
+    document.querySelectorAll("[data-brand]").forEach(function (a) { a.textContent = site.name; });
+    document.title = site.name;
+    frameWords();
+    window.addEventListener("hashchange", go);
+    go();
+  });
+})();
+</script>
+</body>
+</html>

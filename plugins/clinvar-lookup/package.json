@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/clinvar-lookup",
+  "version": "1.0.0",
+  "description": "Look up the ClinVar classification of a germline variant or a gene.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/clinvar-lookup"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/clinvar-lookup",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

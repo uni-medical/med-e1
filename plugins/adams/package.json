@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/adams",
+  "version": "1.0.0",
+  "description": "Adams and Victor's Principles of Neurology, 12th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/adams"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/adams",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

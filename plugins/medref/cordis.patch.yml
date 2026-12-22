@@ -1,0 +1,5 @@
+# medref: the reference service.  No tool of its own: the tool plugins and the source plugins
+# register with it, and it runs the service they need.
+- insert:
+    - id: medref
+      name: '@med-e1/medref'

@@ -1,0 +1,31 @@
+{
+  "id": "campbell-ortho",
+  "package": "@med-e1/campbell-ortho",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Campbell's Operative Orthopaedics, 14th edition (Elsevier)",
+  "version": "14th edition, 2027",
+  "license": "Copyright Elsevier (2027)",
+  "url": "https://www.clinicalkey.com/dura/browse/bookChapter/3-s2.0-C20190004315",
+  "holds": "95 documents in 9,043 sections (14.6 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 95,
+    "sections": 9043,
+    "characters": 14551361,
+    "kinds": {
+      "textbook": 95
+    }
+  },
+  "pack": {
+    "file": "campbell-ortho.sqlite",
+    "sha256": "7c83ba684d83e9be409e5c6db67310af22e0f6e8b87b7504ea2620613a7ec5ec",
+    "size": 19181568
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "kdigo",
+  "package": "@med-e1/kdigo",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "KDIGO clinical practice guidelines (Kidney Disease: Improving Global Outcomes)",
+  "version": "guidelines current 2026-11-24",
+  "license": "Copyright KDIGO; guidelines distributed openly as PDFs for clinical use",
+  "url": "https://kdigo.org/guidelines/",
+  "holds": "91 documents in 9,592 sections (9.7 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 91,
+    "sections": 9592,
+    "characters": 9675093,
+    "kinds": {
+      "guideline": 91
+    }
+  },
+  "pack": {
+    "file": "kdigo.sqlite",
+    "sha256": "f0fc220ee3dcebd6e8204769cbd2df66ca195eb80288b46c5fb20d2f50addd41",
+    "size": 13959168
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

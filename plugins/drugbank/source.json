@@ -1,0 +1,32 @@
+{
+  "id": "drugbank",
+  "package": "@med-e1/drugbank",
+  "kind": "source",
+  "type": "drug",
+  "type_title": "Drug information",
+  "title": "DrugBank full database (DrugBank)",
+  "version": "5.1, exported 2026-03-05",
+  "license": "CC BY-NC 4.0 academic licence (non-commercial use only)",
+  "url": "https://go.drugbank.com/releases/latest",
+  "holds": "19,842 documents in 100,758 sections (88.4 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference",
+    "drug_profile"
+  ],
+  "counts": {
+    "documents": 19842,
+    "sections": 100758,
+    "characters": 88385121,
+    "kinds": {
+      "drug": 19842
+    }
+  },
+  "pack": {
+    "file": "drugbank.sqlite",
+    "sha256": "a10d94efe085f30cc8650a1fb209edee9ff2f6669f62190d92ea1ca38addd650",
+    "size": 109830144
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

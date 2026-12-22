@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/merck",
+  "version": "1.0.0",
+  "description": "Merck Manual, Professional Version (Merck & Co.): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/merck"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/merck",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

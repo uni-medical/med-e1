@@ -1,0 +1,18 @@
+{
+  "id": "europepmc",
+  "package": "@med-e1/europepmc",
+  "kind": "source",
+  "type": "literature",
+  "type_title": "Biomedical literature (live)",
+  "title": "Europe PMC",
+  "version": "live (Europe PMC REST API)",
+  "license": "each record's and article's own terms",
+  "url": "https://europepmc.org",
+  "holds": "queried at call time: the second literature source and open full texts",
+  "reached_through": [
+    "pubmed_search"
+  ],
+  "pack": null,
+  "code": "server/europepmc.py",
+  "data_distribution": "none (live service or local file)"
+}

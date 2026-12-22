@@ -1,0 +1,31 @@
+{
+  "id": "neligan",
+  "package": "@med-e1/neligan",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Plastic Surgery, 5th edition (Neligan, Elsevier), six volumes",
+  "version": "5th edition, 2024, 271 chapters indexed; the 8 short editor perspectives are not",
+  "license": "Copyright Elsevier (2024)",
+  "url": "https://www.clinicalkey.com/dura/browse/bookChapter/3-s2.0-C20200011059",
+  "holds": "271 documents in 8,747 sections (15.2 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 271,
+    "sections": 8747,
+    "characters": 15206703,
+    "kinds": {
+      "textbook": 271
+    }
+  },
+  "pack": {
+    "file": "neligan.sqlite",
+    "sha256": "4312358e56e9448fa651037c06be1aef85a13b146c570a82c40b0bcc717f0211",
+    "size": 20221952
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

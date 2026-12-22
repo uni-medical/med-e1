@@ -1,0 +1,31 @@
+{
+  "id": "aaos",
+  "package": "@med-e1/aaos",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "AAOS (American Academy of Orthopaedic Surgeons) clinical practice guidelines and appropriate use criteria",
+  "version": "30 clinical practice guidelines (22 AAOS, 8 endorsed) and 23 appropriate use criteria (22 AAOS, 1 endorsed), as of 2026-12-03",
+  "license": "Copyright American Academy of Orthopaedic Surgeons, or the endorsing society for the endorsed documents; the AAOS-hosted PDFs are free to read on aaos.org and orthoguidelines.org",
+  "url": "https://www.orthoguidelines.org/ ; https://www.aaos.org/quality/",
+  "holds": "53 documents in 10,621 sections (8.4 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 53,
+    "sections": 10621,
+    "characters": 8352465,
+    "kinds": {
+      "guideline": 53
+    }
+  },
+  "pack": {
+    "file": "aaos.sqlite",
+    "sha256": "39a611ebe452363c44c9a8e1ad9336cc78880b2b2932d698f7859988904a7c28",
+    "size": 11771904
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

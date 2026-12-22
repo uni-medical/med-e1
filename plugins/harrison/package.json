@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/harrison",
+  "version": "1.0.0",
+  "description": "Harrison's Principles of Internal Medicine, 22nd edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/harrison"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/harrison",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

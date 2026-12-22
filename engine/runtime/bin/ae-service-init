@@ -1,0 +1,24 @@
+#!/bin/sh
+# ae-service-init: the entrypoint of a service container, under docker's --init. The image carries the engine's
+# layer (runtime/layer/install.sh). As root:
+#   1. keeps the image's environment for ssh sessions (ae-shell reads /etc/ae-env), without anything that looks
+#      like a key;
+#   2. writes /etc/hosts from /opt/ae-conf/hosts (the engine rewrites that file when the cluster changes);
+#   3. closes /raw_resources (the raw resources the engine mounted for this service's plugin) to everyone but root:
+#      a session that logs in here must not read a key the service uses, whatever the key file's own mode is;
+#   4. starts the sshd on port 22 (keys only);
+#   5. stays (its pid in /run/ae-keepalive.pid: ae-service-step ends every other process at each step).
+# The service itself is started by its run_service.sh, which ae-service-step runs at every step.
+set -u
+export -p | grep -vE '^export (HOME|HOSTNAME|PWD|OLDPWD|SHLVL|USER|LOGNAME|TERM|_)=' \
+  | grep -vE '^export [A-Za-z0-9_]*(API_KEY|TOKEN|SECRET|PASSWORD)[A-Za-z0-9_]*=' > /etc/ae-env 2>/dev/null || true
+chmod 644 /etc/ae-env 2>/dev/null || true
+REAL=/bin/sh; [ -x /bin/bash ] && REAL=/bin/bash
+echo "$REAL" > /etc/ae-real-shell
+[ -r /opt/ae-conf/hosts ] && cat /opt/ae-conf/hosts > /etc/hosts 2>/dev/null
+[ -d /raw_resources ] && chmod 700 /raw_resources
+mkdir -p /etc/dropbear /var/log
+/opt/ae-layer/dropbear -R -s -p 22 -P /run/ae-dropbear.pid 2>>/var/log/ae-dropbear.log || echo "ae-service-init: the sshd failed to start" >&2
+echo $$ > /run/ae-keepalive.pid
+touch /run/ae-ready
+while :; do sleep 3600 & wait $! 2>/dev/null; done

@@ -1,0 +1,4 @@
+# medical-calculator: one tool, `medical_calculator`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: medical-calculator
+      name: '@med-e1/medical-calculator'

@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/mental-health-support-reply",
+  "version": "1.0.0",
+  "description": "For the assistant's next reply in a conversation where the subject is the person's own emotional state, a relationship or family problem, their own mental-health symptom, or a risk to themselves or someone else — including their own calm question about mental health, psychotherapy, a psychological symptom or a way of coping, even when it is framed as a request for information.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/mental-health-support-reply"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/mental-health-support-reply",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "skills",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": "*"
+  }
+}

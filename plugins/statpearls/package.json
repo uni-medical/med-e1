@@ -1,0 +1,27 @@
+{
+  "name": "@med-e1/statpearls",
+  "version": "1.0.0",
+  "description": "StatPearls [Internet] (StatPearls Publishing; NCBI Bookshelf): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/statpearls"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/statpearls",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md",
+    "server"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

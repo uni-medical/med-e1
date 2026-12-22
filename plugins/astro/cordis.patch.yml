@@ -1,0 +1,4 @@
+# astro: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: astro
+      name: '@med-e1/astro'

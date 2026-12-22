@@ -1,0 +1,11 @@
+#!/bin/sh
+# ae-shell: the login shell of the cluster's users in a service container. It restores the image's environment for
+# an ssh session (kept by ae-service-init in /etc/ae-env), then becomes the image's own shell with the same
+# arguments. A session's working directory is at the same path here as where it came from:
+#   ssh <service id> "cd <working directory> && <command>"
+[ -r /etc/ae-env ] && . /etc/ae-env
+u=$(id -un 2>/dev/null || echo user)
+export HOME="/home/$u"
+real=$(cat /etc/ae-real-shell 2>/dev/null || echo /bin/sh)
+case "$0" in -*) exec "$real" -l "$@" ;; esac
+exec "$real" "$@"

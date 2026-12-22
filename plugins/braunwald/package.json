@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/braunwald",
+  "version": "1.0.0",
+  "description": "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine, 13th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/braunwald"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/braunwald",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

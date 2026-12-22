@@ -1,0 +1,45 @@
+{
+  "id": "clinvar-lookup",
+  "package": "@med-e1/clinvar-lookup",
+  "kind": "tool",
+  "title": "clinvar_lookup",
+  "summary": "Look up the ClinVar classification of a germline variant or a gene.",
+  "tools": [
+    "clinvar_lookup"
+  ],
+  "needs": [
+    "medref",
+    "clinvar"
+  ],
+  "definitions": [
+    {
+      "name": "clinvar_lookup",
+      "description": "Look up a germline variant or a gene in ClinVar (NCBI), the public archive of submitted variant classifications: one row per GRCh38 variation with the aggregate clinical significance, the review status behind it, the conditions the submitters named, the VariationID/dbSNP id and the cytogenetic location. Use it when a question turns on a specific variant (is this c./p. change pathogenic, benign or uncertain?) or on which conditions a gene's pathogenic variants cause. Pass a gene symbol (HFE), a variant (c.845G>A, p.Cys282Tyr), or a condition; combine gene and variant to narrow. This is a variant archive, not a gene-disease discovery source: for \"which gene causes this disease\" use search_medical_references (source orphanet, statpearls) first. The answer states the review status, because one submitter's classification and an expert-panel classification are not the same evidence; a VUS or a conflicting classification is not a diagnosis.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "gene": {
+            "type": "string",
+            "description": "HGNC gene symbol, e.g. HFE, TMPRSS6, BRCA1"
+          },
+          "variant": {
+            "type": "string",
+            "description": "an HGVS coding or protein change, e.g. c.845G>A or p.Cys282Tyr; a substring match"
+          },
+          "condition": {
+            "type": "string",
+            "description": "a condition or phenotype name to find the genes whose pathogenic variants cause it"
+          },
+          "significance": {
+            "type": "string",
+            "description": "optional filter: pathogenic, benign, uncertain"
+          },
+          "limit": {
+            "type": "number",
+            "description": "number of variants (1-100, default 20)"
+          }
+        }
+      }
+    }
+  ]
+}

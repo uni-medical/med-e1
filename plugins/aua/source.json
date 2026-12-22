@@ -1,0 +1,31 @@
+{
+  "id": "aua",
+  "package": "@med-e1/aua",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "American Urological Association (AUA) clinical practice guidelines",
+  "version": "guidelines as of 2026-11-27",
+  "license": "Copyright American Urological Association; guideline PDFs and web pages as published",
+  "url": "https://www.auanet.org/guidelines-and-quality/guidelines",
+  "holds": "87 documents in 5,760 sections (5.9 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 87,
+    "sections": 5760,
+    "characters": 5927518,
+    "kinds": {
+      "guideline": 87
+    }
+  },
+  "pack": {
+    "file": "aua.sqlite",
+    "sha256": "c73fbf08550041d8a5dde662b24981f5b05dc1b0de155bcf5ac450dfabd4b6f9",
+    "size": 8175616
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

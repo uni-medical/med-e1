@@ -1,0 +1,6 @@
+med-e1
+Copyright 2026 The med-e1 authors
+
+Each data pack keeps its source's terms. See the source plugin's source.json and README.md
+for details. The UpToDate connector contains no clinical content. The separate server image
+is for use only within the subscribing institution's environment. Do not redistribute it.

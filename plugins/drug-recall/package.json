@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/drug-recall",
+  "version": "1.0.0",
+  "description": "The FDA's enforcement records (recalls, withdrawals, safety alerts) for a product.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/drug-recall"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/drug-recall",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "drug-profile",
+  "package": "@med-e1/drug-profile",
+  "kind": "tool",
+  "title": "drug_profile",
+  "summary": "What the drug sources say about a drug, safety first: identity, label, monograph sections.",
+  "tools": [
+    "drug_profile"
+  ],
+  "needs": [
+    "medref",
+    "rxnorm",
+    "drugbank",
+    "dailymed",
+    "ods",
+    "openfda"
+  ],
+  "definitions": [
+    {
+      "name": "drug_profile",
+      "description": "Look up a drug by generic or brand name and return what the sources say about it: its RxNorm identity (RxCUI and ingredient(s), so a brand or combination product resolves), DrugBank pharmacology, mechanism, targets, class/ATC codes, interactions and toxicity, and the FDA label (indications, dosage, contraindications, warnings, adverse reactions, pregnancy) from DailyMed or, when that label is not in the monthly slice, the live openFDA label. Use before advising a drug, dose, interaction or contraindication, and to check a drug family (\"which class is this drug\"). A brand name RxNorm has retired is still resolved to its ingredient and marked obsolete in the identity, so a name a person uses outside the US (Brufen) reaches ibuprofen. A name no monograph or label holds returns the nearest RxNorm names and, when the FDA has one, the product's enforcement record (a recall, withdrawal or safety alert, which is how an unapproved or tainted supplement is identified), never a bare error. A supplement, vitamin, mineral or botanical with no monograph or label is answered from its NIH ODS fact sheet (health-professional page first), with its Efficacy, Safety and Updated date, instead of an unrelated FDA label that merely lists the name. Safety is read first: the answer orders the RxNorm identity, the FDA label and then DrugBank, and within a label it puts contraindications, boxed warning, warnings, interactions and adverse reactions before dose and indications. The answer as a whole stays within max_chars; a section cut at that limit says so, and asking again with `focus` reads the rest of that section. The label is looked up under the RxNorm ingredient and the \"A and B\" form of a combination, so a non-US synonym (diclofenamide) or a brand (Coartem) reaches its label.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "generic or brand drug name"
+          },
+          "focus": {
+            "type": "string",
+            "description": "optional: indications, dosage, contraindications, warnings, interactions, adverse, pregnancy, pharmacology, class, all"
+          },
+          "max_chars": {
+            "type": "number",
+            "description": "maximum characters returned (default 9000)"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  ]
+}

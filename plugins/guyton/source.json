@@ -1,0 +1,31 @@
+{
+  "id": "guyton",
+  "package": "@med-e1/guyton",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Guyton and Hall Textbook of Medical Physiology, 15th edition (Hall & Hall, Elsevier)",
+  "version": "15th edition, 2026",
+  "license": "Copyright Elsevier Inc. (2026)",
+  "url": "https://www.clinicalkey.com/dura/browse/bookChapter/3-s2.0-C20220008424",
+  "holds": "85 documents in 3,675 sections (4.3 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 85,
+    "sections": 3675,
+    "characters": 4308399,
+    "kinds": {
+      "textbook": 85
+    }
+  },
+  "pack": {
+    "file": "guyton.sqlite",
+    "sha256": "9cfe6d74c6e40617fce5e30c281911c93dbf835e7c23b3e90bf2a5e16798a74a",
+    "size": 6209536
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

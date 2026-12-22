@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="172" role="img" aria-labelledby="title description">
+  <title id="title">Two validation cycles in the local demo</title>
+  <desc id="description">The score starts at 0.50. Cycle 1 keeps B at 0.60. Cycle 2 keeps A at 0.60 instead of B at 0.40.</desc>
+  <style>
+    svg { --paper: #F7FBFA; --teal: #106666; --tint: #E1F3EE; --rule: #C3DCD6; --muted: #596A74; --rust: #9B5336; --light: #FCEFE8 }
+    text { font: 600 15px ui-monospace, 'SFMono-Regular', Consolas, monospace; text-anchor: middle; fill: var(--muted) }
+    .track { stroke: var(--teal); stroke-width: 2.5 }
+    .drop { stroke: var(--rust); stroke-width: 1.8; stroke-dasharray: 4 5 }
+    .node rect { width: 70px; height: 34px; rx: 9px; fill: var(--teal) }
+    .node text { fill: white; font-size: 19px }
+    .start rect { fill: var(--tint); stroke: var(--teal) }
+    .start text, .decision text { fill: var(--teal) }
+    .rejected rect { fill: var(--light); stroke: var(--rust) }
+    .rejected text { fill: var(--rust); font-size: 16px }
+    @media (max-width: 395px) {
+      text { font-size: 13px }
+      .node text { font-size: 17px }
+      .rejected text { font-size: 15px }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper: #101F24; --teal: #86D6C6; --tint: #153839; --rule: #355551; --muted: #C2D1D1; --rust: #F4AD8C; --light: #3B2824 }
+      .winner text { fill: #0B2C2B }
+    }
+  </style>
+  <rect x="0.2%" y="1" width="99.6%" height="170" rx="12" fill="var(--paper)" stroke="var(--rule)"/>
+  <g>
+    <text x="16.67%" y="27">cycle 0</text>
+    <text x="50%" y="27">cycle 1</text>
+    <text x="83.33%" y="27">cycle 2</text>
+  </g>
+  <line class="track" x1="16.67%" y1="87" x2="50%" y2="60"/>
+  <line class="track" x1="50%" y1="60" x2="83.33%" y2="60"/>
+  <line class="drop" x1="50%" y1="60" x2="83.33%" y2="115"/>
+  <g class="node start">
+    <rect x="16.67%" y="70" transform="translate(-35 0)"/>
+    <text x="16.67%" y="93">0.50</text>
+  </g>
+  <g class="node winner">
+    <rect x="50%" y="43" transform="translate(-35 0)"/>
+    <text x="50%" y="66">0.60</text>
+    <rect x="83.33%" y="43" transform="translate(-35 0)"/>
+    <text x="83.33%" y="66">0.60</text>
+  </g>
+  <g class="node rejected">
+    <rect x="83.33%" y="98" transform="translate(-35 0)"/>
+    <text x="83.33%" y="120">0.40 ×</text>
+  </g>
+  <text x="16.67%" y="154">start</text>
+  <g class="decision">
+    <text x="50%" y="154">keeps B</text>
+    <text x="83.33%" y="154">keeps A</text>
+  </g>
+</svg>

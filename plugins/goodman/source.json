@@ -1,0 +1,31 @@
+{
+  "id": "goodman",
+  "package": "@med-e1/goodman",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition (McGraw Hill)",
+  "version": "14th edition, 2023",
+  "license": "Copyright McGraw Hill (2023)",
+  "url": "https://accessanesthesiology.mhmedical.com/book.aspx?bookid=3191",
+  "holds": "101 documents in 4,406 sections (9.1 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 101,
+    "sections": 4406,
+    "characters": 9134413,
+    "kinds": {
+      "textbook": 101
+    }
+  },
+  "pack": {
+    "file": "goodman.sqlite",
+    "sha256": "4b40519797dfcf6b1e14fd556a535dbd0acc83099b648d99f913b7fddb57933d",
+    "size": 11780096
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

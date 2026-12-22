@@ -1,0 +1,247 @@
+#!/usr/bin/python3
+"""ae-check [<plugin>...] [--compose] -- check your working tree against what the engine requires of a commit.
+
+The same rules the engine's gate applies to your commit (runtime/lib/aerules.py), before you commit.
+
+A step proposer's:
+  - every plugin (or the ones named): its package and patch, its services (build/Dockerfile, service-image.tar.zst
+    as a blob link, run_service.sh, a complete service.yml), its skills' headers, its raw_resources.yml, every
+    symlink a link to a blob that exists;
+  - no file over 10 MB in git (a large file is a blob: `ae-blob add`);
+  - the evolution records only grew, and every plugin you changed has this step's record
+    (<plugin>/evolutions/<run>/<step>/proposer.md, written by the write_evolution_record tool);
+  - nothing outside the plugins changed, nothing under bundles/; no key of a raw resource is in what you add;
+  - at most one commit on the commit you started from;
+  - with --compose: the dsh profile of a task session composes with your plugins (it takes a minute; the gate
+    always checks it).
+The outer proposer's:
+  - you changed prompt files of the strategy (bundles/evolve-proposer/prompts/*.md) and nothing else; one is left;
+  - your record is there (bundles/evolve-proposer/evolutions/<run>/<cycle>/outer.md, written by the
+    write_evolution_record tool), and each of its modifications names the evolve steps it rests on; no earlier
+    record changed;
+  - nothing of a validation task is in what you added: no passage of one, no name of one; the strategy names no
+    kind of task;
+  - at most one commit on the commit you started from;
+  - with --compose: the prompt files are templates a step proposer's prompt can be made of.
+It prints the problems, one a line; exit code 1 when there are any, else 0. As at the gate, only what your change
+brings in counts: a problem the checkpoint you started from already had is listed apart and is not counted. The hook
+of your clone runs this check (without --compose) when you commit.
+"""
+import argparse
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
+import aebox  # noqa: E402
+import aerules  # noqa: E402
+
+
+def base_of(tree: Path) -> str:
+    base = os.environ.get('AE_BASE') or ''
+    f = tree / '.git/ae-base'
+    if not base and f.is_file():
+        base = f.read_text().strip()
+    return base
+
+
+def run_step_of(tree: Path) -> str:
+    rs = os.environ.get('AE_RUN_STEP') or ''
+    f = tree / '.git/ae-run-step'
+    if not rs and f.is_file():
+        rs = f.read_text().strip()
+    return rs
+
+
+def checkpoint_problems(tree: Path, base: str, has_blob, raw_ids) -> set[str]:
+    """The problems the commit the step started from has by the same rules: they are not this change's."""
+    with tempfile.TemporaryDirectory(prefix='ae-check.') as tmp:
+        arch = subprocess.Popen(['git', '-C', str(tree), 'archive', '--format=tar', base], stdout=subprocess.PIPE)
+        done = subprocess.run(['tar', '-x', '-C', tmp], stdin=arch.stdout, capture_output=True)
+        if arch.wait() != 0 or done.returncode != 0:
+            raise RuntimeError('git archive failed')
+        files = [str(f.relative_to(tmp)) for f in Path(tmp).rglob('*') if f.is_file() and not f.is_symlink()]
+        return set(aerules.check_tree(Path(tmp), has_blob, raw_ids)) | set(big_files(Path(tmp), files))
+
+
+def role_of(tree: Path) -> str:
+    role = os.environ.get('AE_ROLE') or ''
+    f = tree / '.git/ae-role'
+    if not role and f.is_file():
+        role = f.read_text().strip()
+    return role or 'proposer'
+
+
+def kept_files(tree: Path) -> list[str]:
+    """The files a commit of everything would hold: tracked or not ignored."""
+    return [f for f in aebox.git(tree, 'ls-files', '-co', '--exclude-standard', '-z').split('\0')
+            if f and ((tree / f).is_file() or (tree / f).is_symlink())]
+
+
+def big_files(tree: Path, files: list[str]) -> list[str]:
+    res = []
+    for f in files:
+        q = tree / f
+        if q.is_file() and not q.is_symlink() and q.stat().st_size > aerules.GIT_FILE_LIMIT:
+            res.append(f'{f}: {q.stat().st_size >> 20} MB in git: a large file is a blob (`ae-blob add {f}`)')
+    return res
+
+
+def changed_files(tree: Path, base: str, files: list[str]) -> list[str]:
+    """What a commit of everything would change against the commit the step started from."""
+    changed = {f for f in aebox.git(tree, 'diff', '--no-renames', '--name-only', '-z', base).split('\0') if f}
+    tracked_at_base = {f for f in aebox.git(tree, 'ls-tree', '-r', '--name-only', '-z', base).split('\0') if f}
+    return sorted(changed | {f for f in files if f not in tracked_at_base})
+
+
+def record_problems(tree: Path, base: str, files: list[str]) -> list[str]:
+    before = {}
+    for line in aebox.git(tree, 'ls-tree', '-r', '-z', base).split('\0'):
+        meta, _, path = line.partition('\t')
+        if path:
+            before[path] = meta.split()[2]
+    before = aerules.records(before.items())
+    recs = sorted(f for f in files if aerules.RECORD.match(f) and (tree / f).is_file())
+    shas = aebox.git(tree, 'hash-object', '--stdin-paths', stdin='\n'.join(recs) + '\n').split() if recs else []
+    after = dict(zip(recs, shas))
+    run_step = run_step_of(tree)
+    res = aerules.check_records(before, after)
+    if aerules.RUN_STEP.match(run_step):
+        added = {f: (tree / f).read_text(errors='replace') for f in recs if f not in before}
+        changed = changed_files(tree, base, files)
+        res += aerules.step_proposer_reach(changed)
+        res += aerules.check_step_records(changed, added, run_step, base)
+    return res
+
+
+def secret_problems(tree: Path, base: str, files: list[str]) -> list[str]:
+    keys = aerules.raw_secrets(aebox.RAW)
+    if not keys:
+        return []
+    diff = aebox.git(tree, 'diff', '--no-color', '--text', base, check=False)
+    added = [line[1:] for line in diff.split('\n') if line.startswith('+') and not line.startswith('+++')]
+    tracked = {f for f in aebox.git(tree, 'ls-files', '-z').split('\0') if f}
+    for f in files:                                 # files git does not know yet
+        q = tree / f
+        if f not in tracked and q.is_file() and not q.is_symlink() and q.stat().st_size <= 1 << 20:
+            added.append(q.read_text(errors='replace'))
+    return aerules.secret_problems('\n'.join(added), keys)
+
+
+def compose_problems(tree: Path) -> list[str]:
+    res = []
+    with tempfile.TemporaryDirectory(prefix='ae-compose.') as tmp:
+        for role in ('task',):
+            env = {'DSH_HOME': f'{tmp}/{role}', 'npm_config_store_dir': f'{tmp}/pnpm-store', 'HOME': tmp}
+            p = aebox.as_task(tree, ['/opt/ae/bin/ae-profile', role, f'check-{role}', '--check'], env=env,
+                              capture_output=True, text=True, timeout=1800)
+            if p.returncode != 0:
+                res.append(f'the dsh profile of a {role} session does not compose with your plugins (the gate would '
+                           f'refuse the commit):\n' + ((p.stdout or '') + (p.stderr or '')).strip()[-2500:])
+            else:
+                print((p.stdout or '').strip().split('\n')[-1], file=sys.stderr)
+    return res
+
+
+def outer(tree: Path, compose: bool) -> int:
+    """The outer proposer's working tree: the strategy's prompt files and its record, and nothing of the validation."""
+    base, run_cycle = base_of(tree), run_step_of(tree)
+    if not base or not aerules.RUN_CYCLE.match(run_cycle):
+        print('ae-check: this clone does not say which commit it started from, or of which cycle it is', file=sys.stderr)
+        return 2
+    files = kept_files(tree)
+    changed = changed_files(tree, base, files)
+    record = f'{aerules.PROPOSER_BUNDLE}/{aerules.EVOLUTIONS}/{run_cycle}/{aerules.OUTER_RECORD_NAME}'
+    before = {}
+    for line in aebox.git(tree, 'ls-tree', '-r', '-z', base).split('\0'):
+        meta, _, path = line.partition('\t')
+        if path:
+            before[path] = meta.split()[2]
+    recs = sorted(f for f in files if aerules.RECORD.match(f) and (tree / f).is_file())
+    shas = aebox.git(tree, 'hash-object', '--stdin-paths', stdin='\n'.join(recs) + '\n').split() if recs else []
+    added = {f: (tree / f).read_text(errors='replace') for f in recs if f not in before}
+    problems = aerules.check_outer_change(changed, added, run_cycle, base)
+    problems += aerules.check_records(aerules.records(before.items()), dict(zip(recs, shas)))
+    problems += aerules.check_strategy(tree)
+    n = int(aebox.git(tree, 'rev-list', '--count', f'{base}..HEAD').strip() or 0)
+    if n > 1:
+        problems.append(f'{n} commits on top of {base[:12]}: one commit (git reset --soft {base[:12]} && git commit)')
+    # what the change adds to the prompt files: the added lines of the files the checkpoint had, the new files whole
+    prompts = [f for f in changed if f.startswith(aerules.STRATEGY_PROMPTS + '/') and (tree / f).is_file()]
+    diff = aebox.git(tree, 'diff', '--no-color', '--text', base, '--', aerules.STRATEGY_PROMPTS, check=False)
+    text = [line[1:] for line in diff.split('\n') if line.startswith('+') and not line.startswith('+++')]
+    text += [(tree / f).read_text(errors='replace') for f in prompts if f not in before]
+    marks = aerules.validation_marks(Path('/tasks/validate-tasks'), Path('/tasks/evolve-tasks'))
+    problems += aerules.validation_leaks('\n'.join(text), added.get(record, ''), marks)
+    if compose:
+        p = subprocess.run(['/opt/ae/bin/ae-strategy-check', str(tree / aerules.STRATEGY_PROMPTS)], capture_output=True, text=True)
+        if p.returncode != 0:
+            problems += [x for x in ((p.stdout or '') + (p.stderr or '')).strip().split('\n') if x.strip()][-20:]
+    for p in problems:
+        print(p)
+    sys.stdout.flush()
+    print('ae-check: the strategy, ' + (f'{len(problems)} problem(s)' if problems else 'ok')
+          + ('' if compose else ' (its templates not rendered: --compose)'), file=sys.stderr)
+    return 1 if problems else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog='ae-check', description=__doc__.split('\n\n')[0])
+    ap.add_argument('plugins', nargs='*', help='plugin ids or directories (default: every plugin)')
+    ap.add_argument('--compose', action='store_true',
+                    help='also compose the dsh profile of a task session with your plugins (the outer proposer: also '
+                         'render the strategy\'s prompt files)')
+    a = ap.parse_args()
+    tree = aebox.workdir()
+    if role_of(tree) == 'outer':
+        return outer(tree, a.compose)
+    aebox.farm(tree)
+    has_blob, raw_ids = aebox.has_blob(tree), aebox.raw_ids()
+    if a.plugins:
+        problems = []
+        for n in a.plugins:
+            d = aebox.plugin_dir(tree, n)
+            rel = str(d.relative_to(tree))
+            problems += [f'{rel}: {e}' for e in aerules.check_plugin(d, aerules.plugin_id(rel), has_blob, raw_ids)]
+            problems += aerules.check_links(d, tree, has_blob)
+        count = len(a.plugins)
+    else:
+        problems = aerules.check_tree(tree, has_blob, raw_ids)
+        count = len(aerules.plugin_dirs(tree))
+    files = kept_files(tree)
+    problems += big_files(tree, files)
+    base = base_of(tree)
+    had: list[str] = []
+    if base:
+        try:
+            before = checkpoint_problems(tree, base, has_blob, raw_ids)
+            had = [p for p in problems if p in before]
+            problems = [p for p in problems if p not in before]
+        except Exception as e:  # noqa: BLE001
+            print(f'ae-check: the commit you started from could not be checked by itself ({e}): every problem is '
+                  'listed as yours', file=sys.stderr)
+        try:
+            n = int(aebox.git(tree, 'rev-list', '--count', f'{base}..HEAD').strip() or 0)
+            if n > 1:
+                problems.append(f'{n} commits on top of {base[:12]}: a step is one commit (git reset --soft {base[:12]} && git commit)')
+            problems += record_problems(tree, base, files)
+            problems += secret_problems(tree, base, files)
+        except Exception as e:  # noqa: BLE001
+            problems.append(f'the working tree could not be compared with the commit you started from ({base[:12]}): {e}')
+    if a.compose:
+        problems += compose_problems(tree)
+    for p in problems:
+        print(p)
+    sys.stdout.flush()              # (the problems before what is said about them, when both go to one place)
+    if had:
+        print(f'ae-check: {len(had)} problem(s) the checkpoint you started from already had (not counted; repair them '
+              'when you can):\n' + '\n'.join(f'  {p}' for p in had), file=sys.stderr)
+    print(f'ae-check: {count} plugin(s), ' + (f'{len(problems)} problem(s)' if problems else 'ok')
+          + ('' if a.compose else ' (profiles not composed: --compose)'), file=sys.stderr)
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

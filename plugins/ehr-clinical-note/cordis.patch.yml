@@ -1,0 +1,4 @@
+# ehr-clinical-note: one skill, no tools and no service.
+- insert:
+    - id: ehr-clinical-note
+      name: '@med-e1/ehr-clinical-note'

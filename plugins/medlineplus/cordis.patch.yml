@@ -1,0 +1,4 @@
+# medlineplus: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: medlineplus
+      name: '@med-e1/medlineplus'

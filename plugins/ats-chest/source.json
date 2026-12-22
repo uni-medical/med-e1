@@ -1,0 +1,31 @@
+{
+  "id": "ats-chest",
+  "package": "@med-e1/ats-chest",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "ATS (American Thoracic Society) and CHEST (American College of Chest Physicians) pulmonary clinical practice guidelines",
+  "version": "78 full-text guidelines (31 ATS, 46 CHEST, 1 joint ATS/CHEST), 2011-2026, as of 2026-12-04",
+  "license": "Publisher copyright: American Thoracic Society, American College of Chest Physicians and their journals (some guidelines open access); each document keeps its own terms and citation",
+  "url": "https://www.thoracic.org/statements/ ; https://www.chestnet.org/guidelines-and-topic-collections",
+  "holds": "78 documents in 6,606 sections (6.3 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 78,
+    "sections": 6606,
+    "characters": 6322050,
+    "kinds": {
+      "guideline": 78
+    }
+  },
+  "pack": {
+    "file": "ats-chest.sqlite",
+    "sha256": "3563c0ee001c0217ba230f264481145022f529b1f1ea962113a5bdee4eaa8583",
+    "size": 9216000
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

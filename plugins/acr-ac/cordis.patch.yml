@@ -1,0 +1,4 @@
+# acr-ac: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: acr-ac
+      name: '@med-e1/acr-ac'

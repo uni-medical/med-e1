@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "search_medical_references",
+    "description": "Search the offline full-text index of the installed medical reference sources."
+  }
+}

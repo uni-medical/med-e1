@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/cochrane",
+  "version": "1.0.0",
+  "description": "Cochrane Database of Systematic Reviews (Cochrane Library, Wiley): a med-e1 source (systematic reviews).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/cochrane"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/cochrane",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

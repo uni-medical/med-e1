@@ -1,0 +1,31 @@
+{
+  "id": "braunwald",
+  "package": "@med-e1/braunwald",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine, 13th edition (Elsevier)",
+  "version": "13th edition, 2026",
+  "license": "Copyright Elsevier (2026)",
+  "url": "https://www.clinicalkey.com/dura/browse/bookChapter/3-s2.0-C2023101049X",
+  "holds": "99 documents in 5,401 sections (9.7 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 99,
+    "sections": 5401,
+    "characters": 9680505,
+    "kinds": {
+      "textbook": 99
+    }
+  },
+  "pack": {
+    "file": "braunwald.sqlite",
+    "sha256": "087a8249193a5f5ef5081b337c9045b1c2ffb7d76a258d99bc65fd2f83f586c3",
+    "size": 13021184
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

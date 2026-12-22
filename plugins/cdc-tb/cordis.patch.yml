@@ -1,0 +1,4 @@
+# cdc-tb: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: cdc-tb
+      name: '@med-e1/cdc-tb'

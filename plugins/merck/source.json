@@ -1,0 +1,33 @@
+{
+  "id": "merck",
+  "package": "@med-e1/merck",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Merck Manual, Professional Version (Merck & Co.)",
+  "version": "Professional Version, US English, as of 2026-11-28",
+  "license": "Copyright Merck & Co., Inc.; text as published at merckmanuals.com",
+  "url": "https://www.merckmanuals.com/professional",
+  "holds": "4,014 documents in 25,403 sections (28.6 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 4014,
+    "sections": 25403,
+    "characters": 28592316,
+    "kinds": {
+      "topic": 2838,
+      "table": 1010,
+      "calculator": 166
+    }
+  },
+  "pack": {
+    "file": "merck.sqlite",
+    "sha256": "75cd159d608b21bf7655d00741d8ab5a77dbce68db0b6aa2a3857a065ff6e987",
+    "size": 42135552
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

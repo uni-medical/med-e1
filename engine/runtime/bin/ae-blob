@@ -1,0 +1,77 @@
+#!/usr/bin/python3
+"""ae-blob add <path>... -- make large files (or whole directories) blobs.
+
+A file or directory of a plugin in your working tree is moved into <working tree>/blobs/ under the name of its
+content (blobs/<sha256><ext>; a directory: blobs/<sha256>.d) and replaced by a relative symlink to it, which git
+tracks. It stays readable at its path: here, and from the next step on everywhere the plugin is. A blob is never
+changed: to change a large file, write the new one and `ae-blob add` it. When your commit is accepted, the engine
+takes the new blobs it links to into the process's store.
+
+  ae-blob add <path>...     store files or directories, link them in place
+  ae-blob ls [<path>...]    the blob links under the paths (default: the whole tree) and whether they resolve
+  ae-blob sync              make every blob your plugins link to resolvable here (after a checkout or a reset)
+"""
+import os
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
+import aebox  # noqa: E402
+import aerules  # noqa: E402
+
+
+def add(tree: Path, path: Path) -> str:
+    path = Path(os.path.abspath(path))
+    here = tree / aerules.BLOBS
+    if aerules.blob_of(path):
+        return f'{path.relative_to(tree)}: already a blob link ({os.readlink(path)})'
+    if path.is_symlink() or not path.exists():
+        sys.exit(f'{path}: not a file or directory')
+    if tree not in path.parents or here in (path, *path.parents) or aerules.plugin_of(str(path.relative_to(tree))) is None:
+        sys.exit(f'{path}: not a file of a plugin in {tree}')
+    name = aerules.blob_name(path)
+    target = here / name
+    here.mkdir(exist_ok=True)
+    if target.exists() or target.is_symlink() or (aebox.STORE / name).exists():
+        shutil.rmtree(path) if path.is_dir() else path.unlink()        # the same content is a blob already
+        if not target.exists() and not target.is_symlink():
+            target.symlink_to(aebox.STORE / name)
+    else:
+        shutil.move(str(path), str(target))
+    path.symlink_to(aerules.blob_link(path, tree, name))
+    return f'{path.relative_to(tree)} -> {aerules.BLOBS}/{name}'
+
+
+def ls(tree: Path, paths: list[str]) -> None:
+    here = tree / aerules.BLOBS
+    for root in [Path(p) for p in paths] or [tree]:
+        for dirpath, dirnames, filenames in os.walk(root):
+            if Path(dirpath) == here or '.git' in Path(dirpath).parts:
+                dirnames[:] = []
+                continue
+            for n in sorted(dirnames + filenames):
+                p = Path(dirpath) / n
+                name = aerules.blob_of(p)
+                if name:
+                    print(f'{p.resolve().parent.relative_to(tree) / p.name if tree in p.resolve().parents else p}\t{name}\t'
+                          f'{"ok" if (here / name).exists() else "MISSING"}')
+
+
+def main() -> None:
+    if len(sys.argv) < 2 or sys.argv[1] not in ('add', 'ls', 'sync'):
+        sys.exit(__doc__)
+    tree = aebox.workdir()
+    if sys.argv[1] == 'ls':
+        return ls(tree, sys.argv[2:])
+    if sys.argv[1] == 'sync':
+        print(f'{aebox.farm(tree)} blob link(s) added')
+        return
+    if len(sys.argv) < 3:
+        sys.exit('ae-blob add <path>...')
+    for f in sys.argv[2:]:
+        print(add(tree, Path(f)))
+
+
+if __name__ == '__main__':
+    main()

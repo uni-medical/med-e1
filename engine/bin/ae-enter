@@ -1,0 +1,12 @@
+#!/bin/bash
+# ae-enter <box> [command...]: a shell (or a command) in a box of the running cluster, as root, from the host.
+# For a person who looks at a session while it runs: `ae-enter task-2`, `ae-enter proposer`, `ae-enter task-2 ps aux`.
+# A box is named after its user (a task's verify_last runs in <user>-verify, the gate in `gate`).
+set -euo pipefail
+box=${1:?usage: ae-enter <box> [command...]}; shift
+state=${AE_STATE:-/lib/auto-evolving}
+f=$(ls "$state"/clusters/*/boxes/"$box"/init.pid 2>/dev/null | head -1 || true)
+[ -n "$f" ] || { echo "no box $box in a running cluster (boxes: $(ls "$state"/clusters/*/boxes 2>/dev/null | tr '\n' ' '))" >&2; exit 1; }
+[ $# -gt 0 ] || set -- bash
+exec nsenter -t "$(cat "$f")" -m -p -n -u -i -- env -i HOME=/root TERM="${TERM:-xterm}" \
+  PATH=/opt/ae/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin "$@"

@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/get-reference",
+  "version": "1.0.0",
+  "description": "Read a document found by the search, or a PubMed record, section by section.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/get-reference"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/get-reference",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "katzung",
+  "package": "@med-e1/katzung",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Katzung's Basic & Clinical Pharmacology, 16th edition (McGraw Hill)",
+  "version": "16th edition, 2024",
+  "license": "Copyright McGraw Hill (2024)",
+  "url": "https://accessworldmed.mhmedical.com/book.aspx?bookid=3420",
+  "holds": "71 documents in 2,253 sections (5.7 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 71,
+    "sections": 2253,
+    "characters": 5683557,
+    "kinds": {
+      "textbook": 71
+    }
+  },
+  "pack": {
+    "file": "katzung.sqlite",
+    "sha256": "2bb21514a23adcf525a118c594139e80fe90e5e9d6530a46c87ee793c94fad6c",
+    "size": 7176192
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

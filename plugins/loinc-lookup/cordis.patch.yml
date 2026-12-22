@@ -1,0 +1,4 @@
+# loinc-lookup: one tool, `loinc_lookup`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: loinc-lookup
+      name: '@med-e1/loinc-lookup'

@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/clinical-decision",
+  "version": "1.0.0",
+  "description": "For choosing the next step for one patient — which diagnostic test, which treatment, whether to treat, observe, admit or refer now — when the task describes a patient (from a record or a case) and asks for the most appropriate decision.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/clinical-decision"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/clinical-decision",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "skills",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": "*"
+  }
+}

@@ -1,0 +1,9 @@
+# 1. Frame the decision
+
+A decision has a problem, a goal and a small set of findings that bear on it. Write them before weighing options.
+
+- **State the patient's problem** as a working diagnosis or syndrome, with the findings that support it and the dangerous alternative that must not be missed. Do not start from the diagnosis named in the referral: the findings decide which diagnosis the decision is about. *AAMC Core EPAs (2014), EPA 2 (prioritise a differential diagnosis), p. 15; Improving Diagnosis in Health Care (NAM, 2015), the diagnostic process, p. 69.*
+- **State what the decision is for**: cure, control, prevent a complication, relieve a symptom, or establish a diagnosis. A test and a treatment answer different questions, and a treatment chosen before the diagnosis is settled is a different decision. *WHO Guide to Good Prescribing (de Vries et al., WHO, 1994), steps 1-2, p. 19.*
+- **List the findings that change the decision**: age; sex and pregnancy or lactation; renal and hepatic function; comorbidity; allergies and intolerances; every current medicine (the pair with the one you propose is part of the decision); prior treatment and the response to it; and the patient's own goal or preference. A finding that does not bear on this decision stays out of the argument. *AAMC Core EPAs (2014), EPA 3, p. 25, and EPA 4, p. 31 (patient-specific factors); NICE NG197 Shared decision making (2021), p. 11.*
+- **Use the patient's own value**, with its unit and date, whenever the record or case gives one. A missing value that changes the decision is named as missing and sought before the choice is made; do not fill it with a typical value.
+- **If a time-critical diagnosis is possible, the urgent action is the decision.** Name the finding that makes it urgent, the action, and the timeframe. *AAMC Core EPAs (2014), EPA 10, pp. 67-69; NEWS2 (Royal College of Physicians, 2017) for the aggregate physiological score.*

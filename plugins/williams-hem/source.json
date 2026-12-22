@@ -1,0 +1,31 @@
+{
+  "id": "williams-hem",
+  "package": "@med-e1/williams-hem",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Williams Hematology, 11th edition (McGraw Hill)",
+  "version": "11th edition, 2027",
+  "license": "Copyright McGraw Hill (2027)",
+  "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3615",
+  "holds": "143 documents in 5,422 sections (12.5 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 143,
+    "sections": 5422,
+    "characters": 12519554,
+    "kinds": {
+      "textbook": 143
+    }
+  },
+  "pack": {
+    "file": "williams-hem.sqlite",
+    "sha256": "b37e6599b277be3c1cc9db44fb9f1a014f675f9f9b4855256188a84a0a1828b3",
+    "size": 16093184
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

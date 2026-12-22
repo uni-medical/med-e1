@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/search-medical-references",
+  "version": "1.0.0",
+  "description": "Search the offline full-text index of the installed medical reference sources.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/search-medical-references"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/search-medical-references",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

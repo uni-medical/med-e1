@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "medical_calculator",
+    "description": "Compute one of 42 published clinical formulas and scores, with the formula text and its source."
+  }
+}

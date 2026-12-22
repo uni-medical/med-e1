@@ -1,0 +1,27 @@
+{
+  "name": "@med-e1/pubmed",
+  "version": "1.0.0",
+  "description": "PubMed, U.S. National Library of Medicine, with PubMed Central full text and the NCBI Bookshelf: a med-e1 source (biomedical literature (live)).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/pubmed"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/pubmed",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md",
+    "server"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

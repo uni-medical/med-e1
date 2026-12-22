@@ -1,0 +1,31 @@
+{
+  "id": "acgme",
+  "package": "@med-e1/acgme",
+  "kind": "source",
+  "type": "standard",
+  "type_title": "Clinical criteria, professional standards, policy and ethics",
+  "title": "ACGME Common Program Requirements (Accreditation Council for Graduate Medical Education)",
+  "version": "2026",
+  "license": "Copyright ACGME",
+  "url": "https://www.acgme.org/",
+  "holds": "1 documents in 192 sections (0.2 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 1,
+    "sections": 192,
+    "characters": 151395,
+    "kinds": {
+      "policy": 1
+    }
+  },
+  "pack": {
+    "file": "acgme.sqlite",
+    "sha256": "41065392dba48dd959962bc660e894a85cb883f505d1be578d16c4458338e3ec",
+    "size": 208896
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "acg",
+  "package": "@med-e1/acg",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "ACG (American College of Gastroenterology) and AASLD (American Association for the Study of Liver Diseases) clinical guidelines",
+  "version": "ACG 64 and AASLD 39 documents, 2009-2026, as of 2026-11-30",
+  "license": "Publisher copyright (each document's own terms; three are CC BY-NC-ND 4.0), as published in Am J Gastroenterol, Hepatology and Liver Transplantation",
+  "url": "https://gi.org/guidelines/ ; https://www.aasld.org/practice-guidelines",
+  "holds": "103 documents in 10,098 sections (10.0 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 103,
+    "sections": 10098,
+    "characters": 9961964,
+    "kinds": {
+      "guideline": 103
+    }
+  },
+  "pack": {
+    "file": "acg.sqlite",
+    "sha256": "85e308c53395c5e0acc406c58e69805eefc43539cf7a1506a77584e550ed27b2",
+    "size": 14786560
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

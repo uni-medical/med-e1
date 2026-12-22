@@ -1,0 +1,457 @@
+{
+  "id": "uptodate",
+  "package": "@med-e1/uptodate",
+  "kind": "source",
+  "type": "point_of_care",
+  "title": "UpToDate",
+  "tools": [
+    "mcp__utd__utd_calculator",
+    "mcp__utd__utd_check_interactions",
+    "mcp__utd__utd_drug",
+    "mcp__utd__utd_read",
+    "mcp__utd__utd_renal_dose",
+    "mcp__utd__utd_search"
+  ],
+  "mcp_server": "utd",
+  "service_image": {
+    "sha256": "1389ac1d689ea364da0dd2075ded337547f409938e8e048133380f11fc3009cc",
+    "size": 3333793705
+  },
+  "license": "Content under the publisher's licence",
+  "definitions": [
+    {
+      "name": "mcp__utd__utd_calculator",
+      "description": "Search, describe, or run a UpToDate medical calculator.\n\n    action=search:   query -> matching calculator ids/titles\n    action=describe: calculator_id -> input JSON Schema + executable/validated flags\n    action=run:      calculator_id + inputs -> result from the original page JS,\n                     executed in a network-isolated headless Chromium sandbox\n\n    Always call describe before run and fill inputs exactly as the schema asks:\n    radio/select values must be one of the listed labels (a label without its\n    trailing parenthetical, eg 'Male' for 'Male (1)', is also accepted);\n    checkboxes take true/false. Unknown fields, missing required fields and\n    unrecognised option values are rejected; a run that produces no result\n    returns NO_RESULT. Results are reference values only; only validated\n    calculators should be used in clinical workflows.\n    ",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "default": "search",
+            "enum": [
+              "search",
+              "describe",
+              "run"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "calculator_id": {
+            "default": "",
+            "title": "Calculator Id",
+            "type": "string"
+          },
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "inputs": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Inputs"
+          }
+        },
+        "title": "utd_calculatorArguments"
+      }
+    },
+    {
+      "name": "mcp__utd__utd_check_interactions",
+      "description": "Check pairwise drug interactions from UpToDate/Lexicomp monographs.\n\n    Returns verbatim Risk A/B/C/D/X, effect, management, sources and coverage.\n    Both directions are checked and class interactions are matched against the\n    other drug's pharmacologic category. Never returns a 'safe' verdict; an empty\n    result means 'not found in these monographs', not 'no interaction'.\n\n    min_risk: A | B | C | D | X (default C). drugs: 2-20 names (generic or US\n    brand). Unresolved and duplicate inputs are reported in data.unresolved /\n    data.duplicates and in warnings; unresolved drugs were NOT checked.\n    ",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "drugs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Drugs",
+            "type": "array"
+          },
+          "min_risk": {
+            "default": "C",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "X"
+            ],
+            "title": "Min Risk",
+            "type": "string"
+          },
+          "include_class_interactions": {
+            "default": true,
+            "title": "Include Class Interactions",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "drugs"
+        ],
+        "title": "utd_check_interactionsArguments"
+      }
+    },
+    {
+      "name": "mcp__utd__utd_drug",
+      "description": "Read a UpToDate/Lexicomp drug monograph by section.\n\n    Use this for dosing, renal/hepatic adjustment, contraindications, warnings,\n    pregnancy/lactation and labeled indications. Text is returned verbatim; the\n    server never calculates or infers a dose.\n\n    drug: generic name, US brand name (eg Lipitor), exact monograph title, or a\n          topic_id from a previous result's 'candidates'. data.drug.matched_via\n          tells how it was resolved; check warnings for combination products.\n    population: adult | pediatric | patient (patient = lay-language monograph)\n    sections: dosing, renal, hepatic, older_adult, contraindications, warnings,\n              boxed_warning, pregnancy, lactation, indications, brand_names, adverse\n    indication: restricts dosing sections to the matching indication group(s);\n                see sections.<name>.indication_filter for what matched.\n    patient: optional {age_years, weight_kg, scr_mg_dl, crcl_ml_min, egfr_ml_min,\n             dialysis, dialysis_modality}; only used to select a renal band.\n    include_blocks: also return the indented paragraph/table-row structure of each\n                    section (roughly doubles the response size).\n    drug may carry dose/form/salt words ('simvastatin 40 mg tablet',\n    'atorvastatin calcium'); data.drug.interpreted_as shows what was looked up.\n    \n\nsections also accepts the singular and the common synonym (indication, side_effects, adverse_effects, renal_adjustment); an unrecognised section is ignored with a warning instead of failing the call. When no drug monograph exists, the error lists fallback_topics to read with utd_read.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "drug": {
+            "title": "Drug",
+            "type": "string"
+          },
+          "population": {
+            "default": "adult",
+            "title": "Population",
+            "type": "string"
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sections"
+          },
+          "indication": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Indication"
+          },
+          "patient": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Patient"
+          },
+          "include_blocks": {
+            "default": false,
+            "title": "Include Blocks",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "drug"
+        ],
+        "title": "utd_drugArguments"
+      }
+    },
+    {
+      "name": "mcp__utd__utd_read",
+      "description": "Read UpToDate body text as Markdown: a topic outline, a section, or a graphic.\n\n    topic_id only        -> outline: sections (anchor, heading, level, chars),\n                            summary_anchor, graphics (tables/figures) and related topics.\n    topic_id + section   -> that section and its subsections. section may be an\n                            anchor from the outline/search ('H25', 'F58539712'), a\n                            heading ('Summary and recommendations', 'Dosing: Adult'),\n                            'summary', or 'all' for the whole topic.\n    graphic_id           -> a table as a Markdown table, or an image's title/alt\n                            text/footnotes.\n\n    Long text is paged: when truncated=true call again with offset=next_offset.\n    max_chars: 1000-50000 (default 12000, about 3k tokens). Links in the text are\n    tagged [topic N], [topic N#anchor], [section anchor] and [graphic N] so they\n    can be followed with utd_read. Citation numbers are omitted.\n    ",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "topic_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Topic Id"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Section"
+          },
+          "graphic_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Graphic Id"
+          },
+          "max_chars": {
+            "default": 12000,
+            "title": "Max Chars",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "utd_readArguments"
+      }
+    },
+    {
+      "name": "mcp__utd__utd_renal_dose",
+      "description": "Select the renal dosing band(s) for a patient, verbatim from the monograph.\n\n    Requires one of crcl_ml_min, egfr_ml_min, scr_mg_dl/scr_umol_l, or\n    dialysis=true. CrCl and eGFR are never substituted for each other and CrCl\n    is never inferred from SCr: use utd_calculator (Cockcroft-Gault 13496,\n    CKD-EPI 15635) explicitly. Every band carries its context path (eg\n    'Altered kidney function > Oral > Extended release') and the inputs it\n    still needs ('missing'). best_band is set only when exactly one band\n    matches; otherwise ambiguous=true and matched_bands must be reviewed\n    (narrow with 'indication': an indication, formulation or route word, eg\n    'AF', 'immediate release', 'continuation of existing therapy').\n    matched_bands carry full condition details; unknown_bands list what each\n    still needs; all_bands is a compact overview. dose_calculated is always false.\n\n    patient: {age_years, weight_kg, scr_mg_dl|scr_umol_l, crcl_ml_min,\n              egfr_ml_min, dialysis, dialysis_modality}\n    ",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "drug": {
+            "title": "Drug",
+            "type": "string"
+          },
+          "patient": {
+            "$ref": "#/$defs/Patient"
+          },
+          "indication": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Indication"
+          },
+          "population": {
+            "default": "adult",
+            "enum": [
+              "adult",
+              "pediatric"
+            ],
+            "title": "Population",
+            "type": "string"
+          }
+        },
+        "required": [
+          "drug",
+          "patient"
+        ],
+        "$defs": {
+          "Patient": {
+            "additionalProperties": false,
+            "description": "Minimal patient context; never persisted.",
+            "properties": {
+              "age_years": {
+                "anyOf": [
+                  {
+                    "maximum": 130,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Age Years"
+              },
+              "weight_kg": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "maximum": 700,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Weight Kg"
+              },
+              "scr_mg_dl": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "maximum": 40,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Scr Mg Dl"
+              },
+              "scr_umol_l": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "maximum": 3500,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Scr Umol L"
+              },
+              "crcl_ml_min": {
+                "anyOf": [
+                  {
+                    "maximum": 400,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "creatinine clearance, mL/min",
+                "title": "Crcl Ml Min"
+              },
+              "egfr_ml_min": {
+                "anyOf": [
+                  {
+                    "maximum": 400,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "eGFR, mL/min/1.73 m2",
+                "title": "Egfr Ml Min"
+              },
+              "dialysis": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Dialysis"
+              },
+              "dialysis_modality": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "hemodialysis",
+                      "peritoneal",
+                      "crrt",
+                      "pirrt"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "implies dialysis=true",
+                "title": "Dialysis Modality"
+              },
+              "pregnant": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Pregnant"
+              }
+            },
+            "title": "Patient",
+            "type": "object"
+          }
+        },
+        "title": "utd_renal_doseArguments"
+      }
+    },
+    {
+      "name": "mcp__utd__utd_search",
+      "description": "Search UpToDate topics (clinical reviews, drug monographs, guideline links,\n    calculators, patient information) and optionally graphics (tables/algorithms).\n\n    Returns ranked topics with the best-matching sections (anchor, heading path,\n    snippet) and summary_anchor (the topic's 'SUMMARY AND RECOMMENDATIONS'\n    section, when it has one). No body text: call utd_read next.\n\n    query: English clinical question or keywords, eg 'acute migraine treatment\n           adults', 'CAP outpatient antibiotics' (common abbreviations are\n           expanded), a disease, a drug or brand name.\n    kinds: any of clinical, drug, patient, guideline, calculator, graphic.\n           Default: clinical, drug, guideline, calculator (patient-education\n           pages and graphics only when asked for).\n    limit: 1-20 topics (default 8); with 'graphic', up to limit graphics too.\n    ",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "kinds": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "clinical",
+                    "drug",
+                    "patient",
+                    "guideline",
+                    "calculator",
+                    "graphic"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Kinds"
+          },
+          "limit": {
+            "default": 8,
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "utd_searchArguments"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/icd10",
+  "version": "1.0.0",
+  "description": "ICD-10-CM code descriptions (Centers for Medicare & Medicaid Services): a med-e1 source (terminologies, ontologies and code sets).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/icd10"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/icd10",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/python3
+"""ae-as-task <command> [arguments] -- run a command where your working tree is /plugins.
+
+Plugins name their own files by the paths a session has them at (/plugins/<plugin>/assets/...). In your box
+/plugins is the checkpoint you started from; your changes are in your working directory. This runs the command in a
+view where your working tree is bound over /plugins, as a task session of the next step will see it (the blobs your
+plugins link to resolve there too). Inside you are shown as root: it is a namespace of your own, your files stay yours.
+`ae-try` and `ae-check --compose` use it by themselves.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
+import aebox  # noqa: E402
+
+if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'):
+    sys.exit(__doc__)
+tree = aebox.workdir()
+aebox.farm(tree)
+sys.exit(aebox.as_task(tree, sys.argv[1:]).returncode)

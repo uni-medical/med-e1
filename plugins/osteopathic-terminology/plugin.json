@@ -1,0 +1,33 @@
+{
+  "id": "osteopathic-terminology",
+  "package": "@med-e1/osteopathic-terminology",
+  "kind": "tool",
+  "title": "osteopathic_terminology",
+  "summary": "Read the AACOM Glossary of Osteopathic Terminology.",
+  "tools": [
+    "osteopathic_terminology"
+  ],
+  "needs": [
+    "medref",
+    "aacom-glossary"
+  ],
+  "definitions": [
+    {
+      "name": "osteopathic_terminology",
+      "description": "Read the AACOM Glossary of Osteopathic Terminology (Third Edition, 2017), the standard nomenclature for somatic dysfunction, spinal and sacral notation, cranial strain patterns, Fryette type I/II motion, and named OMT techniques (muscle energy, counterstrain, HVLA, myofascial release, BLT, Still, cranial). Use it on an osteopathic item to read the exact definition and findings of the dysfunction or technique before mapping the stem into notation; it returns the term, its definition, the glossary page, and the passages of Savarese OMT Review and Foundations of Osteopathic Medicine that state the motion rule or technique positioning for the same term (each with its edition and page). An item that names an organ or a body region rather than a glossary term (\"pancreas\", \"viscerosomatic level of the stomach\", \"Chapman point\") is answered from those textbooks' own tables, whose row carries the anterior and posterior point or the spinal level; read that row. A query is a term or a few words (\"sacral torsion\", \"left on right\", \"vertical strain\", \"cranial flexion\", \"Fryette type II\", \"muscle energy\", \"Chapman pancreas\"). Omit the query to list terms. The glossary is the nomenclature standard; the textbooks state the technique, and neither overrides the other on its own subject.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "a term or a few words, e.g. \"sacral torsion\", \"left on right\", \"vertical strain\", \"cranial flexion\", \"Fryette type II\"; omit to list terms"
+          },
+          "limit": {
+            "type": "number",
+            "description": "number of entries (1-15, default 6)"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "pubmed_search",
+    "description": "Search the biomedical literature live: PubMed first, then Europe PMC; open full text when asked."
+  }
+}

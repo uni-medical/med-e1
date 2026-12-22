@@ -1,0 +1,23 @@
+{
+  "id": "loinc",
+  "package": "@med-e1/loinc",
+  "kind": "source",
+  "type": "terminology",
+  "type_title": "Terminologies, ontologies and code sets",
+  "title": "LOINC (Logical Observation Identifiers Names and Codes), Regenstrief Institute",
+  "version": "release 2.83",
+  "license": "LOINC licence 5.8 (Regenstrief Institute): free of charge with a LOINC account, attribution required, redistribution restricted",
+  "url": "https://loinc.org",
+  "holds": "112,405 laboratory terms",
+  "reached_through": [
+    "loinc_lookup"
+  ],
+  "pack": {
+    "file": "loinc.sqlite",
+    "sha256": "34f568a2f65539ab671433a499977494ef30c56b53f6e5a9900dc5b4ef75dba9",
+    "size": 154144768,
+    "env": "MEDREF_LOINC"
+  },
+  "code": "server/loinc.py",
+  "data_distribution": "not in this repository"
+}

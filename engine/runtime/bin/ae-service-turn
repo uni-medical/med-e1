@@ -1,0 +1,30 @@
+#!/bin/sh
+# ae-service-turn <uid>...: run by the engine as root in a plugin service when a cluster user turns to its next
+# task within a step. What that user left in this service goes: its processes (the commands of an ssh session), its
+# files in /tmp, /var/tmp and /dev/shm, its home (the .ssh stays). The service itself and the other users' sessions
+# are not touched.
+set -u
+for u in "$@"; do
+  case "$u" in ''|*[!0-9]*) continue ;; esac
+  [ "$u" -ge 1000 ] || continue
+  for d in /proc/[0-9]*; do
+    owner=$(sed -n 's/^Uid:[[:space:]]*\([0-9]*\).*/\1/p' "$d/status" 2>/dev/null)
+    [ "$owner" = "$u" ] && kill -9 "${d#/proc/}" 2>/dev/null
+  done
+  if command -v find >/dev/null 2>&1; then
+    for d in /tmp /var/tmp /dev/shm; do
+      [ -d "$d" ] && find "$d" -xdev -mindepth 1 -user "$u" -depth -exec rm -rf {} + 2>/dev/null
+    done
+  fi
+  while IFS=: read -r _name _pw id _gid _gecos home _shell; do
+    [ "$id" = "$u" ] || continue
+    case "$home" in /home/*) ;; *) continue ;; esac
+    [ -d "$home" ] || continue
+    for f in "$home"/* "$home"/.[!.]* "$home"/..?*; do
+      [ -e "$f" ] || [ -L "$f" ] || continue
+      [ "${f##*/}" = .ssh ] && continue
+      rm -rf "$f"
+    done
+  done < /etc/passwd
+done
+exit 0

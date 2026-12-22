@@ -1,0 +1,5 @@
+# the blob store: large files by their content, linked from the plugins (a directory, or a link to where it is)
+/blobs
+node_modules/
+__pycache__/
+*.pyc

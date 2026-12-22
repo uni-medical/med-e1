@@ -1,0 +1,27 @@
+{
+  "name": "@med-e1/openfda",
+  "version": "1.0.0",
+  "description": "openFDA, U.S. Food and Drug Administration: a med-e1 source (drug information).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/openfda"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/openfda",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md",
+    "server"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

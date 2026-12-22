@@ -1,0 +1,29 @@
+{
+  "name": "@med-e1/pubmed-search",
+  "version": "1.0.0",
+  "description": "Search the biomedical literature live: PubMed first, then Europe PMC; open full text when asked.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/pubmed-search"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/pubmed-search",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "server",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

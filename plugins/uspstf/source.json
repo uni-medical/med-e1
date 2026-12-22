@@ -1,0 +1,31 @@
+{
+  "id": "uspstf",
+  "package": "@med-e1/uspstf",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "U.S. Preventive Services Task Force (USPSTF) recommendations",
+  "version": "data updated 11/18/2026 12:11:26 EST",
+  "license": "U.S. Government work; quote the recommendation and cite USPSTF",
+  "url": "https://www.uspreventiveservicestaskforce.org/uspstf/",
+  "holds": "142 documents in 401 sections (0.1 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 142,
+    "sections": 401,
+    "characters": 133449,
+    "kinds": {
+      "guideline": 142
+    }
+  },
+  "pack": {
+    "file": "uspstf.sqlite",
+    "sha256": "21c9c098c2dd56e617e0f76d29c36c6794d7c41334036de576d09da1af6932e2",
+    "size": 303104
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

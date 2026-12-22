@@ -1,0 +1,226 @@
+#!/usr/bin/python3
+"""ae-deploy <plugin>[/<service>] [--down] -- run a plugin's services from your working tree in your own docker,
+the way the cluster will run them, so that you can test them before you commit.
+
+For each service of the plugin (back/<service>/, or the one named): its image is loaded from
+service-image.tar.zst and gets the engine's layer (the same script the cluster uses: an sshd, your key); the
+container sees what the cluster's will: its plugin's directory at /plugins/<plugin>/, the blobs, the raw resources
+its plugin declares with mount: true (those you can read), and your working directory at its own path. Then
+run_service.sh runs in it as root, as at every step, and must exit 0.
+
+The service is reached by its id, as it will be in the cluster: http://<plugin id>_<service>:<port>/..., `ssh
+<plugin id>_<service>`. In your box that name now means your deployment and not the cluster's service of the
+checkpoint (`ae-deploy ... --down` gives the name back). `ae-try <plugin>` then lists and calls its tools.
+
+Differences from the cluster: no cpu or memory limit (measure what the service uses, for its service.yml: `docker
+stats --no-stream`); and your docker gives the container's users other ids, so `ssh <service id>` (you are
+service-proposer there) reads your working directory but cannot write it, while `ssh root@<service id>` can.
+"""
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
+import aebox  # noqa: E402
+import aerules  # noqa: E402
+
+RUN_DIR = Path(os.environ.get('XDG_RUNTIME_DIR') or '/tmp')
+STATE = RUN_DIR / 'ae-deploy.json'            # service id -> {ip, forwarder pid}
+LAYER = Path('/opt/ae/layer')
+KEYS = Path('/opt/ae-keys')
+TOOLS = Path('/opt/ae-tools')
+ME = 'proposer'
+
+
+def sh(cmd, check=True, **kw) -> subprocess.CompletedProcess:
+    p = subprocess.run(cmd, text=True, capture_output=True, **kw)
+    if check and p.returncode != 0:
+        sys.exit(f'{" ".join(map(str, cmd))[:300]} failed ({p.returncode}):\n{(p.stdout or "")[-2000:]}{(p.stderr or "")[-3000:]}')
+    return p
+
+
+def docker(*args, check=True, **kw):
+    return sh(['docker', *args], check=check, **kw)
+
+
+def state() -> dict:
+    try:
+        return json.loads(STATE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def save(m: dict) -> None:
+    STATE.write_text(json.dumps(m))
+
+
+def address_of(sid: str) -> str:
+    """127.0.0.<n> of a deployment: an address of its own in this box."""
+    m = state()
+    if sid not in m:
+        used = {v['ip'] for v in m.values()}
+        m[sid] = {'ip': next(f'127.0.0.{i}' for i in range(2, 255) if f'127.0.0.{i}' not in used), 'pid': 0}
+        save(m)
+    return m[sid]['ip']
+
+
+def stop_forward(sid: str) -> None:
+    m = state()
+    pid = (m.get(sid) or {}).get('pid')
+    if pid:
+        try:
+            os.kill(int(pid), 15)
+        except (OSError, ValueError):
+            pass
+        m[sid]['pid'] = 0
+        save(m)
+
+
+def start_forward(sid: str, ip: str, ports: dict[int, int]) -> None:
+    """The deployment's forwarder: <its address>:<port> -> the port docker published it on."""
+    stop_forward(sid)
+    proc = subprocess.Popen(['/opt/ae/bin/ae-forward', *[f'{ip}:{p}=127.0.0.1:{u}' for p, u in ports.items()]],
+                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    m = state()
+    m[sid]['pid'] = proc.pid
+    save(m)
+    first = next(iter(ports))
+    for _ in range(50):
+        try:
+            socket.create_connection((ip, first), timeout=1).close()
+            return
+        except OSError:
+            if proc.poll() is not None:
+                sys.exit(f'{sid}: its forwarder ended ({proc.returncode}): is {ip}:{first} in use?')
+            time.sleep(0.1)
+
+
+def set_hosts(names: dict[str, str]) -> None:
+    """Point names at addresses in /etc/hosts, before the cluster's own entries (the first match counts); an empty
+    address takes a name's entry away. The file is this box's own and yours to write."""
+    lines = [line for line in Path('/etc/hosts').read_text().splitlines() if '# ae-deploy' not in line
+             or not (set(line.split('#')[0].split()[1:]) & set(names))]
+    new = [f'{ip}\t{n}\t# ae-deploy' for n, ip in names.items() if ip]
+    with open('/etc/hosts', 'r+') as f:
+        f.seek(0)
+        f.write('\n'.join(new + lines) + '\n')
+        f.truncate()
+
+
+def image(svc_dir: Path, sid: str) -> str:
+    """The service's image with the engine's layer, in your docker (built once a tar)."""
+    tar = svc_dir / aerules.SERVICE_IMAGE
+    content = aerules.blob_of(tar) or hashlib.sha256(tar.read_bytes()).hexdigest()
+    tag = f'ae-local/{sid}:{content[:12]}'.lower()
+    if docker('image', 'inspect', tag, check=False).returncode == 0:
+        return tag
+    p = sh(['sh', '-c', f'zstd -dc < "{tar}" | docker load'])
+    loaded = [line.split(': ', 1)[1].strip() for line in p.stdout.splitlines() if line.startswith('Loaded image')]
+    if not loaded:
+        sys.exit(f'{tar}: it does not load as a docker image (docker save <image> | zstd):\n{p.stdout}{p.stderr}')
+    with tempfile.TemporaryDirectory() as ctx:
+        c = Path(ctx)
+        shutil.copy(LAYER / 'install.sh', c / 'install.sh')
+        (c / 'users').write_text(f'service-{ME} 2000 {ME}\n')
+        (c / 'keys').mkdir()
+        shutil.copy(KEYS / f'{ME}.pub', c / 'keys' / f'{ME}.pub')
+        shutil.copy(KEYS / f'{ME}.pub', c / 'keys' / 'root.pub')         # here root is you too
+        shutil.copy(TOOLS / 'dropbearmulti', c / 'dropbearmulti')
+        (c / 'version').write_text('ae-deploy\n')
+        (c / 'Dockerfile').write_text(f'FROM {loaded[-1]}\nUSER 0\nCOPY . /tmp/ae-layer/\nRUN ["/bin/sh", "/tmp/ae-layer/install.sh"]\n')
+        docker('build', '-q', '-t', tag, ctx)
+    return tag
+
+
+def deploy(tree: Path, rel: str, pid: str, svc: str) -> tuple[str, str]:
+    d = tree / rel / 'back' / svc
+    conf = aerules.read_service_yml(d / aerules.SERVICE_YML)
+    sid = aerules.service_id(pid, svc)
+    ip = address_of(sid)
+    tag = image(d, sid)
+    name = f'ae-deploy-{sid.replace("_", "-")}'
+    docker('rm', '-f', name, check=False)
+    args = ['run', '-d', '--name', name, '--hostname', sid.replace('_', '-'), '--init', '--user', '0:0',
+            '--entrypoint', '/opt/ae/bin/ae-service-init']
+    n = int(ip.rsplit('.', 1)[1])
+    ports = {p: 20000 + n * 20 + i for i, p in enumerate(sorted(set(conf['ports']) | {22})[:20])}
+    for port, pub in ports.items():
+        args += ['-p', f'127.0.0.1:{pub}:{port}']
+    mounts = [('/opt/ae', '/opt/ae', True), (str(tree / rel), f'/plugins/{rel}', True),
+              (str(tree / aerules.BLOBS), f'/plugins/{aerules.BLOBS}', True), (str(aebox.STORE), str(aebox.STORE), True),
+              (str(tree), str(tree), False)]
+    lacking = []
+    usable = aerules.raw_usable(aebox.RAW)
+    for rid in aerules.mounted_raw(tree / rel):
+        if rid in usable and os.access(usable[rid], os.R_OK | os.X_OK):
+            mounts.append((str(usable[rid]), f'/raw_resources/{rid}', True))
+        else:
+            lacking.append(rid)
+    for src, dst, ro in mounts:
+        args += ['--mount', f'type=bind,source={src},target={dst}' + (',readonly' if ro else '')]
+    for k, v in {**conf['environment'], 'AE_SERVICE_ID': sid, 'AE_SERVICE_DIR': f'/plugins/{rel}/back/{svc}'}.items():
+        args += ['-e', f'{k}={v}']
+    if conf.get('shm_size'):
+        args += ['--shm-size', str(int(conf['shm_size']))]
+    docker(*args, tag)
+    start_forward(sid, ip, ports)
+    for _ in range(120):
+        if docker('exec', name, 'test', '-e', '/run/ae-ready', check=False).returncode == 0:
+            break
+        time.sleep(0.5)
+    if lacking:
+        print(f'{sid}: raw resource(s) not mounted (not usable now, or not readable for you): {", ".join(lacking)}', file=sys.stderr)
+    p = docker('exec', name, '/opt/ae/bin/ae-service-step', check=False)
+    if p.returncode != 0:
+        tail = docker('exec', name, 'tail', '-c', '3000', '/var/log/ae-service.log', check=False).stdout
+        sys.exit(f'{sid}: run_service.sh failed ({p.returncode}):\n{p.stderr[-2000:]}\n{tail}')
+    return sid, ip
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog='ae-deploy', description=__doc__.split('\n\n')[0])
+    ap.add_argument('target', help='<plugin id or directory>[/<service>]')
+    ap.add_argument('--down', action='store_true', help='stop and remove the deployment; the name is the cluster\'s again')
+    a = ap.parse_args()
+    tree = aebox.workdir()
+    aebox.farm(tree)
+    target = a.target.strip('/')
+    if (tree / aerules.rel_of(target)).is_dir() and (tree / aerules.rel_of(target) / 'back').is_dir():
+        rel, only = aerules.rel_of(target), ''
+    else:
+        head, _, only = target.rpartition('/')
+        rel = aerules.rel_of(head)
+    pdir = tree / rel
+    if not pdir.is_dir():
+        sys.exit(f'no plugin {a.target} in {tree} (<plugin>, or <plugin>/<service>)')
+    pid = aerules.plugin_id(rel)
+    services = [only] if only else aerules.service_dirs(pdir)
+    if not services or not all((pdir / 'back' / s).is_dir() for s in services):
+        sys.exit(f'{rel} has no such service (back/<service>/)')
+    if a.down:
+        for svc in services:
+            sid = aerules.service_id(pid, svc)
+            docker('rm', '-f', f'ae-deploy-{sid.replace("_", "-")}', check=False)
+            stop_forward(sid)
+            set_hosts({sid: ''})
+        return
+    problems = [e for svc in services for e in aerules.check_service(pdir / 'back' / svc, aebox.has_blob(tree))]
+    problems += aerules.check_raw_decl(pdir, aebox.raw_ids())
+    if problems:
+        sys.exit(f'{rel} breaks the engine\'s rules (see `ae-check {rel}`):\n  ' + '\n  '.join(problems))
+    up = dict(deploy(tree, rel, pid, svc) for svc in services)
+    set_hosts(up)
+    for sid, ip in up.items():
+        print(f'{sid}\t{ip}\tup: its name is your deployment in this box now')
+
+
+if __name__ == '__main__':
+    main()

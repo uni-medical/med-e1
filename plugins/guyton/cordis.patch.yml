@@ -1,0 +1,4 @@
+# guyton: a source for the medref service; no tool of its own.  It needs the medref plugin.
+- insert:
+    - id: guyton
+      name: '@med-e1/guyton'

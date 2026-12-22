@@ -1,0 +1,31 @@
+{
+  "id": "ama-ethics",
+  "package": "@med-e1/ama-ethics",
+  "kind": "source",
+  "type": "standard",
+  "type_title": "Clinical criteria, professional standards, policy and ethics",
+  "title": "AMA Code of Medical Ethics (American Medical Association)",
+  "version": "current edition, as of 2026-11-27",
+  "license": "Copyright American Medical Association; the code as published at ama-assn.org",
+  "url": "https://www.ama-assn.org/delivering-care/ethics/code-medical-ethics-overview",
+  "holds": "12 documents in 216 sections (0.5 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 12,
+    "sections": 216,
+    "characters": 450222,
+    "kinds": {
+      "policy": 12
+    }
+  },
+  "pack": {
+    "file": "ama-ethics.sqlite",
+    "sha256": "07fe29ebcffcb18e6541c03273422100ae87dcfd56eb214212aabee0910be6bf",
+    "size": 655360
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

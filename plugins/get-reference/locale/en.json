@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "get_reference",
+    "description": "Read a document found by the search, or a PubMed record, section by section."
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-label="插件指南">
+  <title>插件指南</title>
+  <style>
+    svg { color: #FFFFFF }
+    rect { fill: #106666; stroke: #106666 }
+    text { font: 600 16px system-ui, 'Noto Sans CJK SC', sans-serif; fill: currentColor }
+    .short { display: none }
+    @media (max-width: 125px) {
+      .wide { display: none }
+      .short { display: inline }
+      text { font-size: 15px }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #FFFFFF }
+      rect { fill: #106666; stroke: #409992 }
+    }
+  </style>
+  <rect x="0.5%" y="1" width="99%" height="44" rx="9"/>
+  <g class="wide">
+    <g transform="translate(-50 12)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <svg x="50%" width="22" height="22" viewBox="0 0 24 24"><path d="M12 6C9 3.8 6.4 3.7 2.5 4.7v14C6.4 17.7 9 17.8 12 20c3-2.2 5.6-2.3 9.5-1.3v-14C17.6 3.7 15 3.8 12 6Zm0 0v14"/></svg>
+    </g>
+    <text x="50%" y="29" text-anchor="middle" dx="15">插件指南</text>
+  </g>
+  <text class="short" x="50%" y="28" text-anchor="middle">插件指南</text>
+</svg>

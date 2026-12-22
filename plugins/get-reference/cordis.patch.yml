@@ -1,0 +1,4 @@
+# get-reference: one tool, `get_reference`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: get-reference
+      name: '@med-e1/get-reference'

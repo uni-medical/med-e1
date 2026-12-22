@@ -1,0 +1,20 @@
+{
+  "id": "clinical-decision",
+  "package": "@med-e1/clinical-decision",
+  "kind": "skill",
+  "title": "clinical-decision",
+  "summary": "For choosing the next step for one patient — which diagnostic test, which treatment, whether to treat, observe, admit or refer now — when the task describes a patient (from a record or a case) and asks for the most appropriate decision.",
+  "skills": [
+    "clinical-decision"
+  ],
+  "steps": 6,
+  "uses": [
+    "drug_profile",
+    "mcp__utd__utd_check_interactions",
+    "mcp__utd__utd_drug",
+    "mcp__utd__utd_read",
+    "mcp__utd__utd_renal_dose",
+    "mcp__utd__utd_search",
+    "search_medical_references"
+  ]
+}

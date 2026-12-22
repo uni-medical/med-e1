@@ -1,0 +1,27 @@
+{
+  "name": "@med-e1/europepmc",
+  "version": "1.0.0",
+  "description": "Europe PMC: a med-e1 source (biomedical literature (live)).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/europepmc"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/europepmc",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md",
+    "server"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

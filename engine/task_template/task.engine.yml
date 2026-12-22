@@ -1,0 +1,9 @@
+# What the engine sets up for this task's session. Every key is optional; these are the defaults.
+profile: headless        # headless | web (a person does the task in the browser and types /finish)
+allow: []                # the gated programs the session may use: curl wget git pip uv npm docker
+# native_tools: [shell, files, file-search, web, subagents, todo, plan, working-directory, mcp-resources]
+#                        # the dsh native tool groups the session has; left out: all of them, but goal and workflow
+#                        # in a headless session
+# verify_raw_resources: []
+#                        # raw resources verify_last reads (the key of a judge model): read-only at
+#                        # /raw_resources/<id>/ in verify_last's view only

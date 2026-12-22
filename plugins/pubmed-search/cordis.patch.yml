@@ -1,0 +1,4 @@
+# pubmed-search: one tool, `pubmed_search`.  It needs the medref plugin (the service its route runs in).
+- insert:
+    - id: pubmed-search
+      name: '@med-e1/pubmed-search'

@@ -1,0 +1,5 @@
+#!/bin/sh
+# ae-strategy-check <prompts directory>: are the files of the step proposers' strategy templates a step proposer's
+# prompt can be made of? (lib/ae-strategy-check.mjs). The gate runs it on the outer proposer's commit; `ae-check
+# --compose` runs it on the outer proposer's working tree.
+exec node /opt/ae/lib/ae-strategy-check.mjs "$@"

@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/aaos",
+  "version": "1.0.0",
+  "description": "AAOS (American Academy of Orthopaedic Surgeons) clinical practice guidelines and appropriate use criteria: a med-e1 source (guideline libraries of professional societies and public agencies).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/aaos"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/aaos",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "cdc-tb",
+  "package": "@med-e1/cdc-tb",
+  "kind": "source",
+  "type": "guideline",
+  "type_title": "Guideline libraries of professional societies and public agencies",
+  "title": "CDC tuberculosis guidelines (MMWR and CDC web pages)",
+  "version": "library as of 2026-11-27",
+  "license": "U.S. Government work (public domain); CDC asks for attribution",
+  "url": "https://www.cdc.gov/tb/hcp/guidelines/index.html",
+  "holds": "19 documents in 1,628 sections (1.6 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 19,
+    "sections": 1628,
+    "characters": 1635145,
+    "kinds": {
+      "guideline": 19
+    }
+  },
+  "pack": {
+    "file": "cdc-tb.sqlite",
+    "sha256": "b588397dbaced03a9034d5da93cf0deb9bc89d15579f7ad203e2d107d010a86c",
+    "size": 2469888
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

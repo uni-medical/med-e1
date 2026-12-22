@@ -1,0 +1,5 @@
+#!/bin/sh
+# ae-try: list and call a plugin's tools and skills as a task session of the next step would have them, from your
+# working tree (it runs where your working tree is /plugins: ae-as-task). See lib/ae-try.js, or `ae-try --help`.
+case "${1:-}" in ''|-h|--help) exec node /opt/ae/lib/ae-try.js --help ;; esac
+exec /opt/ae/bin/ae-as-task node /opt/ae/lib/ae-try.js "$@"

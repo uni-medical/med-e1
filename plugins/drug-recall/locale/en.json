@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "drug_recall",
+    "description": "The FDA's enforcement records (recalls, withdrawals, safety alerts) for a product."
+  }
+}

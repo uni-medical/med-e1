@@ -1,0 +1,26 @@
+{
+  "name": "@med-e1/neligan",
+  "version": "1.0.0",
+  "description": "Plastic Surgery, 5th edition (Neligan, Elsevier), six volumes: a med-e1 source (textbooks and reference works).",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-medical/med-e1.git",
+    "directory": "plugins/neligan"
+  },
+  "homepage": "https://github.com/uni-medical/med-e1/tree/main/plugins/neligan",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "source.json",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

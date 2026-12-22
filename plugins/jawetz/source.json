@@ -1,0 +1,31 @@
+{
+  "id": "jawetz",
+  "package": "@med-e1/jawetz",
+  "kind": "source",
+  "type": "textbook",
+  "type_title": "Textbooks and reference works",
+  "title": "Jawetz, Melnick & Adelberg's Medical Microbiology, 29th edition (McGraw Hill)",
+  "version": "29th edition, 2026",
+  "license": "Copyright McGraw Hill (2026)",
+  "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3642",
+  "holds": "48 documents in 1,989 sections (3.3 million characters of text)",
+  "reached_through": [
+    "search_medical_references",
+    "get_reference"
+  ],
+  "counts": {
+    "documents": 48,
+    "sections": 1989,
+    "characters": 3279788,
+    "kinds": {
+      "textbook": 48
+    }
+  },
+  "pack": {
+    "file": "jawetz.sqlite",
+    "sha256": "967484ee450ecd9462f59a29fb29ea1ffab33b23abd552c4dae51ee41a7c6a9e",
+    "size": 4362240
+  },
+  "code": null,
+  "data_distribution": "not in this repository"
+}

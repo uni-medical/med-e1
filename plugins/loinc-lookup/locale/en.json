@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "loinc_lookup",
+    "description": "Resolve a laboratory test to its LOINC code, or a code to its term."
+  }
+}
