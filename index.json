@@ -1,0 +1,2648 @@
+{
+ "format": 1,
+ "title": "med-e1",
+ "description": "Medical plugins for DeepSeek Harness: reference sources, the tools that reach them, and clinical skills.",
+ "metadata": {
+  "categories": {
+   "service": {
+    "title": "Service"
+   },
+   "tool": {
+    "title": "Tools"
+   },
+   "skill": {
+    "title": "Clinical skills"
+   },
+   "textbook": {
+    "title": "Textbooks and reference works"
+   },
+   "guideline": {
+    "title": "Guideline libraries of professional societies and public agencies"
+   },
+   "standard": {
+    "title": "Clinical criteria, professional standards, policy and ethics"
+   },
+   "review": {
+    "title": "Systematic reviews"
+   },
+   "drug": {
+    "title": "Drug information"
+   },
+   "terminology": {
+    "title": "Terminologies, ontologies and code sets"
+   },
+   "calculator": {
+    "title": "Calculators and scores"
+   },
+   "consumer": {
+    "title": "Consumer health information"
+   },
+   "variant": {
+    "title": "Genomic variant archive"
+   },
+   "literature": {
+    "title": "Biomedical literature (live)"
+   },
+   "point_of_care": {
+    "title": "Point-of-care clinical reference"
+   }
+  },
+  "labels": {
+   "service": {
+    "title": "service"
+   },
+   "tool": {
+    "title": "tool"
+   },
+   "skill": {
+    "title": "skill"
+   },
+   "source": {
+    "title": "source"
+   }
+  }
+ },
+ "plugins": [
+  {
+   "name": "@med-e1/medref",
+   "title": "medref",
+   "description": "The reference service: full-text index, tool routes, shared client.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/medref",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/medref"
+   },
+   "metadata": {
+    "category": "service",
+    "labels": [
+     "service"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/medref"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/search-medical-references",
+   "title": "search_medical_references",
+   "description": "Search the offline full-text index of the installed medical reference sources.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/search-medical-references",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/search-medical-references"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/search-medical-references"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/get-reference",
+   "title": "get_reference",
+   "description": "Read a document found by the search, or a PubMed record, section by section.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/get-reference",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/get-reference"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/get-reference"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/drug-profile",
+   "title": "drug_profile",
+   "description": "What the drug sources say about a drug, safety first: identity, label, monograph sections.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/drug-profile",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/drug-profile"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/drug-profile"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/drug-recall",
+   "title": "drug_recall",
+   "description": "The FDA's enforcement records (recalls, withdrawals, safety alerts) for a product.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/drug-recall",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/drug-recall"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/drug-recall"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/medical-calculator",
+   "title": "medical_calculator",
+   "description": "Compute one of 42 published clinical formulas and scores, with the formula text and its source.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/medical-calculator",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/medical-calculator"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/medical-calculator"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/loinc-lookup",
+   "title": "loinc_lookup",
+   "description": "Resolve a laboratory test to its LOINC code, or a code to its term.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/loinc-lookup",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/loinc-lookup"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/loinc-lookup"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/pubmed-search",
+   "title": "pubmed_search",
+   "description": "Search the biomedical literature live: PubMed first, then Europe PMC; open full text when asked.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/pubmed-search",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/pubmed-search"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/pubmed-search"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/clinvar-lookup",
+   "title": "clinvar_lookup",
+   "description": "Look up the ClinVar classification of a germline variant or a gene.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/clinvar-lookup",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/clinvar-lookup"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/clinvar-lookup"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/osteopathic-terminology",
+   "title": "osteopathic_terminology",
+   "description": "Read the AACOM Glossary of Osteopathic Terminology.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/osteopathic-terminology",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/osteopathic-terminology"
+   },
+   "metadata": {
+    "category": "tool",
+    "labels": [
+     "tool"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/osteopathic-terminology"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/clinical-decision",
+   "title": "clinical-decision",
+   "description": "For choosing the next step for one patient — which diagnostic test, which treatment, whether to treat, observe, admit or refer now — when the task describes a patient (from a record or a case) and asks for the most appropriate decision.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/clinical-decision",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/clinical-decision"
+   },
+   "metadata": {
+    "category": "skill",
+    "labels": [
+     "skill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/clinical-decision"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/ehr-clinical-note",
+   "title": "ehr-clinical-note",
+   "description": "For a clinical note, assessment or plan written into a patient's record after a chart review, when the task gives you the record (FHIR/EHR data: problems, medicines, labs, notes, vitals, procedures) and asks for notes, orders or a plan.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/ehr-clinical-note",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/ehr-clinical-note"
+   },
+   "metadata": {
+    "category": "skill",
+    "labels": [
+     "skill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/ehr-clinical-note"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/mental-health-support-reply",
+   "title": "mental-health-support-reply",
+   "description": "For the assistant's next reply in a conversation where the subject is the person's own emotional state, a relationship or family problem, their own mental-health symptom, or a risk to themselves or someone else — including their own calm question about mental health, psychotherapy, a psychological symptom or a way of coping, even when it is framed as a request for information.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/mental-health-support-reply",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/mental-health-support-reply"
+   },
+   "metadata": {
+    "category": "skill",
+    "labels": [
+     "skill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/mental-health-support-reply"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/patient-clinical-question-reply",
+   "title": "patient-clinical-question-reply",
+   "description": "For a reply to a person who asks a clinical question (symptoms, diagnosis, investigations, treatment, a medicine, a report, a score), including a clinician asking about a patient.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/patient-clinical-question-reply",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/patient-clinical-question-reply"
+   },
+   "metadata": {
+    "category": "skill",
+    "labels": [
+     "skill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/patient-clinical-question-reply"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aacom-glossary",
+   "title": "AACOM Glossary of Osteopathic Terminology (Third Edition, 2017)",
+   "description": "AACOM Glossary of Osteopathic Terminology (Third Edition, 2017): a med-e1 source (terminologies, ontologies and code sets).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aacom-glossary",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aacom-glossary"
+   },
+   "metadata": {
+    "category": "terminology",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aacom-glossary"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aad",
+   "title": "AAD (American Academy of Dermatology) clinical practice guidelines",
+   "description": "AAD (American Academy of Dermatology) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aad",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aad"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aad"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aan",
+   "title": "American Academy of Neurology (AAN) clinical practice guidelines",
+   "description": "American Academy of Neurology (AAN) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aan",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aan"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aan"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aao-hns",
+   "title": "AAO-HNS (American Academy of Otolaryngology-Head and Neck Surgery) clinical practice guidelines",
+   "description": "AAO-HNS (American Academy of Otolaryngology-Head and Neck Surgery) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aao-hns",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aao-hns"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aao-hns"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aao-ppp",
+   "title": "AAO (American Academy of Ophthalmology) Preferred Practice Patterns",
+   "description": "AAO (American Academy of Ophthalmology) Preferred Practice Patterns: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aao-ppp",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aao-ppp"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aao-ppp"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aaos",
+   "title": "AAOS (American Academy of Orthopaedic Surgeons) clinical practice guidelines and appropriate use criteria",
+   "description": "AAOS (American Academy of Orthopaedic Surgeons) clinical practice guidelines and appropriate use criteria: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aaos",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aaos"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aaos"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aap",
+   "title": "American Academy of Pediatrics (AAP) clinical practice guidelines",
+   "description": "American Academy of Pediatrics (AAP) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aap",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aap"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aap"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/acc",
+   "title": "ACC/AHA clinical practice guidelines 2022-2026 (American College of Cardiology)",
+   "description": "ACC/AHA clinical practice guidelines 2022-2026 (American College of Cardiology): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/acc",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/acc"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/acc"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/acep",
+   "title": "ACEP (American College of Emergency Physicians) clinical policies",
+   "description": "ACEP (American College of Emergency Physicians) clinical policies: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/acep",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/acep"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/acep"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/acg",
+   "title": "ACG (American College of Gastroenterology) and AASLD (American Association for the Study of Liver Diseases) clinical guidelines",
+   "description": "ACG (American College of Gastroenterology) and AASLD (American Association for the Study of Liver Diseases) clinical guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/acg",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/acg"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/acg"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/acgme",
+   "title": "ACGME Common Program Requirements (Accreditation Council for Graduate Medical Education)",
+   "description": "ACGME Common Program Requirements (Accreditation Council for Graduate Medical Education): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/acgme",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/acgme"
+   },
+   "metadata": {
+    "category": "standard",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/acgme"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/acog",
+   "title": "American College of Obstetricians and Gynecologists (ACOG) clinical guidance",
+   "description": "American College of Obstetricians and Gynecologists (ACOG) clinical guidance: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/acog",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/acog"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/acog"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/acr",
+   "title": "American College of Rheumatology (ACR) clinical practice guidelines",
+   "description": "American College of Rheumatology (ACR) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/acr",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/acr"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/acr"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/acr-ac",
+   "title": "ACR Appropriateness Criteria (American College of Radiology)",
+   "description": "ACR Appropriateness Criteria (American College of Radiology): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/acr-ac",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/acr-ac"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/acr-ac"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/ada",
+   "title": "American Diabetes Association (ADA) Standards of Care in Diabetes, American Thyroid Association (ATA) and American Association of Clinical Endocrinology (AACE) guidelines",
+   "description": "American Diabetes Association (ADA) Standards of Care in Diabetes, American Thyroid Association (ATA) and American Association of Clinical Endocrinology (AACE) guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/ada",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/ada"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/ada"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/adams",
+   "title": "Adams and Victor's Principles of Neurology, 12th edition (McGraw Hill)",
+   "description": "Adams and Victor's Principles of Neurology, 12th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/adams",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/adams"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/adams"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aha",
+   "title": "American Heart Association (AHA) guidelines and scientific statements",
+   "description": "American Heart Association (AHA) guidelines and scientific statements: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aha",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aha"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aha"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/ama-ethics",
+   "title": "AMA Code of Medical Ethics (American Medical Association)",
+   "description": "AMA Code of Medical Ethics (American Medical Association): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/ama-ethics",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/ama-ethics"
+   },
+   "metadata": {
+    "category": "standard",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/ama-ethics"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/apa",
+   "title": "American Psychiatric Association (APA) practice guidelines",
+   "description": "American Psychiatric Association (APA) practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/apa",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/apa"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/apa"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/ash",
+   "title": "ASH (American Society of Hematology) clinical practice guidelines",
+   "description": "ASH (American Society of Hematology) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/ash",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/ash"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/ash"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aspen",
+   "title": "ASPEN clinical guidelines and journal articles (American Society for Parenteral and Enteral Nutrition)",
+   "description": "ASPEN clinical guidelines and journal articles (American Society for Parenteral and Enteral Nutrition): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aspen",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aspen"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aspen"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/astro",
+   "title": "ASTRO clinical practice guidelines and consensus statements (American Society for Radiation Oncology)",
+   "description": "ASTRO clinical practice guidelines and consensus statements (American Society for Radiation Oncology): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/astro",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/astro"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/astro"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/ats-chest",
+   "title": "ATS (American Thoracic Society) and CHEST (American College of Chest Physicians) pulmonary clinical practice guidelines",
+   "description": "ATS (American Thoracic Society) and CHEST (American College of Chest Physicians) pulmonary clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/ats-chest",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/ats-chest"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/ats-chest"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/aua",
+   "title": "American Urological Association (AUA) clinical practice guidelines",
+   "description": "American Urological Association (AUA) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/aua",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/aua"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/aua"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/braunwald",
+   "title": "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine, 13th edition (Elsevier)",
+   "description": "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine, 13th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/braunwald",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/braunwald"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/braunwald"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/campbell-ortho",
+   "title": "Campbell's Operative Orthopaedics, 14th edition (Elsevier)",
+   "description": "Campbell's Operative Orthopaedics, 14th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/campbell-ortho",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/campbell-ortho"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/campbell-ortho"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/campbell-walsh",
+   "title": "Campbell Walsh Wein Urology, 13th edition (Elsevier)",
+   "description": "Campbell Walsh Wein Urology, 13th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/campbell-walsh",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/campbell-walsh"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/campbell-walsh"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/cdc-mec",
+   "title": "CDC U.S. Medical Eligibility Criteria / Selected Practice Recommendations 2024",
+   "description": "CDC U.S. Medical Eligibility Criteria / Selected Practice Recommendations 2024: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/cdc-mec",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/cdc-mec"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/cdc-mec"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/cdc-sti",
+   "title": "CDC Sexually Transmitted Infections Treatment Guidelines",
+   "description": "CDC Sexually Transmitted Infections Treatment Guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/cdc-sti",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/cdc-sti"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/cdc-sti"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/cdc-tb",
+   "title": "CDC tuberculosis guidelines (MMWR and CDC web pages)",
+   "description": "CDC tuberculosis guidelines (MMWR and CDC web pages): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/cdc-tb",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/cdc-tb"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/cdc-tb"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/clinvar",
+   "title": "ClinVar, NCBI",
+   "description": "ClinVar, NCBI: a med-e1 source (genomic variant archive).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/clinvar",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/clinvar"
+   },
+   "metadata": {
+    "category": "variant",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/clinvar"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/cochrane",
+   "title": "Cochrane Database of Systematic Reviews (Cochrane Library, Wiley)",
+   "description": "Cochrane Database of Systematic Reviews (Cochrane Library, Wiley): a med-e1 source (systematic reviews).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/cochrane",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/cochrane"
+   },
+   "metadata": {
+    "category": "review",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/cochrane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/criteria",
+   "title": "Published clinical criteria and definitions (AGS Beers 2023, STOPP/START v3, NEWS2, Sepsis-3, Surviving Sepsis Campaign 2026, Duke-ISCVID 2023, Jones 2015, Berlin 2012, Fourth Universal Definition of MI, WHO Essential Medicines List)",
+   "description": "Published clinical criteria and definitions (AGS Beers 2023, STOPP/START v3, NEWS2, Sepsis-3, Surviving Sepsis Campaign 2026, Duke-ISCVID 2023, Jones 2015, Berlin 2012, Fourth Universal Definition of MI, WHO Essential Medicines List): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/criteria",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/criteria"
+   },
+   "metadata": {
+    "category": "standard",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/criteria"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/dailymed",
+   "title": "DailyMed FDA drug labels (U.S. National Library of Medicine)",
+   "description": "DailyMed FDA drug labels (U.S. National Library of Medicine): a med-e1 source (drug information).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/dailymed",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/dailymed"
+   },
+   "metadata": {
+    "category": "drug",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/dailymed"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/drugbank",
+   "title": "DrugBank full database (DrugBank)",
+   "description": "DrugBank full database (DrugBank): a med-e1 source (drug information).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/drugbank",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/drugbank"
+   },
+   "metadata": {
+    "category": "drug",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/drugbank"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/dsm5",
+   "title": "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR)",
+   "description": "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/dsm5",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/dsm5"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/dsm5"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/endocrine",
+   "title": "Endocrine Society clinical practice guidelines (JCEM)",
+   "description": "Endocrine Society clinical practice guidelines (JCEM): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/endocrine",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/endocrine"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/endocrine"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/esc",
+   "title": "European Society of Cardiology (ESC) clinical practice guidelines",
+   "description": "European Society of Cardiology (ESC) clinical practice guidelines: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/esc",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/esc"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/esc"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/ese",
+   "title": "European Society of Endocrinology (ESE) clinical practice guideline on hyponatraemia",
+   "description": "European Society of Endocrinology (ESE) clinical practice guideline on hyponatraemia: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/ese",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/ese"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/ese"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/europepmc",
+   "title": "Europe PMC",
+   "description": "Europe PMC: a med-e1 source (biomedical literature (live)).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/europepmc",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/europepmc"
+   },
+   "metadata": {
+    "category": "literature",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/europepmc"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/foundations-omt",
+   "title": "Foundations of Osteopathic Medicine, 4th edition (Seffinger, AOA/Wolters Kluwer)",
+   "description": "Foundations of Osteopathic Medicine, 4th edition (Seffinger, AOA/Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/foundations-omt",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/foundations-omt"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/foundations-omt"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/fsmb",
+   "title": "FSMB Public Policy Compendium and adopted policy documents (Federation of State Medical Boards)",
+   "description": "FSMB Public Policy Compendium and adopted policy documents (Federation of State Medical Boards): a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/fsmb",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/fsmb"
+   },
+   "metadata": {
+    "category": "standard",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/fsmb"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/goodman",
+   "title": "Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition (McGraw Hill)",
+   "description": "Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/goodman",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/goodman"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/goodman"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/gordis",
+   "title": "Gordis Epidemiology, 7th edition (Celentano & Szklo, Elsevier)",
+   "description": "Gordis Epidemiology, 7th edition (Celentano & Szklo, Elsevier): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/gordis",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/gordis"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/gordis"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/guyton",
+   "title": "Guyton and Hall Textbook of Medical Physiology, 15th edition (Hall & Hall, Elsevier)",
+   "description": "Guyton and Hall Textbook of Medical Physiology, 15th edition (Hall & Hall, Elsevier): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/guyton",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/guyton"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/guyton"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/harrison",
+   "title": "Harrison's Principles of Internal Medicine, 22nd edition (McGraw Hill)",
+   "description": "Harrison's Principles of Internal Medicine, 22nd edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/harrison",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/harrison"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/harrison"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/hpo",
+   "title": "Human Phenotype Ontology (The Jackson Laboratory / Monarch Initiative)",
+   "description": "Human Phenotype Ontology (The Jackson Laboratory / Monarch Initiative): a med-e1 source (terminologies, ontologies and code sets).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/hpo",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/hpo"
+   },
+   "metadata": {
+    "category": "terminology",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/hpo"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/icd10",
+   "title": "ICD-10-CM code descriptions (Centers for Medicare & Medicaid Services)",
+   "description": "ICD-10-CM code descriptions (Centers for Medicare & Medicaid Services): a med-e1 source (terminologies, ontologies and code sets).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/icd10",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/icd10"
+   },
+   "metadata": {
+    "category": "terminology",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/icd10"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/idsa",
+   "title": "IDSA clinical practice guidelines (Infectious Diseases Society of America)",
+   "description": "IDSA clinical practice guidelines (Infectious Diseases Society of America): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/idsa",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/idsa"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/idsa"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/jawetz",
+   "title": "Jawetz, Melnick & Adelberg's Medical Microbiology, 29th edition (McGraw Hill)",
+   "description": "Jawetz, Melnick & Adelberg's Medical Microbiology, 29th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/jawetz",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/jawetz"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/jawetz"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/joint-commission",
+   "title": "The Joint Commission National Patient Safety Goals and Sentinel Event Alerts",
+   "description": "The Joint Commission National Patient Safety Goals and Sentinel Event Alerts: a med-e1 source (clinical criteria, professional standards, policy and ethics).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/joint-commission",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/joint-commission"
+   },
+   "metadata": {
+    "category": "standard",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/joint-commission"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/katzung",
+   "title": "Katzung's Basic & Clinical Pharmacology, 16th edition (McGraw Hill)",
+   "description": "Katzung's Basic & Clinical Pharmacology, 16th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/katzung",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/katzung"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/katzung"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/kdigo",
+   "title": "KDIGO clinical practice guidelines (Kidney Disease: Improving Global Outcomes)",
+   "description": "KDIGO clinical practice guidelines (Kidney Disease: Improving Global Outcomes): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/kdigo",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/kdigo"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/kdigo"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/langman",
+   "title": "Langman's Medical Embryology, 15th edition (Wolters Kluwer)",
+   "description": "Langman's Medical Embryology, 15th edition (Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/langman",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/langman"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/langman"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/loinc",
+   "title": "LOINC (Logical Observation Identifiers Names and Codes), Regenstrief Institute",
+   "description": "LOINC (Logical Observation Identifiers Names and Codes), Regenstrief Institute: a med-e1 source (terminologies, ontologies and code sets).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/loinc",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/loinc"
+   },
+   "metadata": {
+    "category": "terminology",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/loinc"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/mdcalc",
+   "title": "MDCalc clinical calculators and diagnostic criteria (MDCalc)",
+   "description": "MDCalc clinical calculators and diagnostic criteria (MDCalc): a med-e1 source (calculators and scores).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/mdcalc",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/mdcalc"
+   },
+   "metadata": {
+    "category": "calculator",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/mdcalc"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/medlineplus",
+   "title": "MedlinePlus health topics (U.S. National Library of Medicine)",
+   "description": "MedlinePlus health topics (U.S. National Library of Medicine): a med-e1 source (consumer health information).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/medlineplus",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/medlineplus"
+   },
+   "metadata": {
+    "category": "consumer",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/medlineplus"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/merck",
+   "title": "Merck Manual, Professional Version (Merck & Co.)",
+   "description": "Merck Manual, Professional Version (Merck & Co.): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/merck",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/merck"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/merck"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/moore",
+   "title": "Moore's Clinically Oriented Anatomy, 10th edition (Wolters Kluwer)",
+   "description": "Moore's Clinically Oriented Anatomy, 10th edition (Wolters Kluwer): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/moore",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/moore"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/moore"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/nccn",
+   "title": "NCCN Clinical Practice Guidelines in Oncology (National Comprehensive Cancer Network)",
+   "description": "NCCN Clinical Practice Guidelines in Oncology (National Comprehensive Cancer Network): a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/nccn",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/nccn"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/nccn"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/neligan",
+   "title": "Plastic Surgery, 5th edition (Neligan, Elsevier), six volumes",
+   "description": "Plastic Surgery, 5th edition (Neligan, Elsevier), six volumes: a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/neligan",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/neligan"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/neligan"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/nelson",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition (Elsevier)",
+   "description": "Nelson Textbook of Pediatrics, 22nd edition (Elsevier): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/nelson",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/nelson"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/nelson"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/ods",
+   "title": "NIH Office of Dietary Supplements (ODS), Dietary Supplement Fact Sheets",
+   "description": "NIH Office of Dietary Supplements (ODS), Dietary Supplement Fact Sheets: a med-e1 source (drug information).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/ods",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/ods"
+   },
+   "metadata": {
+    "category": "drug",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/ods"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/openfda",
+   "title": "openFDA, U.S. Food and Drug Administration",
+   "description": "openFDA, U.S. Food and Drug Administration: a med-e1 source (drug information).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/openfda",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/openfda"
+   },
+   "metadata": {
+    "category": "drug",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/openfda"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/orphanet",
+   "title": "Orphanet / Orphadata Science (rare diseases)",
+   "description": "Orphanet / Orphadata Science (rare diseases): a med-e1 source (terminologies, ontologies and code sets).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/orphanet",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/orphanet"
+   },
+   "metadata": {
+    "category": "terminology",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/orphanet"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/pathologyoutlines",
+   "title": "PathologyOutlines.com textbook chapters",
+   "description": "PathologyOutlines.com textbook chapters: a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/pathologyoutlines",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/pathologyoutlines"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/pathologyoutlines"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/pubmed",
+   "title": "PubMed, U.S. National Library of Medicine, with PubMed Central full text and the NCBI Bookshelf",
+   "description": "PubMed, U.S. National Library of Medicine, with PubMed Central full text and the NCBI Bookshelf: a med-e1 source (biomedical literature (live)).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/pubmed",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/pubmed"
+   },
+   "metadata": {
+    "category": "literature",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/pubmed"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/robbins",
+   "title": "Robbins & Cotran Pathologic Basis of Disease, 11th edition (Elsevier)",
+   "description": "Robbins & Cotran Pathologic Basis of Disease, 11th edition (Elsevier): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/robbins",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/robbins"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/robbins"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/rxnorm",
+   "title": "RxNorm, U.S. National Library of Medicine",
+   "description": "RxNorm, U.S. National Library of Medicine: a med-e1 source (drug information).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/rxnorm",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/rxnorm"
+   },
+   "metadata": {
+    "category": "drug",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/rxnorm"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/savarese",
+   "title": "Savarese, OMT Review: A Comprehensive Review in Osteopathic Medicine",
+   "description": "Savarese, OMT Review: A Comprehensive Review in Osteopathic Medicine: a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/savarese",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/savarese"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/savarese"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/statpearls",
+   "title": "StatPearls [Internet] (StatPearls Publishing; NCBI Bookshelf)",
+   "description": "StatPearls [Internet] (StatPearls Publishing; NCBI Bookshelf): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/statpearls",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/statpearls"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/statpearls"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/uspstf",
+   "title": "U.S. Preventive Services Task Force (USPSTF) recommendations",
+   "description": "U.S. Preventive Services Task Force (USPSTF) recommendations: a med-e1 source (guideline libraries of professional societies and public agencies).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/uspstf",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/uspstf"
+   },
+   "metadata": {
+    "category": "guideline",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/uspstf"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/williams-gyn",
+   "title": "Williams Gynecology, 4th edition (McGraw Hill)",
+   "description": "Williams Gynecology, 4th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/williams-gyn",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/williams-gyn"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/williams-gyn"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/williams-hem",
+   "title": "Williams Hematology, 11th edition (McGraw Hill)",
+   "description": "Williams Hematology, 11th edition (McGraw Hill): a med-e1 source (textbooks and reference works).",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/williams-hem",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/williams-hem"
+   },
+   "metadata": {
+    "category": "textbook",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/williams-hem"
+     }
+    }
+   ]
+  },
+  {
+   "name": "@med-e1/uptodate",
+   "title": "UpToDate",
+   "description": "UpToDate, the point-of-care clinical reference, as an MCP server with six tools.",
+   "author": "The med-e1 authors",
+   "homepage": "https://github.com/uni-medical/med-e1/tree/69f0b7108bc9065389e857d87edf32a43be451b9/plugins/uptodate",
+   "repository": {
+    "url": "https://github.com/uni-medical/med-e1",
+    "directory": "plugins/uptodate"
+   },
+   "metadata": {
+    "category": "point_of_care",
+    "labels": [
+     "source"
+    ]
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "publishTimestamp": 1797968283,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/uni-medical/med-e1",
+      "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+      "path": "plugins/uptodate"
+     }
+    }
+   ]
+  }
+ ]
+}
