@@ -8,7 +8,7 @@
       font: 600 clamp(10px, 21vw, 12.5px) system-ui, 'Noto Sans CJK SC', sans-serif;
       transform: translateY(39px)
     }
-    @media (min-width: 127px) {
+    @media (min-width: 105px) {
       :root:not(:target) .icon { transform: translate(-44px, 13px) }
       :root:not(:target) text { font-size: 15px; transform: translate(15px, 28.5px) }
     }
