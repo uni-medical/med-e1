@@ -25,8 +25,6 @@
 
 [![Figure 1. Gray bars show the baseline. Hatched green bars show the same model with the plugins. Values next to the bars show the change in points.](.github/assets/benchmarks.png)](.github/assets/benchmarks.png)
 
-[Table 2 in the paper](https://arxiv.org/pdf/2612.35112#page=11) · [Full results and settings](https://uni-medical.github.io/med-e1/#.results) · [Quick start ↓](#quick-start)
-
 Each cell shows **baseline → score with plugins**, followed by the paired gain in points and its standard error in parentheses. Darker green indicates a larger gain within each column.
 
 <a href=".github/assets/benchmark-table.svg">
@@ -330,11 +328,7 @@ Keep `models.yml` and `processes/` local.
 
 ## Contributing
 
-Thank you to [our contributors](https://github.com/uni-medical/med-e1/graphs/contributors) for checking references, improving translations and building new plugins.
-
 [**Contribution guide**](https://uni-medical.github.io/med-e1/?lang=en#contribute) · [Report a problem](https://uni-medical.github.io/med-e1/?lang=en#contribute.problem) · [Suggest a source](https://uni-medical.github.io/med-e1/?lang=en#contribute.source) · [Submit a PR](https://uni-medical.github.io/med-e1/?lang=en#contribute.structure)
-
-[![med-e1 contributors on GitHub](https://contrib.rocks/image?repo=uni-medical/med-e1)](https://github.com/uni-medical/med-e1/graphs/contributors)
 
 <details>
 <summary>Repository layout</summary>

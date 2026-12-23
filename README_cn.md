@@ -25,8 +25,6 @@
 
 [![论文图 1。灰色条为基线，绿色斜纹条为同一模型启用插件后的得分，右侧数字为提升的分数。](.github/assets/benchmarks.png)](.github/assets/benchmarks.png)
 
-[论文表 2](https://arxiv.org/pdf/2612.35112#page=11) · [完整结果与设置](https://uni-medical.github.io/med-e1/?lang=zh-Hans#.results) · [快速开始 ↓](#快速开始)
-
 每格上行是**基线得分 → 启用插件后的得分**，下行是配对分差，括号内为标准误。同一列内，绿色越深，提升越大。
 
 <a href=".github/assets/benchmark-table.svg">
@@ -322,11 +320,7 @@ python3 market/download.py
 
 ## 参与贡献
 
-感谢每一位参与核对资料、改进译文和开发插件的[贡献者](https://github.com/uni-medical/med-e1/graphs/contributors)。
-
 [**阅读贡献指南**](https://uni-medical.github.io/med-e1/?lang=zh-Hans#contribute) · [报告问题](https://uni-medical.github.io/med-e1/?lang=zh-Hans#contribute.problem) · [推荐资料](https://uni-medical.github.io/med-e1/?lang=zh-Hans#contribute.source) · [提交 PR](https://uni-medical.github.io/med-e1/?lang=zh-Hans#contribute.structure)
-
-[![med-e1 的 GitHub 贡献者](https://contrib.rocks/image?repo=uni-medical/med-e1)](https://github.com/uni-medical/med-e1/graphs/contributors)
 
 <details>
 <summary>仓库结构</summary>
