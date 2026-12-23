@@ -370,6 +370,15 @@ Download any required databases or server images separately.
 ## Citation
 
 ```bibtex
+@misc{2026mede1,
+      title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},
+      author={{MED-E1 Contributors}},
+      howpublished={\url{https://github.com/uni-medical/med-e1}},
+      year={2026},
+}
+```
+
+```bibtex
 @misc{xu2026mede1buildingactioninfrastructure,
       title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},
       author={Huihui Xu and Lei Chen and Pengcheng Chen and Yirong Chen and Zhongxing Chen and Ziyang Chen and Ye Du and Qi Duan and Huachen Gao and Shujian Gao and Yun Gu and Xiaolong Hu and Jinhai Huang and Changkai Ji and Yuanfeng Ji and Mingyang Jiang and Jialu Li and Kexin Li and Tianbin Li and Wei Li and Xiaomeng Li and Buwen Liang and Cheng Liang and Wenjian Lin and Xinyao Liu and Sisuo Lyv and Chenglong Ma and Yuanpeng Nie and Rui Ning and Yifan Qi and Xiaoxiao Qin and Zhiwei Shang and Jie Shi and Shanshan Song and Bowen Tan and Cheng Tang and Wenhao Tang and Hongqiu Wang and Shujun Wang and Siqi Wang and Zheng Wang and Jinxuan Xiahou and Xiaobin Xu and Jiangtao Yan and Qiujuan Yan and Mei Yang and Guoli Zhao and Ziyan Huang and Junjun He and Yizhou Yu},
@@ -378,15 +387,6 @@ Download any required databases or server images separately.
       archivePrefix={arXiv},
       primaryClass={cs.AI},
       url={https://arxiv.org/abs/2612.35112},
-}
-```
-
-```bibtex
-@misc{2026mede1,
-      title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},
-      author={{MED-E1 Contributors}},
-      howpublished={\url{https://github.com/uni-medical/med-e1}},
-      year={2026},
 }
 ```
 
