@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="46" id="stacked" role="img" aria-label="English">
+  <title>English</title>
+  <style>
+    svg { color: #106666 }
+    .icon { transform: translate(-10px, 2px) }
+    text {
+      fill: #1C4044;
+      font: 600 clamp(10px, 21vw, 12.5px) system-ui, 'Noto Sans CJK SC', sans-serif;
+      transform: translateY(39px)
+    }
+    @media (min-width: 127px) {
+      :root:not(:target) .icon { transform: translate(-44px, 13px) }
+      :root:not(:target) text { font-size: 15px; transform: translate(15px, 28.5px) }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #76D4C4 }
+      text { fill: #D3F2EF }
+    }
+  </style>
+  <g class="icon" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <svg x="50%" width="20" height="20" viewBox="0 0 24 24" overflow="visible">
+      <circle cx="12" cy="12" r="9.5"/>
+      <ellipse cx="12" cy="12" rx="4.3" ry="9.5"/>
+      <path d="M2.5 12h19"/>
+    </svg>
+  </g>
+  <text x="50%" text-anchor="middle">English</text>
+</svg>

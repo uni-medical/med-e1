@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="46" id="stacked" role="img" aria-label="Paper">
+  <title>Paper</title>
+  <style>
+    svg { color: #106666 }
+    .icon { transform: translate(-10px, 2px) }
+    text {
+      fill: #1C4044;
+      font: 600 clamp(10px, 25vw, 12.5px) system-ui, 'Noto Sans CJK SC', sans-serif;
+      transform: translateY(39px)
+    }
+    :target .divider { display: none }
+    @media (min-width: 94px) {
+      :root:not(:target) .icon { transform: translate(-37.5px, 13px) }
+      :root:not(:target) text { font-size: 15px; transform: translate(15px, 28.5px) }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #76D4C4 }
+      text { fill: #D3F2EF }
+      .divider { stroke: #344D51 }
+    }
+  </style>
+  <path class="divider" d="M.6 11v24" stroke="#CCE0DE"/>
+  <g class="icon" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <svg x="50%" width="20" height="20" viewBox="0 0 24 24" overflow="visible">
+      <path d="M13.5 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8.5z"/>
+      <path d="M13 2.5v5a1.5 1.5 0 0 0 1.5 1.5h5m-11 4h7m-7 4h5"/>
+    </svg>
+  </g>
+  <text x="50%" text-anchor="middle">Paper</text>
+</svg>

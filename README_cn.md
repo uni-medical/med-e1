@@ -1,12 +1,15 @@
-<h1 align="center">
-  <a href="https://uni-medical.github.io/med-e1/">
+<p align="center">
+  <a href="https://uni-medical.github.io/med-e1/?lang=zh-Hans" title="打开 med-e1 官网">
     <img src=".github/assets/med-e1.svg" width="100%" alt="med-e1 — 医疗智能体的行动基础设施">
   </a>
-</h1>
+</p>
 
 <p align="center">
-  <a href="README.md"><strong>English</strong></a>&nbsp;&nbsp;<a href="#安装单个插件">安装</a>&nbsp;&nbsp;<a href="#评测结果"><strong>评测</strong></a>&thinsp;
-  <a href="#演化引擎">引擎</a>&nbsp;&nbsp;<a href="https://arxiv.org/abs/2612.35112">论文</a>&nbsp;&nbsp;<a href="#参与贡献">贡献</a>&nbsp;&nbsp;<a href="#引用">引用</a>
+  <a href="README.md" title="English"><img src=".github/assets/nav/language-cn.svg" width="23%" height="46" alt="English"></a>
+  <a href="#演化引擎" title="了解演化引擎"><img src=".github/assets/nav/engine-cn.svg" width="17%" height="46" alt="引擎"></a>
+  <a href="https://arxiv.org/abs/2612.35112" title="在 arXiv 阅读论文"><img src=".github/assets/nav/paper-cn.svg" width="17%" height="46" alt="论文"></a>
+  <a href="#参与贡献" title="了解如何参与贡献"><img src=".github/assets/nav/contribute-cn.svg" width="19%" height="46" alt="贡献"></a>
+  <a href="#引用" title="复制 BibTeX 引用"><img src=".github/assets/nav/cite-cn.svg" width="17%" height="46" alt="引用"></a>
 </p>
 
 [![med-e1](.github/assets/med-e1-inline.svg)](https://uni-medical.github.io/med-e1/) 为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 提供 [89 个医疗插件](#插件目录)，可用于检索医学文献、核对药品标签和计算临床评分。仓库还包含构建这些插件的[演化引擎](#演化引擎)。
@@ -19,7 +22,7 @@
 
 [![论文图 3。左侧色带的宽度表示每类来源的数量，右侧展示 15 个工具和 4 个临床技能。](.github/assets/library.png)](.github/assets/library.png)
 
-<sup>+</sup> <sub>为遵守部分参考资料的使用条款，论文中的所有任务模型均由我们自行部署并通过 vLLM 提供服务，未通过在线 API 调用。</sub>
+<sub><strong>模型部署</strong> &nbsp;·&nbsp; 为遵守部分参考资料的使用条款，论文中的所有任务模型均由我们自行部署并通过 vLLM 提供服务，未通过在线 API 调用。</sub>
 
 ## 评测结果
 

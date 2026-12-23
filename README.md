@@ -1,12 +1,15 @@
-<h1 align="center">
-  <a href="https://uni-medical.github.io/med-e1/">
+<p align="center">
+  <a href="https://uni-medical.github.io/med-e1/" title="Open the med-e1 website">
     <img src=".github/assets/med-e1.svg" width="100%" alt="med-e1 — Action Infrastructure for Medical Agents">
   </a>
-</h1>
+</p>
 
 <p align="center">
-  <a href="README_cn.md" title="简体中文"><strong>中文</strong></a>&nbsp;&nbsp;<a href="#install-one-plugin">Install</a>&nbsp;&nbsp;<a href="#benchmark-results"><strong>Results</strong></a>&thinsp;
-  <a href="#evolution-engine">Engine</a>&nbsp;&nbsp;<a href="https://arxiv.org/abs/2612.35112">Paper</a>&nbsp;&nbsp;<a href="#contributing">Contribute</a>&nbsp;&nbsp;<a href="#citation">Cite</a>
+  <a href="README_cn.md" title="简体中文"><img src=".github/assets/nav/language.svg" width="15%" height="46" alt="中文"></a>
+  <a href="#evolution-engine" title="Explore the evolution engine"><img src=".github/assets/nav/engine.svg" width="19%" height="46" alt="Engine"></a>
+  <a href="https://arxiv.org/abs/2612.35112" title="Read the paper on arXiv"><img src=".github/assets/nav/paper.svg" width="17%" height="46" alt="Paper"></a>
+  <a href="#contributing" title="How to contribute"><img src=".github/assets/nav/contribute.svg" width="27%" height="46" alt="Contribute"></a>
+  <a href="#citation" title="Copy BibTeX citations"><img src=".github/assets/nav/cite.svg" width="15%" height="46" alt="Cite"></a>
 </p>
 
 [![med-e1](.github/assets/med-e1-inline.svg)](https://uni-medical.github.io/med-e1/) adds [89 medical plugins](#plugins) to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) for literature searches, drug label checks and clinical calculations. The repository includes the [evolution engine](#evolution-engine) that built them.
@@ -19,7 +22,7 @@
 
 [![Figure 3. The width of each ribbon shows how many of the 75 sources belong to that category. The right side groups the 15 tools and 4 clinical skills.](.github/assets/library.png)](.github/assets/library.png)
 
-<sup>+</sup> <sub>To comply with the terms of some of the reference sources, we deployed all task models in the paper ourselves and served them with vLLM, and none was reached through an online API.</sub>
+<sub><strong>Model deployment</strong> &nbsp;·&nbsp; To comply with the terms of some of the reference sources, we deployed all task models in the paper ourselves and served them with vLLM, and none was reached through an online API.</sub>
 
 ## Benchmark results
 
