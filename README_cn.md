@@ -15,9 +15,9 @@
 [![med-e1](.github/assets/med-e1-inline.svg)](https://uni-medical.github.io/med-e1/) 为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 提供 [89 个医疗插件](#插件目录)，可用于检索医学文献、核对药品标签和计算临床评分。仓库还包含构建这些插件的[演化引擎](#演化引擎)。
 
 <p align="center">
-  <a href="https://uni-medical.github.io/med-e1/?lang=zh-Hans#.plugins"><img src=".github/assets/guide-cn.svg" width="32%" height="46" alt="浏览插件指南"></a>
-  <a href="https://uni-medical.github.io/med-e1/?lang=zh-Hans#drugbank.navigator"><img src=".github/assets/demo-cn.svg" width="32%" height="46" alt="逐步体验 DrugBank 检索"></a>
-  <a href="https://huggingface.co/datasets/med-e/med-e1/blob/main/README_cn.md"><img src=".github/assets/data-cn.svg" width="32%" height="46" alt="从 Hugging Face 下载数据包"></a>
+  <a href="https://uni-medical.github.io/med-e1/?lang=zh-Hans#.plugins" title="查找插件并查看安装步骤"><img src=".github/assets/guide-cn.svg" width="32%" height="46" alt="浏览插件指南"></a>
+  <a href="https://uni-medical.github.io/med-e1/?lang=zh-Hans#drugbank.navigator" title="逐步体验 DrugBank 检索"><img src=".github/assets/demo-cn.svg" width="32%" height="46" alt="逐步体验 DrugBank 检索"></a>
+  <a href="https://huggingface.co/datasets/med-e/med-e1/blob/main/README_cn.md" title="在 Hugging Face 下载数据包"><img src=".github/assets/data-cn.svg" width="32%" height="46" alt="从 Hugging Face 下载数据包"></a>
 </p>
 
 [![论文图 3。左侧色带的宽度表示每类来源的数量，右侧展示 15 个工具和 4 个临床技能。](.github/assets/library.png)](.github/assets/library.png)

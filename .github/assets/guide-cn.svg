@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-label="插件指南">
   <title>插件指南</title>
   <style>
-    svg { color: #FFFFFF }
-    rect { fill: #106666; stroke: #106666 }
+    svg { color: #106666 }
+    rect { fill: #E8F5F4; stroke: #B3D8D2 }
     text { font: 600 16px system-ui, 'Noto Sans CJK SC', sans-serif; fill: currentColor }
     .short { display: none }
     @media (max-width: 125px) {
@@ -11,8 +11,8 @@
       text { font-size: 15px }
     }
     @media (prefers-color-scheme: dark) {
-      svg { color: #FFFFFF }
-      rect { fill: #106666; stroke: #409992 }
+      svg { color: #B3E5DC }
+      rect { fill: #132E32; stroke: #33615F }
     }
   </style>
   <rect x="0.5%" y="1" width="99%" height="44" rx="9"/>

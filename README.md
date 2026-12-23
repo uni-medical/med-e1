@@ -15,9 +15,9 @@
 [![med-e1](.github/assets/med-e1-inline.svg)](https://uni-medical.github.io/med-e1/) adds [89 medical plugins](#plugins) to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) for literature searches, drug label checks and clinical calculations. The repository includes the [evolution engine](#evolution-engine) that built them.
 
 <p align="center">
-  <a href="https://uni-medical.github.io/med-e1/#.plugins"><img src=".github/assets/guide.svg" width="32%" height="46" alt="Browse the plugin guide"></a>
-  <a href="https://uni-medical.github.io/med-e1/#drugbank.navigator"><img src=".github/assets/demo.svg" width="32%" height="46" alt="Follow a DrugBank lookup"></a>
-  <a href="https://huggingface.co/datasets/med-e/med-e1"><img src=".github/assets/data.svg" width="32%" height="46" alt="Download data packs from Hugging Face"></a>
+  <a href="https://uni-medical.github.io/med-e1/#.plugins" title="Find a plugin and see how to install it"><img src=".github/assets/guide.svg" width="32%" height="46" alt="Browse the plugin guide"></a>
+  <a href="https://uni-medical.github.io/med-e1/#drugbank.navigator" title="Step through a DrugBank lookup"><img src=".github/assets/demo.svg" width="32%" height="46" alt="Follow a DrugBank lookup"></a>
+  <a href="https://huggingface.co/datasets/med-e/med-e1" title="Download data packs from Hugging Face"><img src=".github/assets/data.svg" width="32%" height="46" alt="Download data packs from Hugging Face"></a>
 </p>
 
 [![Figure 3. The width of each ribbon shows how many of the 75 sources belong to that category. The right side groups the 15 tools and 4 clinical skills.](.github/assets/library.png)](.github/assets/library.png)
