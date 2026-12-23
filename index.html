@@ -639,9 +639,6 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .guide-branches span { font: 600 .85rem/1.6 var(--mono); background: var(--accent-soft); padding: .1rem .5rem; border-radius: .3rem; }
 .guide-branches svg { width: 100%; }
 .guide-timeline > section:last-child { padding-bottom: 0; }
-.guide-bib p { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; margin-bottom: .5rem; }
-.guide-bib a { font-size: .9rem; }
-.guide-bib pre { margin-top: .4rem; }
 .guide-bib pre > code { white-space: pre; overflow-x: auto; min-width: 0; scrollbar-color: var(--muted) var(--code-bg); }
 .guide-bib pre > code:focus-visible { outline-offset: -2px; }
 @container (max-width: 38rem) {
@@ -1174,14 +1171,13 @@ python3 -m http.server 8001 --bind 127.0.0.1 --directory "$out"</code></pre>
 </section>
 </div>
 
-<template v-if="site.citations">
+<template v-if="citations">
 <h2 id="citation">{{ g.cite }}</h2>
-<p class="guide-hint">{{ g.whenToCite }}</p>
 <div class="guide-bib">
-<p><strong id="cite-paper">{{ g.paper }}</strong><a href="https://arxiv.org/abs/2612.35112">arXiv:2612.35112 ↗</a></p>
-<pre><code lang="en" tabindex="0" aria-labelledby="cite-paper">{{ site.citations.paper }}</code></pre>
-<p><strong id="cite-software">{{ g.software }}</strong><a :href="site.repo">uni-medical/med-e1 ↗</a></p>
-<pre><code lang="en" tabindex="0" aria-labelledby="cite-software">{{ site.citations.software }}</code></pre>
+<template v-for="entry in citations">
+<span class="sr" id="cite-{{ entry.number }}">BibTeX {{ entry.number }}</span>
+<pre><code lang="en" tabindex="0" aria-labelledby="cite-{{ entry.number }}">{{ entry.text }}</code></pre>
+</template>
 </div>
 </template>
 </article>
@@ -1766,7 +1762,7 @@ mkdir -p "$MEDREF_RAW/aacom-osteopathic-glossary"</code></pre>
     "ehrNote": "The EHR benchmark (record tasks, reported in the paper's appendix) was run with {model} only: {bare} with the bare harness, {med} with med-e1, {diff} (SE {se}) over {tasks} tasks.",
     "contributeTitle": "Contributing",
     "contribute": "Thank you for helping improve med-e1. Share feedback or make a change.",
-    "citeProject": "BibTeX for the paper and software",
+    "citeProject": "Cite med-e1 (BibTeX)",
     "listSep": ", ",
     "cardNeeds": "Related plugins: {names}",
     "nSteps": [
@@ -2106,10 +2102,7 @@ mkdir -p "$MEDREF_RAW/aacom-osteopathic-glossary"</code></pre>
      "replyReview": "Commit follow-up edits on the <strong>same branch</strong>, run the relevant checks again and use <code>git push</code>. The open PR updates automatically. Reply in the review thread with your result or a question.",
      "merged": "After the merge",
      "afterMerge": "Maintainers merge accepted PRs. When GitHub marks yours <strong>Merged</strong>, you can delete the feature branch on your fork. Start your next change from a fresh <code>upstream/main</code>.",
-     "cite": "Cite med-e1",
-     "whenToCite": "Cite the paper when discussing the method or results. Cite the software when using the plugins or engine.",
-     "paper": "Paper",
-     "software": "Software"
+     "cite": "Cite med-e1"
     },
     "quickCalc": "Score CURB-65",
     "quickSearch": "Search a reference",
@@ -2219,7 +2212,7 @@ mkdir -p "$MEDREF_RAW/aacom-osteopathic-glossary"</code></pre>
     "ehrNote": "电子病历（EHR）评测仅测试了 {model}（论文附录，共 {tasks} 项任务）。仅用 dsh 得 {bare} 分，使用 med-e1 得 {med} 分，差值 {diff} 分（标准误 {se}）。",
     "contributeTitle": "贡献指南",
     "contribute": "感谢你帮助改进 med-e1。欢迎反馈问题、推荐资料或提交改动。",
-    "citeProject": "论文和软件项目的 BibTeX 引用",
+    "citeProject": "引用 med-e1（BibTeX）",
     "listSep": "、",
     "cardNeeds": "相关插件 {names}",
     "nSteps": "{n} 个步骤",
@@ -2712,10 +2705,7 @@ mkdir -p "$MEDREF_RAW/aacom-osteopathic-glossary"</code></pre>
      "replyReview": "在<strong>同一分支</strong>上修改并提交，重新运行相关检查，再用 <code>git push</code> 推送。原 PR 会自动更新。请在评审对话中回复验证结果或需要进一步讨论的问题。",
      "merged": "合并后整理分支",
      "afterMerge": "维护者负责合并通过评审的 PR。GitHub 显示 <strong>Merged</strong> 后，可以删除个人副本中的本次开发分支。下次贡献时，再从最新的 <code>upstream/main</code> 创建分支。",
-     "cite": "引用 med-e1",
-     "whenToCite": "讨论研究方法或评测结果时，请引用论文。使用插件或演化引擎时，可以引用软件项目。",
-     "paper": "论文",
-     "software": "软件项目"
+     "cite": "引用 med-e1"
     },
     "quickCalc": "试算 CURB-65",
     "quickSearch": "查阅医学资料",
@@ -3655,6 +3645,7 @@ mkdir -p "$MEDREF_RAW/aacom-osteopathic-glossary"</code></pre>
       t: words(), site: state.site, g: g, stop: state.lang === "en" ? "." : "。",
       issues: options("issue", g.issues), checkout: options("checkout", g.checkout), changes: options("change", g.changes),
       checks: g.checks.map(function (text, i) { return { text: text, checked: guideChecks[i] }; }),
+      citations: Object.values(state.site.citations || {}).map(function (text, i) { return { text: text, number: i + 1 }; }),
       urls: {
         people: repo + "/graphs/contributors", template: github(".github/pull_request_template.md"),
         search: repo + "/issues?q=is%3Aissue", fork: repo + "/fork", compare: repo + "/compare",

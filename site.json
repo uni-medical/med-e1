@@ -2,7 +2,7 @@
  "name": "med-e1",
  "folder": "med-e1",
  "repo": "https://github.com/uni-medical/med-e1",
- "commit": "69f0b7108bc9065389e857d87edf32a43be451b9",
+ "commit": "a988450d3218a06d316feae9bbe9c719255d22d5",
  "market": "index.json",
  "dataset": "med-e/med-e1",
  "counts": {
@@ -6232,10 +6232,10 @@
    }
   }
  ],
- "citations": {
-  "paper": "@misc{xu2026mede1buildingactioninfrastructure,\n      title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},\n      author={Huihui Xu and Lei Chen and Pengcheng Chen and Yirong Chen and Zhongxing Chen and Ziyang Chen and Ye Du and Qi Duan and Huachen Gao and Shujian Gao and Yun Gu and Xiaolong Hu and Jinhai Huang and Changkai Ji and Yuanfeng Ji and Mingyang Jiang and Jialu Li and Kexin Li and Tianbin Li and Wei Li and Xiaomeng Li and Buwen Liang and Cheng Liang and Wenjian Lin and Xinyao Liu and Sisuo Lyv and Chenglong Ma and Yuanpeng Nie and Rui Ning and Yifan Qi and Xiaoxiao Qin and Zhiwei Shang and Jie Shi and Shanshan Song and Bowen Tan and Cheng Tang and Wenhao Tang and Hongqiu Wang and Shujun Wang and Siqi Wang and Zheng Wang and Jinxuan Xiahou and Xiaobin Xu and Jiangtao Yan and Qiujuan Yan and Mei Yang and Guoli Zhao and Ziyan Huang and Junjun He and Yizhou Yu},\n      year={2026},\n      eprint={2612.35112},\n      archivePrefix={arXiv},\n      primaryClass={cs.AI},\n      url={https://arxiv.org/abs/2612.35112},\n}",
-  "software": "@misc{2026mede1,\n      title={{med-e1}: Action Infrastructure for Medical Agents},\n      author={{med-e1 Contributors}},\n      howpublished={\\url{https://github.com/uni-medical/med-e1}},\n      year={2026},\n}"
- },
+ "citations": [
+  "@misc{xu2026mede1buildingactioninfrastructure,\n      title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},\n      author={Huihui Xu and Lei Chen and Pengcheng Chen and Yirong Chen and Zhongxing Chen and Ziyang Chen and Ye Du and Qi Duan and Huachen Gao and Shujian Gao and Yun Gu and Xiaolong Hu and Jinhai Huang and Changkai Ji and Yuanfeng Ji and Mingyang Jiang and Jialu Li and Kexin Li and Tianbin Li and Wei Li and Xiaomeng Li and Buwen Liang and Cheng Liang and Wenjian Lin and Xinyao Liu and Sisuo Lyv and Chenglong Ma and Yuanpeng Nie and Rui Ning and Yifan Qi and Xiaoxiao Qin and Zhiwei Shang and Jie Shi and Shanshan Song and Bowen Tan and Cheng Tang and Wenhao Tang and Hongqiu Wang and Shujun Wang and Siqi Wang and Zheng Wang and Jinxuan Xiahou and Xiaobin Xu and Jiangtao Yan and Qiujuan Yan and Mei Yang and Guoli Zhao and Ziyan Huang and Junjun He and Yizhou Yu},\n      year={2026},\n      eprint={2612.35112},\n      archivePrefix={arXiv},\n      primaryClass={cs.AI},\n      url={https://arxiv.org/abs/2612.35112},\n}",
+  "@misc{2026mede1,\n      title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},\n      author={{MED-E1 Contributors}},\n      howpublished={\\url{https://github.com/uni-medical/med-e1}},\n      year={2026},\n}"
+ ],
  "examples": {
   "index": {
    "aad": {
