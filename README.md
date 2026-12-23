@@ -19,6 +19,8 @@
 
 [![Figure 3. The width of each ribbon shows how many of the 75 sources belong to that category. The right side groups the 15 tools and 4 clinical skills.](.github/assets/library.png)](.github/assets/library.png)
 
+<sup>+</sup> <sub>To comply with the terms of some of the reference sources, we deployed all task models in the paper ourselves and served them with vLLM, and none was reached through an online API.</sub>
+
 ## Benchmark results
 
 **8 models scored higher on all three benchmarks** with plugins enabled. The chart and table show their scores across 4,190 tasks.
