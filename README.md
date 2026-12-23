@@ -369,8 +369,6 @@ Download any required databases or server images separately.
 
 ## Citation
 
-**Paper**
-
 ```bibtex
 @misc{xu2026mede1buildingactioninfrastructure,
       title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},
@@ -383,12 +381,10 @@ Download any required databases or server images separately.
 }
 ```
 
-**Software**
-
 ```bibtex
 @misc{2026mede1,
-      title={{med-e1}: Action Infrastructure for Medical Agents},
-      author={{med-e1 Contributors}},
+      title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},
+      author={{MED-E1 Contributors}},
       howpublished={\url{https://github.com/uni-medical/med-e1}},
       year={2026},
 }

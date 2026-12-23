@@ -43,9 +43,8 @@ def show(commit, path):
 
 
 def citations(readme):
-    """Keep the copyable entries in both guide languages identical to the repository README."""
-    entries = re.findall(r'^\*\*(Paper|Software)\*\*\s+```bibtex\n(.*?)\n```$', readme, re.M | re.S)
-    return {label.lower(): entry for label, entry in entries}
+    """Keep the BibTeX blocks in README order in both guide languages."""
+    return re.findall(r'^```bibtex\n(.*?)\n```$', readme, re.M | re.S)
 
 
 def params(schema):
@@ -262,7 +261,7 @@ def main() -> None:
     }
     if 'README.md' in files:
         refs = citations(show(commit, 'README.md'))
-        if 'paper' in refs and 'software' in refs:
+        if refs:
             site['citations'] = refs
     # Only reviewed, public excerpts are embedded. Never load task directories here.
     if 'market/examples.json' in files:
@@ -317,7 +316,7 @@ def main() -> None:
         '- Open the published `index.html` to browse the plugin guide.\n'
         '- Add the published URL of `index.json` as a plugin index in DeepSeek Harness. '
         f'[Installation guide]({a.repo}#quick-start)\n'
-        f'- [Contribute to med-e1]({a.repo}#contributing) or [cite the paper and software]({a.repo}#citation).\n')
+        f'- [Contribute to med-e1]({a.repo}#contributing) or [cite med-e1]({a.repo}#citation).\n')
     print(f'{out}: {len(plugins)} plugins at {commit[:12]}; {len(copy)} files for the page'
           + ('; with results' if a.results else ''))
 

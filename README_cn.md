@@ -359,8 +359,6 @@ python3 -I market/build.py HEAD "$(mktemp -d)" --offline med-e1.html
 
 ## 引用
 
-**论文**
-
 ```bibtex
 @misc{xu2026mede1buildingactioninfrastructure,
       title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},
@@ -373,12 +371,10 @@ python3 -I market/build.py HEAD "$(mktemp -d)" --offline med-e1.html
 }
 ```
 
-**软件**
-
 ```bibtex
 @misc{2026mede1,
-      title={{med-e1}: Action Infrastructure for Medical Agents},
-      author={{med-e1 Contributors}},
+      title={med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement},
+      author={{MED-E1 Contributors}},
       howpublished={\url{https://github.com/uni-medical/med-e1}},
       year={2026},
 }
