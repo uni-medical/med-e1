@@ -6,10 +6,10 @@
 
 <p align="center">
   <a href="README.md" title="English"><img src=".github/assets/nav/language-cn.svg" width="23%" height="46" alt="English"></a>
+  <a href="https://uni-medical.github.io/med-e1/?lang=zh-Hans" title="浏览医疗插件"><img src=".github/assets/nav/plugins-cn.svg" width="17%" height="46" alt="插件"></a>
   <a href="#演化引擎" title="了解演化引擎"><img src=".github/assets/nav/engine-cn.svg" width="17%" height="46" alt="引擎"></a>
   <a href="https://arxiv.org/abs/2612.35112" title="在 arXiv 阅读论文"><img src=".github/assets/nav/paper-cn.svg" width="17%" height="46" alt="论文"></a>
   <a href="#参与贡献" title="了解如何参与贡献"><img src=".github/assets/nav/contribute-cn.svg" width="19%" height="46" alt="贡献"></a>
-  <a href="#引用" title="复制 BibTeX 引用"><img src=".github/assets/nav/cite-cn.svg" width="17%" height="46" alt="引用"></a>
 </p>
 
 [![med-e1](.github/assets/med-e1-inline.svg)](https://uni-medical.github.io/med-e1/) 为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 提供 [89 个医疗插件](#插件目录)，可用于检索医学文献、核对药品标签和计算临床评分。仓库还包含构建这些插件的[演化引擎](#演化引擎)。

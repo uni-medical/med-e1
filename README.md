@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="README_cn.md" title="简体中文"><img src=".github/assets/nav/language.svg" width="15%" height="46" alt="中文"></a>
+  <a href="README_cn.md" title="简体中文"><img src=".github/assets/nav/language.svg" width="13%" height="46" alt="中文"></a>
+  <a href="https://uni-medical.github.io/med-e1/" title="Browse medical plugins"><img src=".github/assets/nav/plugins.svg" width="19%" height="46" alt="Plugins"></a>
   <a href="#evolution-engine" title="Explore the evolution engine"><img src=".github/assets/nav/engine.svg" width="19%" height="46" alt="Engine"></a>
   <a href="https://arxiv.org/abs/2612.35112" title="Read the paper on arXiv"><img src=".github/assets/nav/paper.svg" width="17%" height="46" alt="Paper"></a>
-  <a href="#contributing" title="How to contribute"><img src=".github/assets/nav/contribute.svg" width="27%" height="46" alt="Contribute"></a>
-  <a href="#citation" title="Copy BibTeX citations"><img src=".github/assets/nav/cite.svg" width="15%" height="46" alt="Cite"></a>
+  <a href="#contributing" title="How to contribute"><img src=".github/assets/nav/contribute.svg" width="25%" height="46" alt="Contribute"></a>
 </p>
 
 [![med-e1](.github/assets/med-e1-inline.svg)](https://uni-medical.github.io/med-e1/) adds [89 medical plugins](#plugins) to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) for literature searches, drug label checks and clinical calculations. The repository includes the [evolution engine](#evolution-engine) that built them.

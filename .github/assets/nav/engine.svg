@@ -9,6 +9,9 @@
       transform: translateY(39px)
     }
     :target .divider { display: none }
+    @media (max-width: 41px) {
+      :target text { transform-origin: 50% 0; transform: translateY(39px) scaleX(.86) }
+    }
     @media (min-width: 105px) {
       :root:not(:target) .icon { transform: translate(-42px, 13px) }
       :root:not(:target) text { font-size: 15px; transform: translate(15px, 28.5px) }
