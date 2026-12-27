@@ -35,7 +35,7 @@ Each cell shows **baseline → score with plugins**, followed by the paired gain
 <a href=".github/assets/benchmark-table.svg">
   <picture>
     <source media="(max-width: 700px)" srcset=".github/assets/benchmark-table-mobile.svg">
-    <img src=".github/assets/benchmark-table.svg" width="100%" alt="Baseline and plugin scores, paired gains and standard errors for the eight models in Figure 1.">
+    <img src=".github/assets/benchmark-table.svg" width="100%" alt="Baseline and plugin scores, paired gains and standard errors for the models in Figure 1. LingSante-3.1-flash is in progress: its MentalHealthBench result is still running.">
   </picture>
 </a>
 

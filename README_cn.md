@@ -35,7 +35,7 @@
 <a href=".github/assets/benchmark-table.svg">
   <picture>
     <source media="(max-width: 700px)" srcset=".github/assets/benchmark-table-mobile.svg">
-    <img src=".github/assets/benchmark-table.svg" width="100%" alt="图 1 中 8 个模型在三项评测上启用插件前后的得分、配对分差和标准误。">
+    <img src=".github/assets/benchmark-table.svg" width="100%" alt="图 1 中各模型在三项评测上启用插件前后的得分、配对分差和标准误。LingSante-3.1-flash 的 MentalHealthBench 仍在评测中。">
   </picture>
 </a>
 

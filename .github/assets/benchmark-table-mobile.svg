@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="692" viewBox="0 0 400 692" role="img" aria-labelledby="title description">
-<title id="title">med-e1 · Benchmark results for the eight models in Figure 1</title>
-<desc id="description">Scores without and with plugins. The second line shows the paired gain in points and its standard error in parentheses. Darker green indicates a larger gain within each column. The line with each model name gives the reasoning setting used in both arms: the effort level where the model has levels, otherwise thinking on.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="770" viewBox="0 0 400 770" role="img" aria-labelledby="title description">
+<title id="title">med-e1 · Benchmark results for the models in Figure 1</title>
+<desc id="description">Scores without and with plugins. The second line shows the paired gain in points and its standard error in parentheses. Darker green indicates a larger gain within each column. The line with each model name gives the reasoning setting used in both arms: the effort level where the model has levels, otherwise thinking on. LingSante-3.1-flash is in progress: its MentalHealthBench result is still running.</desc>
 <style>
   text { font-family: Arial, Helvetica, sans-serif; font-variant-numeric: tabular-nums }
   .group { font-family: Georgia, "Times New Roman", serif; font-weight: bold; font-size: 14.2px }
@@ -10,8 +10,9 @@
   .score { font-size: 13.3px }
   .diff { font-size: 14px; font-weight: bold }
   .se { font-size: 12.8px }
+  .pending { font-size: 13.3px; font-style: italic }
 </style>
-  <rect x="0" y="0" width="400" height="692" rx="0" fill="#ffffff"/>
+  <rect x="0" y="0" width="400" height="770" rx="0" fill="#ffffff"/>
   <rect x="0" y="0" width="400" height="64" rx="0" fill="#e8f5f4"/>
   <path d="M0 1.5H400" stroke="#106666" stroke-width="3"/>
   <text x="53" y="26" class="group" fill="#106666" text-anchor="middle">MedXpertQA</text>
@@ -289,5 +290,36 @@
   <text x="351" y="673" class="se" fill="#203342" text-anchor="start">(0.91)</text>
  </g>
 </g>
-  <path d="M0 690.5H400" stroke="#106666" stroke-width="3"/>
+  <path d="M7 688H393" stroke="#d3dfdf" stroke-width="1"/>
+<g id="row-9">
+  <text x="9" y="708" class="name" fill="#203342" text-anchor="start">LingSante-3.1-flash</text>
+  <text x="391" y="708" class="variant" fill="#405767" text-anchor="end">reasoning effort: high</text>
+ <g id="m9-b1">
+  <title>LingSante-3.1-flash · MedXpertQA Text · 53.47 → 60.94 · +7.47 (0.80)</title>
+  <text x="53" y="728" class="score" fill="#203342" text-anchor="middle">53.47 → 60.94</text>
+  <rect x="6.5" y="734" width="93" height="24" rx="2.5" fill="#d7e9e3"/>
+  <text x="54" y="751" class="diff" fill="#10533f" text-anchor="end">+7.47</text>
+  <text x="57" y="751" class="se" fill="#203342" text-anchor="start">(0.80)</text>
+ </g>
+ <g id="m9-b2">
+  <title>LingSante-3.1-flash · HealthBench Professional · 68.66 → 77.78 · +9.12 (1.88)</title>
+  <text x="151" y="728" class="score" fill="#203342" text-anchor="middle">68.66 → 77.78</text>
+  <rect x="104.5" y="734" width="93" height="24" rx="2.5" fill="#d5e8e0"/>
+  <text x="152" y="751" class="diff" fill="#10533f" text-anchor="end">+9.12</text>
+  <text x="155" y="751" class="se" fill="#203342" text-anchor="start">(1.88)</text>
+ </g>
+ <g id="m9-b3">
+  <title>LingSante-3.1-flash · HealthBench Professional, length-adjusted · 65.54 → 69.67 · +4.12 (1.85)</title>
+  <text x="249" y="728" class="score" fill="#203342" text-anchor="middle">65.54 → 69.67</text>
+  <rect x="202.5" y="734" width="93" height="24" rx="2.5" fill="#ddece7"/>
+  <text x="250" y="751" class="diff" fill="#10533f" text-anchor="end">+4.12</text>
+  <text x="253" y="751" class="se" fill="#203342" text-anchor="start">(1.85)</text>
+ </g>
+ <g id="m9-b4">
+  <title>LingSante-3.1-flash · MentalHealthBench · in progress</title>
+  <rect x="300.5" y="716" width="93" height="42" rx="2.5" fill="#f6f8f8" stroke="#c4d2d0" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="347" y="742" class="pending" fill="#5d6f7a" text-anchor="middle">in progress</text>
+ </g>
+</g>
+  <path d="M0 768.5H400" stroke="#106666" stroke-width="3"/>
 </svg>
