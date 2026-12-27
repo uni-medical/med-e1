@@ -26,7 +26,7 @@
 
 ## Benchmark results
 
-**8 models scored higher on all three benchmarks** with plugins enabled. The chart and table show their scores across 4,190 tasks.
+**9 models scored higher on all three benchmarks** with plugins enabled. The chart and table show their scores across 4,190 tasks.
 
 [![Figure 1. Gray bars show the baseline. Hatched green bars show the same model with the plugins. Values next to the bars show the change in points.](.github/assets/benchmarks.png)](.github/assets/benchmarks.png)
 
@@ -35,7 +35,7 @@ Each cell shows **baseline → score with plugins**, followed by the paired gain
 <a href=".github/assets/benchmark-table.svg">
   <picture>
     <source media="(max-width: 700px)" srcset=".github/assets/benchmark-table-mobile.svg">
-    <img src=".github/assets/benchmark-table.svg" width="100%" alt="Baseline and plugin scores, paired gains and standard errors for the models in Figure 1. LingSante-3.1-flash is in progress: its MentalHealthBench result is still running.">
+    <img src=".github/assets/benchmark-table.svg" width="100%" alt="Baseline and plugin scores, paired gains and standard errors for the nine models in Figure 1.">
   </picture>
 </a>
 

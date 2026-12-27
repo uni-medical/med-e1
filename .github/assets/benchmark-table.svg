@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="676" viewBox="0 0 1060 676" role="img" aria-labelledby="title description">
-<title id="title">med-e1 · Benchmark results for the models in Figure 1</title>
-<desc id="description">Scores without and with plugins. The second line shows the paired gain in points and its standard error in parentheses. Darker green indicates a larger gain within each column. The line with each model name gives the reasoning setting used in both arms: the effort level where the model has levels, otherwise thinking on. LingSante-3.1-flash is in progress: its MentalHealthBench result is still running.</desc>
+<title id="title">med-e1 · Benchmark results for the nine models in Figure 1</title>
+<desc id="description">Scores without and with plugins. The second line shows the paired gain in points and its standard error in parentheses. Darker green indicates a larger gain within each column. The line with each model name gives the reasoning setting used in both arms: the effort level where the model has levels, otherwise thinking on.</desc>
 <style>
   text { font-family: Arial, Helvetica, sans-serif; font-variant-numeric: tabular-nums }
   .group { font-family: Georgia, "Times New Roman", serif; font-weight: bold; font-size: 21px }
@@ -10,7 +10,6 @@
   .score { font-size: 20.5px }
   .diff { font-size: 20.5px; font-weight: bold }
   .se { font-size: 18.3px }
-  .pending { font-size: 18.3px; font-style: italic }
 </style>
   <rect x="0" y="0" width="1060" height="676" rx="0" fill="#ffffff"/>
   <rect x="0" y="0" width="1060" height="78" rx="0" fill="#e8f5f4"/>
@@ -317,9 +316,11 @@
   <text x="762.5" y="658" class="se" fill="#203342" text-anchor="start">(1.85)</text>
  </g>
  <g id="m9-b4">
-  <title>LingSante-3.1-flash · MentalHealthBench · in progress</title>
-  <rect x="861.5" y="617" width="170" height="44" rx="2.5" fill="#f6f8f8" stroke="#c4d2d0" stroke-width="1" stroke-dasharray="5 4"/>
-  <text x="946.5" y="645" class="pending" fill="#5d6f7a" text-anchor="middle">in progress</text>
+  <title>LingSante-3.1-flash · MentalHealthBench · 53.69 → 57.12 · +3.43 (1.00)</title>
+  <text x="946.5" y="631" class="score" fill="#203342" text-anchor="middle">53.69 → 57.12</text>
+  <rect x="861.5" y="637" width="170" height="28" rx="2.5" fill="#e3efeb"/>
+  <text x="952.5" y="658" class="diff" fill="#10533f" text-anchor="end">+3.43</text>
+  <text x="961.5" y="658" class="se" fill="#203342" text-anchor="start">(1.00)</text>
  </g>
 </g>
   <path d="M0 674.5H1060" stroke="#106666" stroke-width="3"/>
