@@ -6,18 +6,18 @@
 |---|---|
 | Type | Guideline libraries of professional societies and public agencies |
 | Version | each guideline its own version, as of 2026-11-24 |
-| Holds | 154 documents in 24,948 sections (26.0 million characters of text) |
-| Document kinds | guideline (92), pathway (62) |
+| Holds | 92 documents in 23,777 sections (23.0 million characters of text) |
+| Document kinds | guideline (92) |
 | Reached through | `search_medical_references`, `get_reference` |
 | Needs | `medref`, and the tools above |
 | Source | https://www.nccn.org/guidelines/category_1 |
 
 ## Data
 
-`nccn.sqlite` (34.9 MB, sha256 `50ec0fa9c783f55ffcc08705d5caa8a5ced9a2f1ce82b232fe3180edf78e8386`).
+`nccn.sqlite` (31.3 MB, sha256 `80db4d69c9018076c3287042aa039bab91332e9a614e84279ab852da132f3933`).
 
 Check the source terms below before downloading this pack.
-[Download the blob from Hugging Face](https://huggingface.co/datasets/med-e/med-e1/resolve/main/blobs/50ec0fa9c783f55ffcc08705d5caa8a5ced9a2f1ce82b232fe3180edf78e8386.sqlite)
+[Download the blob from Hugging Face](https://huggingface.co/datasets/med-e/med-e1/resolve/main/blobs/80db4d69c9018076c3287042aa039bab91332e9a614e84279ab852da132f3933.sqlite)
 and keep its hash filename in `$MEDREF_DATA/blobs/` (default `~/.dsh/med-e1/blobs/`).
 For the standalone server, use the checkout's `blobs/` directory. See [data setup](../../README.md#data).
 

@@ -2,7 +2,7 @@
  "name": "med-e1",
  "folder": "med-e1",
  "repo": "https://github.com/uni-medical/med-e1",
- "commit": "e069eeaaa6a6dd1cefc9a055de600ab56ad3d22a",
+ "commit": "c2090ee313e3257f53e591a137396452c4e1f943",
  "market": "index.json",
  "dataset": "med-e/med-e1",
  "counts": {
@@ -11,9 +11,9 @@
   "skills": 4,
   "tools": 15,
   "index_sources": 67,
-  "documents": 93375,
+  "documents": 93313,
   "packs": 70,
-  "pack_bytes": 2378035200
+  "pack_bytes": 2374381568
  },
  "categories": [
   {
@@ -5106,24 +5106,23 @@
     "version": "each guideline its own version, as of 2026-11-24",
     "license": "Copyright NCCN",
     "url": "https://www.nccn.org/guidelines/category_1",
-    "holds": "154 documents in 24,948 sections (26.0 million characters of text)",
+    "holds": "92 documents in 23,777 sections (23.0 million characters of text)",
     "reached_through": [
      "search_medical_references",
      "get_reference"
     ],
     "counts": {
-     "documents": 154,
-     "sections": 24948,
-     "characters": 25975947,
+     "documents": 92,
+     "sections": 23777,
+     "characters": 23040599,
      "kinds": {
-      "guideline": 92,
-      "pathway": 62
+      "guideline": 92
      }
     },
     "pack": {
      "file": "nccn.sqlite",
-     "sha256": "50ec0fa9c783f55ffcc08705d5caa8a5ced9a2f1ce82b232fe3180edf78e8386",
-     "size": 34938880
+     "sha256": "80db4d69c9018076c3287042aa039bab91332e9a614e84279ab852da132f3933",
+     "size": 31285248
     },
     "code": null
    },
